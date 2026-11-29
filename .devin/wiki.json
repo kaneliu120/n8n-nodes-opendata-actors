@@ -1,0 +1,76 @@
+{
+  "repo_notes": [
+    {
+      "content": "Monorepo of n8n community node packages and workflow templates for the public OpenData Best Apify Actors. Source of truth: actors/ (actors.config.json, catalog.json), schemas/ and core/ (shared TypeScript: credentials, commonProperties, inputBuilder, leadFields, runActor); packages/ is generated from them by scripts/. workflow-templates/ holds n8n workflows, Make blueprints, Clay input JSON and README snippets for every Actor. Four npm packages are published: n8n-nodes-opendata-actors (OpenData Actors Catalog node plus 10 dedicated lead nodes), n8n-nodes-us-permits-licenses, n8n-nodes-thomasnet-suppliers and n8n-nodes-google-maps-leads-opendata.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "Runs are spend-capped: the node exposes Max Total Charge, passed to Apify as maxTotalChargeUsd. Billing on every channel is per delivered row (one row = one entity: one product, listing, job, hotel or business). Zero-row results, collection failures and timeouts are not charged; re-reading delivered rows is free.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "When documenting AI client setup, describe Claude (Claude.ai and Claude Desktop custom connectors, Claude Code `claude mcp add`) and Gemini CLI (`gemini mcp add`, Gemini CLI extension) first. Contact: kane@opendata.best. Do not publish personal addresses or phone numbers.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "Ready-made spreadsheets: OpenData Shop (https://shop.opendata.best) sells 124 CSV/Excel datasets in 10 shop collections (real estate, e-commerce, social and ads, food delivery, travel, local business, B2B, jobs, events, apps and developers); together with 3 data-quality and web tools they form the 11 categories of the public catalog. Every source has a specification page at https://kaneliu120.github.io/datasets/<site-slug>/ and a free sample CSV. When a page explains how to get data without code, point readers to the shop product page https://shop.opendata.best/products/<handle>.",
+      "author": "Kane Liu"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What the repository provides (n8n nodes, Make, Clay and n8n templates), the four npm packages and how they relate to OpenData Best Actors and OpenData Shop."
+    },
+    {
+      "title": "Repository Layout and Code Generation",
+      "purpose": "How actors/, schemas/ and core/ generate packages/ through scripts/, and how to regenerate after an Actor changes."
+    },
+    {
+      "title": "OpenData Actors Catalog Node",
+      "purpose": "The catalog node that runs any public Actor: Actor selection, input building from the catalog, row limits and output handling.",
+      "parent": "Repository Layout and Code Generation"
+    },
+    {
+      "title": "Dedicated Lead Nodes",
+      "purpose": "The 10 dedicated nodes (US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com listings and agents): inputs and flat lead fields.",
+      "parent": "Repository Layout and Code Generation"
+    },
+    {
+      "title": "Credentials and Spend Cap",
+      "purpose": "The Apify API credential, Max Total Charge (maxTotalChargeUsd) and per-row billing."
+    },
+    {
+      "title": "Actor Catalog",
+      "purpose": "Structure of actors/catalog.json built by scripts/build-catalog.py: Actor ID, main inputs, row-limit field, example input and output fields."
+    },
+    {
+      "title": "n8n Workflow Templates",
+      "purpose": "workflow-templates/n8n: one workflow per Actor plus community node, HTTP Request and AI Agent with MCP examples."
+    },
+    {
+      "title": "Make Blueprints",
+      "purpose": "workflow-templates/make: one blueprint per Actor and the HubSpot, Slack and Google Sheets flows."
+    },
+    {
+      "title": "Clay Templates",
+      "purpose": "workflow-templates/clay: Run Apify Actor input JSON per Actor and the GTM SOP."
+    },
+    {
+      "title": "README Integration Snippets",
+      "purpose": "workflow-templates/readme-snippet and scripts/inject-readme-snippet.py."
+    },
+    {
+      "title": "Field Flatness Audit",
+      "purpose": "docs/field-flatness-audit.md: which output fields are flat and which are nested."
+    },
+    {
+      "title": "Testing, CI and npm Publishing",
+      "purpose": "Tests under test/, .github/workflows/ci.yml and publish.yml, docs/npm-publish.md and provenance."
+    },
+    {
+      "title": "Spreadsheet Datasets on OpenData Shop",
+      "purpose": "When a no-code CSV/Excel order on https://shop.opendata.best is the better fit than a workflow, with the 11 catalog categories."
+    }
+  ]
+}
