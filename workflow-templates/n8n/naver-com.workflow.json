@@ -1,0 +1,235 @@
+{
+  "name": "Naver Land Scraper - Korea Property Listings → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Naver Land Scraper - Korea Property Listings\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run naver-land-scraper**. Main fields: `location`, `propertyType`.\n4. Point **Save to Google Sheets** at a sheet with the columns id, complexNo, articleNo, realEstateTypeCode, realEstateTypeName, url, articleUrl, source, sourceLayer, channel, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxItems`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/naver-land-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "bc425f52-5fbe-4bcd-a543-2a9e2671b20f",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "989fc54c-9e0d-4570-a249-e24e478b768c",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "naver-com",
+        "actorInput": "{\n  \"location\": \"gangnam\",\n  \"propertyType\": \"APT\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "242ef0fd-ce97-4253-abab-9567dba43ba5",
+      "name": "Run naver-land-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "naver-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ typeof $json.id === 'object' ? JSON.stringify($json.id) : $json.id }}",
+            "complexNo": "={{ typeof $json.complexNo === 'object' ? JSON.stringify($json.complexNo) : $json.complexNo }}",
+            "articleNo": "={{ typeof $json.articleNo === 'object' ? JSON.stringify($json.articleNo) : $json.articleNo }}",
+            "realEstateTypeCode": "={{ typeof $json.realEstateTypeCode === 'object' ? JSON.stringify($json.realEstateTypeCode) : $json.realEstateTypeCode }}",
+            "realEstateTypeName": "={{ typeof $json.realEstateTypeName === 'object' ? JSON.stringify($json.realEstateTypeName) : $json.realEstateTypeName }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "articleUrl": "={{ typeof $json.articleUrl === 'object' ? JSON.stringify($json.articleUrl) : $json.articleUrl }}",
+            "source": "naver-com",
+            "sourceLayer": "={{ typeof $json.sourceLayer === 'object' ? JSON.stringify($json.sourceLayer) : $json.sourceLayer }}",
+            "channel": "={{ typeof $json.channel === 'object' ? JSON.stringify($json.channel) : $json.channel }}",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "complexNo",
+              "displayName": "complexNo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "articleNo",
+              "displayName": "articleNo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "realEstateTypeCode",
+              "displayName": "realEstateTypeCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "realEstateTypeName",
+              "displayName": "realEstateTypeName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "articleUrl",
+              "displayName": "articleUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sourceLayer",
+              "displayName": "sourceLayer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "df3d3275-a986-47a2-a33e-f1b06cb35a26",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run naver-land-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run naver-land-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

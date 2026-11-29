@@ -1,0 +1,28 @@
+{
+  "title": "Rappi Latin America Restaurants and Stores (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/rappi-scraper",
+  "actorId": "lentic_clockss~rappi-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/rappi-scraper",
+  "inputJsonFile": "rappi-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"country\": \"mx\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"pizza\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Type": "type",
+    "Country": "country",
+    "Store Id": "storeId",
+    "Brand Id": "brandId",
+    "Name": "name",
+    "Slug": "slug",
+    "Url": "url",
+    "Logo": "logo",
+    "Image": "image",
+    "Rating": "rating"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

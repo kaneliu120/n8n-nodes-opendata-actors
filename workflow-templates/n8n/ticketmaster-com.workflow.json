@@ -1,0 +1,236 @@
+{
+  "name": "Ticketmaster Scraper - Events, Tickets & Prices → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Ticketmaster Scraper - Events, Tickets & Prices\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run ticketmaster-scraper**. Main fields: `query`, `market`.\n4. Point **Save to Google Sheets** at a sheet with the columns title, eventId, url, venueName, venueCity, discoveryId, genreId, id, segmentId, subGenreId, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/ticketmaster-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "0a7304ae-33f3-418e-a0a1-f8a46ad911d6",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "fa2153ba-33e6-491b-abec-3a2f9b1b1b3e",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "ticketmaster-com",
+        "actorInput": "{\n  \"query\": \"concert\",\n  \"market\": \"us\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "87b20f8a-8727-4f87-a637-c5e22f42ab25",
+      "name": "Run ticketmaster-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ticketmaster-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "eventId": "={{ typeof $json.eventId === 'object' ? JSON.stringify($json.eventId) : $json.eventId }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "venueName": "={{ typeof $json.venueName === 'object' ? JSON.stringify($json.venueName) : $json.venueName }}",
+            "venueCity": "={{ typeof $json.venueCity === 'object' ? JSON.stringify($json.venueCity) : $json.venueCity }}",
+            "discoveryId": "={{ typeof $json.discoveryId === 'object' ? JSON.stringify($json.discoveryId) : $json.discoveryId }}",
+            "genreId": "={{ typeof $json.genreId === 'object' ? JSON.stringify($json.genreId) : $json.genreId }}",
+            "id": "={{ typeof $json.id === 'object' ? JSON.stringify($json.id) : $json.id }}",
+            "segmentId": "={{ typeof $json.segmentId === 'object' ? JSON.stringify($json.segmentId) : $json.segmentId }}",
+            "subGenreId": "={{ typeof $json.subGenreId === 'object' ? JSON.stringify($json.subGenreId) : $json.subGenreId }}",
+            "source": "ticketmaster-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "eventId",
+              "displayName": "eventId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "venueName",
+              "displayName": "venueName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "venueCity",
+              "displayName": "venueCity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "discoveryId",
+              "displayName": "discoveryId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "genreId",
+              "displayName": "genreId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "segmentId",
+              "displayName": "segmentId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "subGenreId",
+              "displayName": "subGenreId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bd4a93ef-871d-40ec-a93d-1477a1393ed0",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run ticketmaster-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run ticketmaster-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

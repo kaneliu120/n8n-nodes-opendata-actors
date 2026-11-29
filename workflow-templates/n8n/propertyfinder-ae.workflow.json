@@ -1,0 +1,235 @@
+{
+  "name": "Property Finder Scraper | UAE, Saudi Arabia & More → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Property Finder Scraper | UAE, Saudi Arabia & More\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run property-finder-uae-scraper**. Main fields: `locationSlug`, `channel`.\n4. Point **Save to Google Sheets** at a sheet with the columns id, listingId, reference, url, source, sourceLayer, market, country, channel, category, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxItems`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/property-finder-uae-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "833cbe74-10b5-4cc0-a590-0e125fa12905",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "0e5a64c9-77dc-4368-a894-20562f6fd9e2",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "propertyfinder-ae",
+        "actorInput": "{\n  \"locationSlug\": \"dubai\",\n  \"channel\": \"RENT\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "525f90af-b41e-49e0-a14a-bc86134a57e2",
+      "name": "Run property-finder-uae-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "propertyfinder-ae",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ typeof $json.id === 'object' ? JSON.stringify($json.id) : $json.id }}",
+            "listingId": "={{ typeof $json.listingId === 'object' ? JSON.stringify($json.listingId) : $json.listingId }}",
+            "reference": "={{ typeof $json.reference === 'object' ? JSON.stringify($json.reference) : $json.reference }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "source": "propertyfinder-ae",
+            "sourceLayer": "={{ typeof $json.sourceLayer === 'object' ? JSON.stringify($json.sourceLayer) : $json.sourceLayer }}",
+            "market": "={{ typeof $json.market === 'object' ? JSON.stringify($json.market) : $json.market }}",
+            "country": "={{ typeof $json.country === 'object' ? JSON.stringify($json.country) : $json.country }}",
+            "channel": "={{ typeof $json.channel === 'object' ? JSON.stringify($json.channel) : $json.channel }}",
+            "category": "={{ typeof $json.category === 'object' ? JSON.stringify($json.category) : $json.category }}",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "listingId",
+              "displayName": "listingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sourceLayer",
+              "displayName": "sourceLayer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "market",
+              "displayName": "market",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7bcc8457-392b-4499-a6f8-b70929da3459",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run property-finder-uae-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run property-finder-uae-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

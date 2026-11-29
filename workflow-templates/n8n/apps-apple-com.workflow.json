@@ -1,0 +1,236 @@
+{
+  "name": "App Store Scraper - Apps, Charts & Reviews → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## App Store Scraper - Apps, Charts & Reviews\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run apple-app-store-scraper**. Main fields: `term`, `country`.\n4. Point **Save to Google Sheets** at a sheet with the columns adamId, bundleId, title, name, rating, isFree, hasInAppPurchases, url, platform, country, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/apple-app-store-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "fe82d1fb-a9b3-4f3c-ad6f-7bddaa128fb2",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "ad15cb82-4ceb-4045-a6b4-7ddf6242be3e",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "apps-apple-com",
+        "actorInput": "{\n  \"term\": \"calendar\",\n  \"country\": \"us\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "03b087ca-4359-4a66-a94a-46a5b44c6702",
+      "name": "Run apple-app-store-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "apps-apple-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "adamId": "={{ typeof $json.adamId === 'object' ? JSON.stringify($json.adamId) : $json.adamId }}",
+            "bundleId": "={{ typeof $json.bundleId === 'object' ? JSON.stringify($json.bundleId) : $json.bundleId }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "rating": "={{ typeof $json.rating === 'object' ? JSON.stringify($json.rating) : $json.rating }}",
+            "isFree": "={{ typeof $json.isFree === 'object' ? JSON.stringify($json.isFree) : $json.isFree }}",
+            "hasInAppPurchases": "={{ typeof $json.hasInAppPurchases === 'object' ? JSON.stringify($json.hasInAppPurchases) : $json.hasInAppPurchases }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "platform": "={{ typeof $json.platform === 'object' ? JSON.stringify($json.platform) : $json.platform }}",
+            "country": "={{ typeof $json.country === 'object' ? JSON.stringify($json.country) : $json.country }}",
+            "source": "apps-apple-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "adamId",
+              "displayName": "adamId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "bundleId",
+              "displayName": "bundleId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isFree",
+              "displayName": "isFree",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hasInAppPurchases",
+              "displayName": "hasInAppPurchases",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "platform",
+              "displayName": "platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1c37ea79-f486-42ca-af6b-20e7d8cc4cc7",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run apple-app-store-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run apple-app-store-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

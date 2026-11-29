@@ -1,0 +1,4 @@
+{
+  "city": {{City}},
+  "maxResults": 10
+}

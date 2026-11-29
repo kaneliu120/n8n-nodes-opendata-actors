@@ -1,0 +1,236 @@
+{
+  "name": "TaskRabbit Scraper - Taskers, Profiles & Company Contacts → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## TaskRabbit Scraper - Taskers, Profiles & Company Contacts\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run taskrabbit-scraper**. Main fields: `citySlug`, `serviceSlug`.\n4. Point **Save to Google Sheets** at a sheet with the columns taskerId, name, averageRating, reviewsCount, tasksCount, elite, citySlug, serviceSlug, market, url, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/taskrabbit-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "3bdf253b-faf7-4770-a648-1bf3077bb35e",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4679c48f-3cff-414d-a991-bc44844ef84c",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "taskrabbit-com",
+        "actorInput": "{\n  \"citySlug\": \"chicago\",\n  \"serviceSlug\": \"help-moving\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "fde018c7-823c-451e-a9a1-fd9044de4fa6",
+      "name": "Run taskrabbit-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "taskrabbit-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "taskerId": "={{ typeof $json.taskerId === 'object' ? JSON.stringify($json.taskerId) : $json.taskerId }}",
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "averageRating": "={{ typeof $json.averageRating === 'object' ? JSON.stringify($json.averageRating) : $json.averageRating }}",
+            "reviewsCount": "={{ typeof $json.reviewsCount === 'object' ? JSON.stringify($json.reviewsCount) : $json.reviewsCount }}",
+            "tasksCount": "={{ typeof $json.tasksCount === 'object' ? JSON.stringify($json.tasksCount) : $json.tasksCount }}",
+            "elite": "={{ typeof $json.elite === 'object' ? JSON.stringify($json.elite) : $json.elite }}",
+            "citySlug": "={{ typeof $json.citySlug === 'object' ? JSON.stringify($json.citySlug) : $json.citySlug }}",
+            "serviceSlug": "={{ typeof $json.serviceSlug === 'object' ? JSON.stringify($json.serviceSlug) : $json.serviceSlug }}",
+            "market": "={{ typeof $json.market === 'object' ? JSON.stringify($json.market) : $json.market }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "source": "taskrabbit-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "taskerId",
+              "displayName": "taskerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "averageRating",
+              "displayName": "averageRating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviewsCount",
+              "displayName": "reviewsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tasksCount",
+              "displayName": "tasksCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "elite",
+              "displayName": "elite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "citySlug",
+              "displayName": "citySlug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "serviceSlug",
+              "displayName": "serviceSlug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "market",
+              "displayName": "market",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "887d9e83-d9ab-4ca8-ae1d-d1624e0f600d",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run taskrabbit-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run taskrabbit-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

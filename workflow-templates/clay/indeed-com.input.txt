@@ -1,0 +1,5 @@
+{
+  "keyword": {{Search keyword}},
+  "location": "Phoenix, AZ",
+  "maxResults": 10
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Instacart Grocery Products and Retailers (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/instacart-scraper",
+  "actorId": "lentic_clockss~instacart-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/instacart-scraper",
+  "inputJsonFile": "instacart-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"retailerSlug\": \"costco\",\n  \"postalCode\": \"10001\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"milk\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Item Type": "itemType",
+    "Id": "id",
+    "Product Id": "productId",
+    "Name": "name",
+    "Size": "size",
+    "Brand Name": "brandName",
+    "Brand Id": "brandId",
+    "Price String": "priceString",
+    "Price Aria Label": "priceAriaLabel",
+    "Available": "available"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

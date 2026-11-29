@@ -1,0 +1,28 @@
+{
+  "title": "Daft.ie Ireland Property Sale and Rent (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/daft-property-scraper",
+  "actorId": "lentic_clockss~daft-property-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/daft-property-scraper",
+  "inputJsonFile": "daft-ie.input.txt",
+  "inputJson": "{\n  \"location\": {{Location path}},\n  \"channel\": \"BUY\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location path": "Text column with one location value, for example \"dublin-city\""
+  },
+  "conditionalRun": "{{Location path}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Source Search Url": "sourceSearchUrl",
+    "Channel": "channel",
+    "Category": "category",
+    "Title": "title",
+    "Seo Title": "seoTitle",
+    "Display Address": "displayAddress"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

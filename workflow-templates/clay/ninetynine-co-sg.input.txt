@@ -1,0 +1,5 @@
+{
+  "market": {{Market}},
+  "propertyType": "hdb",
+  "maxItems": 10
+}

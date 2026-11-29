@@ -1,0 +1,28 @@
+{
+  "title": "DHgate Wholesale Products and Sellers (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/dhgate-scraper",
+  "actorId": "lentic_clockss~dhgate-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/dhgate-scraper",
+  "inputJsonFile": "dhgate-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Search keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one keyword value, for example \"usb cable\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Itemcode": "itemcode",
+    "Item Code": "itemCode",
+    "Product Id": "productId",
+    "Title": "title",
+    "Name": "name",
+    "Url": "url",
+    "Image Url": "imageUrl",
+    "Price": "price",
+    "Original Price": "originalPrice",
+    "Currency": "currency"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

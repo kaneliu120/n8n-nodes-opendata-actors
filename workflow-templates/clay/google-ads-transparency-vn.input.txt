@@ -1,0 +1,9 @@
+{
+  "targets": [
+    {
+      "searchMode": "domain",
+      "searchValue": {{Search Value}}
+    }
+  ],
+  "maxResults": 10
+}

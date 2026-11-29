@@ -1,0 +1,28 @@
+{
+  "title": "Jiffy On Demand Home Services Data (one Clay row = one region value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/jiffy-ondemand-scraper",
+  "actorId": "lentic_clockss~jiffy-ondemand-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/jiffy-ondemand-scraper",
+  "inputJsonFile": "jiffyondemand-com.input.txt",
+  "inputJson": "{\n  \"region\": {{Region slug}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Region slug": "Text column with one region value, for example \"montreal\""
+  },
+  "conditionalRun": "{{Region slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Professional Id": "professionalId",
+    "Uid": "uid",
+    "Name": "name",
+    "Rating Summary": "ratingSummary",
+    "Receipts Count": "receiptsCount",
+    "Experience Start Year": "experienceStartYear",
+    "Phones": "phones",
+    "Emails": "emails",
+    "Region Id": "regionId",
+    "Url": "url"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

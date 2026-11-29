@@ -1,0 +1,27 @@
+{
+  "title": "Agoda Hotels Prices Rooms and Reviews Data (one Clay row = one destination value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/agoda-scraper",
+  "actorId": "lentic_clockss~agoda-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/agoda-scraper",
+  "inputJsonFile": "agoda-com.input.txt",
+  "inputJson": "{\n  \"destination\": {{Destination}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Destination": "Text column with one destination value, for example \"Chiang Mai\""
+  },
+  "conditionalRun": "{{Destination}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Hotel Id": "hotelId",
+    "Area": "area",
+    "Price": "price",
+    "Price Display": "priceDisplay",
+    "Currency": "currency",
+    "Rating": "rating",
+    "Review Count": "reviewCount",
+    "Destination": "destination"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

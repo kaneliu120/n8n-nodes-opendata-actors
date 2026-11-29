@@ -1,0 +1,125 @@
+{
+  "name": "OpenData Rappi Scraper - Restaurants, Menus & Stores → Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "lentic_clockss~rappi-scraper",
+        "runSync": true,
+        "inputBodylentic_clockss~rappi-scraper": "{\n  \"query\": \"pizza\",\n  \"country\": \"mx\",\n  \"maxResults\": 10\n}",
+        "maxTotalChargeUsd": 1,
+        "timeout": 900
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "actorId": {
+              "mode": "chose",
+              "label": "Rappi Scraper - Restaurants, Menus & Stores (lentic_clockss/rappi-scraper)"
+            },
+            "actor_search_type": {
+              "label": "Apify Store"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "100"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "PASTE_SPREADSHEET_ID",
+        "sheetId": "rappi-com",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "values": {
+          "0": "{{2.type}}",
+          "1": "{{2.country}}",
+          "2": "{{2.storeId}}",
+          "3": "{{2.brandId}}",
+          "4": "{{2.name}}",
+          "5": "{{2.slug}}",
+          "6": "{{2.url}}",
+          "7": "{{2.logo}}",
+          "8": "{{2.image}}",
+          "9": "{{2.rating}}",
+          "10": "rappi-com",
+          "11": "{{formatDate(now; YYYY-MM-DD)}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

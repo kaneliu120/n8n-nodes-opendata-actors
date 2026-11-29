@@ -1,0 +1,28 @@
+{
+  "title": "DoorDash Restaurants Menus and Stores (one Clay row = one citySlug value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/doordash-scraper",
+  "actorId": "lentic_clockss~doordash-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/doordash-scraper",
+  "inputJsonFile": "doordash-com.input.txt",
+  "inputJson": "{\n  \"citySlug\": {{City slug}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City slug": "Text column with one citySlug value, for example \"houston-tx\""
+  },
+  "conditionalRun": "{{City slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Store Id": "storeId",
+    "Url": "url",
+    "Address": "address",
+    "Region Id": "regionId",
+    "Price Range": "priceRange",
+    "Aggregate Rating": "aggregateRating",
+    "Image": "image",
+    "Cuisines": "cuisines",
+    "Geo": "geo"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

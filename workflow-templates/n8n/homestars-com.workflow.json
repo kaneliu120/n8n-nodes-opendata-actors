@@ -1,0 +1,236 @@
+{
+  "name": "HomeStars Scraper | Canadian Contractor Phones → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## HomeStars Scraper | Canadian Contractor Phones\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run homestars-scraper**. Main fields: `city`.\n4. Point **Save to Google Sheets** at a sheet with the columns id, serviceProId, name, rating, reviewCount, phones, web, address, professions, workArea, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/homestars-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "4902d3e8-29e9-4fa2-ae4c-1c4f9fa51a79",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b52a8b59-c6c6-4809-a279-0017b6a0c977",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "homestars-com",
+        "actorInput": "{\n  \"city\": \"edmonton\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "b8469a8d-fde3-4fa9-ae41-ebf2a6518189",
+      "name": "Run homestars-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "homestars-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ typeof $json.id === 'object' ? JSON.stringify($json.id) : $json.id }}",
+            "serviceProId": "={{ typeof $json.serviceProId === 'object' ? JSON.stringify($json.serviceProId) : $json.serviceProId }}",
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "rating": "={{ typeof $json.rating === 'object' ? JSON.stringify($json.rating) : $json.rating }}",
+            "reviewCount": "={{ typeof $json.reviewCount === 'object' ? JSON.stringify($json.reviewCount) : $json.reviewCount }}",
+            "phones": "={{ typeof $json.phones === 'object' ? JSON.stringify($json.phones) : $json.phones }}",
+            "web": "={{ typeof $json.web === 'object' ? JSON.stringify($json.web) : $json.web }}",
+            "address": "={{ typeof $json.address === 'object' ? JSON.stringify($json.address) : $json.address }}",
+            "professions": "={{ typeof $json.professions === 'object' ? JSON.stringify($json.professions) : $json.professions }}",
+            "workArea": "={{ typeof $json.workArea === 'object' ? JSON.stringify($json.workArea) : $json.workArea }}",
+            "source": "homestars-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "serviceProId",
+              "displayName": "serviceProId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviewCount",
+              "displayName": "reviewCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phones",
+              "displayName": "phones",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "web",
+              "displayName": "web",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "address",
+              "displayName": "address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "professions",
+              "displayName": "professions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workArea",
+              "displayName": "workArea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "28c67c6b-f941-4683-a288-696806848d53",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run homestars-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run homestars-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

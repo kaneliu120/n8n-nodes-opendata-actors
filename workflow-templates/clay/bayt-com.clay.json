@@ -1,0 +1,28 @@
+{
+  "title": "Bayt Middle East Jobs and Companies (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/bayt-scraper",
+  "actorId": "lentic_clockss~bayt-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/bayt-scraper",
+  "inputJsonFile": "bayt-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"country\": \"uae\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"accountant\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Job Id": "jobId",
+    "Listing Id": "listingId",
+    "Data Type": "dataType",
+    "Type": "type",
+    "Channel": "channel",
+    "Title": "title",
+    "Name": "name",
+    "Company": "company",
+    "Company Id": "companyId",
+    "Group Id": "groupId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

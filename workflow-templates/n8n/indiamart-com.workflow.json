@@ -1,0 +1,236 @@
+{
+  "name": "IndiaMART Scraper - B2B Products & Suppliers → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## IndiaMART Scraper - B2B Products & Suppliers\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run indiamart-scraper**. Main fields: `query`.\n4. Point **Save to Google Sheets** at a sheet with the columns dispId, title, originalTitle, productUrl, url, mobileProductUrl, price, priceText, currency, moq, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/indiamart-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "1b33f387-ae76-4fc5-a5c1-c1e6308804d3",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6f164003-068d-4974-ab74-cb599036f4bc",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "indiamart-com",
+        "actorInput": "{\n  \"query\": \"solar panel\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "598b4d8b-44be-48a4-ae1f-ec78284a9253",
+      "name": "Run indiamart-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "indiamart-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dispId": "={{ typeof $json.dispId === 'object' ? JSON.stringify($json.dispId) : $json.dispId }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "originalTitle": "={{ typeof $json.originalTitle === 'object' ? JSON.stringify($json.originalTitle) : $json.originalTitle }}",
+            "productUrl": "={{ typeof $json.productUrl === 'object' ? JSON.stringify($json.productUrl) : $json.productUrl }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "mobileProductUrl": "={{ typeof $json.mobileProductUrl === 'object' ? JSON.stringify($json.mobileProductUrl) : $json.mobileProductUrl }}",
+            "price": "={{ typeof $json.price === 'object' ? JSON.stringify($json.price) : $json.price }}",
+            "priceText": "={{ typeof $json.priceText === 'object' ? JSON.stringify($json.priceText) : $json.priceText }}",
+            "currency": "={{ typeof $json.currency === 'object' ? JSON.stringify($json.currency) : $json.currency }}",
+            "moq": "={{ typeof $json.moq === 'object' ? JSON.stringify($json.moq) : $json.moq }}",
+            "source": "indiamart-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "dispId",
+              "displayName": "dispId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "originalTitle",
+              "displayName": "originalTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "productUrl",
+              "displayName": "productUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mobileProductUrl",
+              "displayName": "mobileProductUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceText",
+              "displayName": "priceText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "moq",
+              "displayName": "moq",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "81d32196-60da-410e-abeb-eae0a3123e6f",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run indiamart-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run indiamart-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

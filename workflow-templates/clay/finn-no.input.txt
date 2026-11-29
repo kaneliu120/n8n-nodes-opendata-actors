@@ -1,0 +1,5 @@
+{
+  "location": {{Location}},
+  "channel": "rent",
+  "maxResults": 10
+}

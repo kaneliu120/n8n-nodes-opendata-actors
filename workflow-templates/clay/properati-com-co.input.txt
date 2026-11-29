@@ -1,0 +1,4 @@
+{
+  "geo": {{City}},
+  "maxResults": 10
+}

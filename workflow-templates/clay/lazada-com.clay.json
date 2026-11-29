@@ -1,0 +1,25 @@
+{
+  "title": "Lazada Southeast Asia Products and Shops (one Clay row = one keywords value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/lazada-ph-search-results-collector",
+  "actorId": "lentic_clockss~lazada-ph-search-results-collector",
+  "storeUrl": "https://apify.com/lentic_clockss/lazada-ph-search-results-collector",
+  "inputJsonFile": "lazada-com.input.txt",
+  "inputJson": "{\n  \"keywords\": [\n    {{Keywords}}\n  ],\n  \"market\": \"MY\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keywords": "Text column with one keywords value, for example \"bluetooth earbuds\""
+  },
+  "conditionalRun": "{{Keywords}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Market": "market",
+    "Title": "title",
+    "Price": "price",
+    "Original Price": "originalPrice",
+    "Discount": "discount",
+    "Currency Code": "currencyCode",
+    "Rating Score": "ratingScore"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

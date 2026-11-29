@@ -1,0 +1,5 @@
+{
+  "mode": "company_search",
+  "prefecture": {{Prefecture foreign region}},
+  "maxResults": 10
+}

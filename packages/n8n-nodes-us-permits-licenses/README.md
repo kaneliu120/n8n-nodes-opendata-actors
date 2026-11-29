@@ -40,7 +40,7 @@ All nodes set `usableAsTool: true`. Attached to an n8n AI Agent, the node return
 
 ## No-code alternative: OpenData Best MCP
 
-Prefer MCP? Point any MCP client (n8n MCP Client Tool, Claude, Cursor) at `https://ai.opendata.best/mcp` for every dataset, or `https://ai.opendata.best/s/<slug>/mcp` for one. Same data, no Apify account needed.
+Prefer MCP? Point any MCP client (n8n MCP Client Tool, Claude, Gemini, ChatGPT) at `https://ai.opendata.best/mcp` for every dataset, or `https://ai.opendata.best/s/<slug>/mcp` for one. Same data, no Apify account needed.
 
 ## Links
 

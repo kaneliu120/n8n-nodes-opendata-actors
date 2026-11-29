@@ -1,0 +1,28 @@
+{
+  "title": "Fiverr Gigs Reviews and Sellers (one Clay row = one searchQuery value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/fiverr-programming-tech-gigs-scraper",
+  "actorId": "lentic_clockss~fiverr-programming-tech-gigs-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/fiverr-programming-tech-gigs-scraper",
+  "inputJsonFile": "fiverr-com.input.txt",
+  "inputJson": "{\n  \"searchQuery\": {{Site wide search keyword}},\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Site wide search keyword": "Text column with one searchQuery value, for example \"logo design\""
+  },
+  "conditionalRun": "{{Site wide search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Gig Id": "gig_id",
+    "Title": "title",
+    "Seller Username": "seller_username",
+    "Seller Level": "seller_level",
+    "Price": "price",
+    "Currency": "currency",
+    "Rating": "rating",
+    "Reviews Count": "reviews_count",
+    "Category": "category",
+    "Source Url": "source_url"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

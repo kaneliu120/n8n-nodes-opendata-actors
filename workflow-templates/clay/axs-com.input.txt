@@ -1,0 +1,4 @@
+{
+  "searchQuery": {{Search query}},
+  "maxResults": 10
+}

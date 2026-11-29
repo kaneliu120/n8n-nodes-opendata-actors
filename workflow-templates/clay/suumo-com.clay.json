@@ -1,0 +1,28 @@
+{
+  "title": "SUUMO Japan Property Listings Data (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/suumo-property-scraper",
+  "actorId": "lentic_clockss~suumo-property-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/suumo-property-scraper",
+  "inputJsonFile": "suumo-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location path}},\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location path": "Text column with one location value, for example \"tokyo/sc_shinjuku\""
+  },
+  "conditionalRun": "{{Location path}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Building Id": "buildingId",
+    "Plan Index": "planIndex",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Source Search Url": "sourceSearchUrl",
+    "Property Type": "propertyType",
+    "Channel": "channel",
+    "Title": "title"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

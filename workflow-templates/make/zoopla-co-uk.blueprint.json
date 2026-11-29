@@ -1,0 +1,125 @@
+{
+  "name": "OpenData Zoopla Scraper | Listings, Sold Prices & Estate Agents → Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "lentic_clockss~zoopla-scraper",
+        "runSync": true,
+        "inputBodylentic_clockss~zoopla-scraper": "{\n  \"area\": \"leeds\",\n  \"searchType\": \"rent\",\n  \"maxResults\": 10\n}",
+        "maxTotalChargeUsd": 1,
+        "timeout": 900
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "actorId": {
+              "mode": "chose",
+              "label": "Zoopla Scraper | Listings, Sold Prices & Estate Agents (lentic_clockss/zoopla-scraper)"
+            },
+            "actor_search_type": {
+              "label": "Apify Store"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "100"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "PASTE_SPREADSHEET_ID",
+        "sheetId": "zoopla-co-uk",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "values": {
+          "0": "{{2.listingId}}",
+          "1": "{{2.title}}",
+          "2": "{{2.type}}",
+          "3": "{{2.priceUnformatted}}",
+          "4": "{{2.priceCurrency}}",
+          "5": "{{2.numberOfBeds}}",
+          "6": "{{2.propertyType}}",
+          "7": "{{2.outcode}}",
+          "8": "{{2.address}}",
+          "9": "{{2.org}}",
+          "10": "zoopla-co-uk",
+          "11": "{{formatDate(now; YYYY-MM-DD)}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

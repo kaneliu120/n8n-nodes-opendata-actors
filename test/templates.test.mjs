@@ -10,6 +10,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T = path.join(ROOT, 'workflow-templates');
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'actors/actors.config.json'), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'actors/catalog.json'), 'utf8'));
+const catBySlug = Object.fromEntries(catalog.actors.map((a) => [a.slug, a]));
+const catById = Object.fromEntries(catalog.actors.map((a) => [a.actorId, a]));
+const CATALOG_TYPE = 'n8n-nodes-opendata-actors.openDataCatalog';
 const bySlug = Object.fromEntries(config.actors.map((a) => [a.slug, a]));
 const byId = Object.fromEntries(config.actors.map((a) => [a.actorId, a]));
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -43,6 +47,8 @@ for (const pkg of config.packages)
 		COMMUNITY_TYPES.add(`${pkg.name}.${name}`);
 		COMMUNITY_TYPES.add(`${pkg.name}.${name}Tool`);
 	}
+COMMUNITY_TYPES.add(CATALOG_TYPE);
+COMMUNITY_TYPES.add(`${CATALOG_TYPE}Tool`);
 const COMMON_PARAMS = new Set(['maxTotalChargeUsd', 'additionalInput', 'rawInputJson', 'runOptions', 'toolDescription', 'descriptionType']);
 const RUN_OPTIONS = new Set(['aiToolMaxRows', 'build', 'datasetLimit', 'flattenLeadFields', 'includeRunMeta', 'maxItems', 'maxWaitSecs', 'memoryMbytes', 'runMode', 'timeoutSecs']);
 
@@ -74,6 +80,16 @@ for (const file of list('n8n', '.json')) {
 
 		for (const n of wf.nodes.filter((x) => x.type.startsWith('n8n-nodes-') && !x.type.startsWith('n8n-nodes-base.'))) {
 			assert.ok(COMMUNITY_TYPES.has(n.type), `unknown community node type ${n.type}`);
+			if (n.type.replace(/Tool$/, '') === CATALOG_TYPE) {
+				const entry = catBySlug[n.parameters.actor];
+				assert.ok(entry, `${n.name}: unknown catalog Actor ${n.parameters.actor}`);
+				const input = JSON.parse(n.parameters.actorInput);
+				for (const key of Object.keys(input)) assert.ok(entry.inputFieldNames.includes(key), `${n.name}: ${key} is not an input of ${entry.slug}`);
+				assert.ok(n.parameters.rowLimit > 0, `${n.name}: rows per input`);
+				assert.equal(n.parameters.maxTotalChargeUsd, 1, `${n.name}: $1 spend cap`);
+				for (const key of Object.keys(n.parameters.runOptions || {})) assert.ok(RUN_OPTIONS.has(key), `${n.name}: unknown run option ${key}`);
+				continue;
+			}
 			const className = n.type.split('.')[1].replace(/Tool$/, '');
 			const actor = config.actors.find((a) => a.className.charAt(0).toLowerCase() + a.className.slice(1) === className);
 			const schema = inputSchema(actor.slug);
@@ -133,7 +149,7 @@ test('n8n: HTTP template flatten code turns nested lead blocks into columns', ()
 	);
 });
 
-const makeFiles = list('make', '.blueprint.json');
+const makeFiles = list('make', '.blueprint.json').filter((f) => f.includes('-to-hubspot-slack-sheets'));
 test('make: at least three blueprints', () => assert.ok(makeFiles.length >= 3));
 for (const file of makeFiles) {
 	test(`make: ${path.basename(file)} runs a real Actor, filters and routes to HubSpot, Slack, Sheets`, () => {
@@ -186,13 +202,99 @@ for (const slug of CLAY_REQUIRED) {
 	});
 }
 
-test('readme snippets: one per Actor with markers and the hosted MCP URL', () => {
-	const all = readJson(path.join(T, 'readme-snippet/snippets.json'));
-	assert.deepEqual(Object.keys(all).sort(), Object.keys(bySlug).sort());
-	for (const [slug, s] of Object.entries(all)) {
-		assert.ok(s.startsWith('<!-- opendata-integrations:start -->'));
-		assert.ok(s.trim().endsWith('<!-- opendata-integrations:end -->'));
-		assert.ok(s.includes(`https://ai.opendata.best/s/${slug}/mcp`));
-		assert.ok(s.includes(bySlug[slug].actorId) || s.includes(bySlug[slug].actorName));
+// ---------------------------------------------------------------------------
+// All public Actors (actors/catalog.json)
+// ---------------------------------------------------------------------------
+test('catalog: 127 public Actors with valid example inputs', () => {
+	assert.equal(catalog.actors.length, 127);
+	assert.equal(catalog.count, 127);
+	assert.equal(new Set(catalog.actors.map((a) => a.slug)).size, 127);
+	for (const a of catalog.actors) {
+		assert.equal(a.actorId, `lentic_clockss~${a.actorName}`);
+		assert.ok(['maxResults', 'maxItems', 'limit'].includes(a.rowLimitField), `${a.slug}: row limit field`);
+		assert.ok(a.inputFieldNames.includes(a.rowLimitField));
+		for (const key of Object.keys(a.exampleInput)) assert.ok(a.inputFieldNames.includes(key), `${a.slug}: example key ${key}`);
+		for (const f of a.mainInputs) assert.ok(a.inputFieldNames.includes(f.name), `${a.slug}: main input ${f.name}`);
+		assert.ok(a.outputFields.length >= 3, `${a.slug}: output fields`);
+		if (a.datasetFields.length) for (const f of a.outputFields) assert.ok(a.datasetFields.includes(f), `${a.slug}: output ${f} not in dataset schema`);
+		assert.ok(a.clayToken && a.inputFieldNames.includes(a.clayToken.field), `${a.slug}: clay token field`);
 	}
+});
+
+const sampleJson = (body) => JSON.parse(body.replace(/\{\{[^}]+\}\}/g, '"sample"'));
+
+for (const a of catalog.actors) {
+	test(`all actors: ${a.slug} has Clay, Make, n8n and README templates`, () => {
+		for (const rel of [`clay/${a.slug}.clay.json`, `clay/${a.slug}.input.txt`, `make/${a.slug}.blueprint.json`, `n8n/${a.slug}.workflow.json`, `readme-snippet/${a.slug}.md`])
+			assert.ok(fs.existsSync(path.join(T, rel)), `missing ${rel}`);
+
+		if (!CLAY_REQUIRED.includes(a.slug)) {
+			const meta = readJson(path.join(T, 'clay', `${a.slug}.clay.json`));
+			const body = fs.readFileSync(path.join(T, 'clay', `${a.slug}.input.txt`), 'utf8');
+			assert.equal(meta.inputJson, body);
+			assert.equal(meta.actorId, a.actorId);
+			assert.ok(!/"\{\{/.test(body), 'Clay tokens must not be quoted');
+			const tokens = [...body.matchAll(/\{\{([^}]+)\}\}/g)].map((m) => m[1]);
+			assert.equal(tokens.length, 1);
+			assert.ok(meta.requiredColumns[tokens[0]] && meta.conditionalRun.includes(`{{${tokens[0]}}}`));
+			for (const key of Object.keys(sampleJson(body))) assert.ok(a.inputFieldNames.includes(key), `clay key ${key}`);
+			for (const p of Object.values(meta.outputColumns)) assert.ok(a.outputFields.includes(p));
+		}
+
+		const bp = readJson(path.join(T, 'make', `${a.slug}.blueprint.json`));
+		const [run, items, sheet] = bp.flow;
+		assert.equal(run.module, 'apify:runActorNew');
+		assert.equal(catById[run.mapper.actorId], a);
+		assert.equal(run.mapper.runSync, true);
+		assert.equal(run.mapper.maxTotalChargeUsd, 1);
+		const input = JSON.parse(run.mapper[`inputBody${a.actorId}`]);
+		for (const key of Object.keys(input)) assert.ok(a.inputFieldNames.includes(key), `make input ${key}`);
+		assert.ok(input[a.rowLimitField] > 0 && input[a.rowLimitField] <= 10);
+		assert.equal(items.module, 'apify:fetchDatasetItems');
+		assert.equal(items.mapper.datasetId, '{{1.defaultDatasetId}}');
+		assert.equal(sheet.module, 'google-sheets:addRow');
+		const refs = [...JSON.stringify(sheet.mapper).matchAll(/\{\{2\.([A-Za-z_][A-Za-z0-9_]*)\}\}/g)].map((m) => m[1]);
+		assert.ok(refs.length >= 3);
+		for (const r of refs) assert.ok(a.outputFields.includes(r), `make maps unknown field ${r}`);
+
+		const wf = readJson(path.join(T, 'n8n', `${a.slug}.workflow.json`));
+		const cat = wf.nodes.find((n) => n.type === CATALOG_TYPE);
+		assert.equal(cat.parameters.actor, a.slug);
+	});
+}
+
+const BANNED = [/opendata\.best/i, /\bworkers?\b/i, /egress/i, /\bbrokers?\b/i, /\bvps\b/i, /cloudflare/i, /bypass/i, /\bCursor\b/, /!/, /^#{1,2} /m, /control[\s-]*plane/i, /proxy/i];
+test('readme snippets: one lint-safe Integrations block per public Actor', () => {
+	const all = readJson(path.join(T, 'readme-snippet/snippets.json'));
+	assert.deepEqual(Object.keys(all).sort(), Object.keys(catBySlug).sort());
+	for (const [slug, s] of Object.entries(all)) {
+		const a = catBySlug[slug];
+		assert.equal(fs.readFileSync(path.join(T, 'readme-snippet', `${slug}.md`), 'utf8'), s.full);
+		for (const text of [s.full, s.compact, s.block, s.bare]) {
+			assert.ok(text.startsWith('### Integrations\n'), `${slug}: H3 heading`);
+			for (const re of BANNED) assert.ok(!re.test(text), `${slug}: banned ${re}`);
+			for (const m of text.matchAll(/lentic_clockss[/~]([\w-]+)/g)) assert.equal(m[1], a.actorName, `${slug}: foreign Actor reference`);
+			for (const need of [`lentic_clockss/${a.actorName}`, 'n8n-nodes-opendata-actors', 'maxTotalChargeUsd', 'Run Apify Actor', 'Run an Actor', 'Get Dataset Items', 'https://github.com/kaneliu120/n8n-nodes-opendata-actors'])
+				assert.ok(text.includes(need), `${slug}: missing ${need}`);
+			const examples = [...text.matchAll(/(\{".*?\})(?=`|$)/gm)].map((m) => m[1]);
+			assert.ok(examples.length >= 1, `${slug}: JSON example`);
+			for (const ex of examples) for (const key of Object.keys(sampleJson(ex))) assert.ok(a.inputFieldNames.includes(key), `${slug}: snippet key ${key}`);
+		}
+		assert.ok(s.compact.split(/\s+/).length < s.full.split(/\s+/).length);
+		assert.ok(/```text\n[\s\S]*```/.test(s.block), `${slug}: block variant keeps details in a text fence`);
+	}
+});
+
+test('no Cursor client references anywhere in the repo', () => {
+	const hits = [];
+	const walk = (dir) => {
+		for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+			if (['node_modules', '.git', 'dist'].includes(ent.name)) continue;
+			const p = path.join(dir, ent.name);
+			if (ent.isDirectory()) walk(p);
+			else if (/\.(md|json|txt|ts|mjs|cjs|py|yml)$/.test(ent.name) && /\bCursor\b/.test(fs.readFileSync(p, 'utf8'))) hits.push(path.relative(ROOT, p));
+		}
+	};
+	walk(ROOT);
+	assert.deepEqual(hits.filter((h) => h !== 'test/templates.test.mjs'), []);
 });

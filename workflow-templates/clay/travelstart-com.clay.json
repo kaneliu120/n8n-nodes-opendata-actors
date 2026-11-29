@@ -1,0 +1,27 @@
+{
+  "title": "Travelstart Flights Hotels and Buses Data (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/travelstart-scraper",
+  "actorId": "lentic_clockss~travelstart-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/travelstart-scraper",
+  "inputJsonFile": "travelstart-com.input.txt",
+  "inputJson": "{\n  \"mode\": \"suggestions\",\n  \"query\": {{Query}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Query": "Text column with one query value, for example \"JNB\""
+  },
+  "conditionalRun": "{{Query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Price Text": "priceText",
+    "Departure Date": "departureDate",
+    "Airline Name": "airlineName",
+    "Airline Code": "airlineCode",
+    "Amount": "amount",
+    "Cabin": "cabin",
+    "Country Site": "countrySite",
+    "Currency Code": "currencyCode"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

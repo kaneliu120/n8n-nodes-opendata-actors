@@ -1,0 +1,6 @@
+{
+  "market": "fr",
+  "citySlug": {{City slug}},
+  "categorySlug": "femme-de-menage",
+  "maxResults": 10
+}

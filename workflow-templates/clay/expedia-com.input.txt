@@ -1,0 +1,5 @@
+{
+  "service": "hotels",
+  "destination": {{Destination}},
+  "maxResults": 10
+}

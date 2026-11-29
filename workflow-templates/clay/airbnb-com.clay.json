@@ -1,0 +1,28 @@
+{
+  "title": "Airbnb Stays Listings Prices and Reviews Data (one Clay row = one destination value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/airbnb-listings-scraper",
+  "actorId": "lentic_clockss~airbnb-listings-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/airbnb-listings-scraper",
+  "inputJsonFile": "airbnb-com.input.txt",
+  "inputJson": "{\n  \"destination\": {{Destination}},\n  \"market\": \"FR\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Destination": "Text column with one destination value, for example \"Paris\""
+  },
+  "conditionalRun": "{{Destination}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Platform": "platform",
+    "Name": "name",
+    "Url": "url",
+    "Price": "price",
+    "Price Is Total": "priceIsTotal",
+    "Price Qualifier": "priceQualifier",
+    "Total Price": "totalPrice",
+    "Nights": "nights",
+    "Currency": "currency",
+    "Rating": "rating"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

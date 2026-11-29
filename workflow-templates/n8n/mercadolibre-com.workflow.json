@@ -1,0 +1,236 @@
+{
+  "name": "Mercado Libre Scraper | Stores, Products & Categories → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Mercado Libre Scraper | Stores, Products & Categories\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run mercadolibre-scraper**. Main fields: `mode`, `countrySite`.\n4. Point **Save to Google Sheets** at a sheet with the columns siteId, countrySite, item_id, product_id, user_product_id, title, currency, price, previous_price, discount_label, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/mercadolibre-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "bd93f8e7-b226-47cf-aa7b-5e21456e3b51",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "0a83c038-57f7-49cc-ade0-d90028755919",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "mercadolibre-com",
+        "actorInput": "{\n  \"mode\": \"tiendas\",\n  \"countrySite\": \"mercadolibre.com.ar\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "39ebe25c-d26c-4a5d-aa1a-4359f0448c47",
+      "name": "Run mercadolibre-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "mercadolibre-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "siteId": "={{ typeof $json.siteId === 'object' ? JSON.stringify($json.siteId) : $json.siteId }}",
+            "countrySite": "={{ typeof $json.countrySite === 'object' ? JSON.stringify($json.countrySite) : $json.countrySite }}",
+            "item_id": "={{ typeof $json.item_id === 'object' ? JSON.stringify($json.item_id) : $json.item_id }}",
+            "product_id": "={{ typeof $json.product_id === 'object' ? JSON.stringify($json.product_id) : $json.product_id }}",
+            "user_product_id": "={{ typeof $json.user_product_id === 'object' ? JSON.stringify($json.user_product_id) : $json.user_product_id }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "currency": "={{ typeof $json.currency === 'object' ? JSON.stringify($json.currency) : $json.currency }}",
+            "price": "={{ typeof $json.price === 'object' ? JSON.stringify($json.price) : $json.price }}",
+            "previous_price": "={{ typeof $json.previous_price === 'object' ? JSON.stringify($json.previous_price) : $json.previous_price }}",
+            "discount_label": "={{ typeof $json.discount_label === 'object' ? JSON.stringify($json.discount_label) : $json.discount_label }}",
+            "source": "mercadolibre-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "siteId",
+              "displayName": "siteId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "countrySite",
+              "displayName": "countrySite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "item_id",
+              "displayName": "item_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_id",
+              "displayName": "product_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "user_product_id",
+              "displayName": "user_product_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "previous_price",
+              "displayName": "previous_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "discount_label",
+              "displayName": "discount_label",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2afb0997-a65b-4b7e-a03b-517344f18887",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run mercadolibre-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run mercadolibre-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

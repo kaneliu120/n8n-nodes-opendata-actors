@@ -1,0 +1,28 @@
+{
+  "title": "Nextdoor Neighborhoods and Businesses Data (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/nextdoor-scraper",
+  "actorId": "lentic_clockss~nextdoor-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/nextdoor-scraper",
+  "inputJsonFile": "nextdoor-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Business search query}},\n  \"city\": \"hillsboro--or\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Business search query": "Text column with one query value, for example \"plumber\""
+  },
+  "conditionalRun": "{{Business search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Kind": "kind",
+    "Name": "name",
+    "Slug": "slug",
+    "Url": "url",
+    "Topic": "topic",
+    "City": "city",
+    "Market": "market",
+    "Country": "country",
+    "Content Nextdoor Id": "contentNextdoorId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

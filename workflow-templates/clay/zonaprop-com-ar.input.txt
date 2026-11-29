@@ -1,0 +1,5 @@
+{
+  "geo": {{Geo}},
+  "operation": "alquiler",
+  "maxResults": 10
+}

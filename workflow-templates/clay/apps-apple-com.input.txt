@@ -1,0 +1,5 @@
+{
+  "term": {{Search term}},
+  "country": "us",
+  "maxResults": 10
+}

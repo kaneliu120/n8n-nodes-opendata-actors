@@ -1,0 +1,4 @@
+{
+  "keyword": {{Keyword alias}},
+  "maxResults": 10
+}

@@ -1,0 +1,28 @@
+{
+  "title": "99.co Singapore and Indonesia Property (one Clay row = one market value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/ninetynine-co-sg-scraper",
+  "actorId": "lentic_clockss~ninetynine-co-sg-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/ninetynine-co-sg-scraper",
+  "inputJsonFile": "ninetynine-co-sg.input.txt",
+  "inputJson": "{\n  \"market\": {{Market}},\n  \"propertyType\": \"hdb\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Market": "Text column with one market value, for example \"SG\""
+  },
+  "conditionalRun": "{{Market}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Url": "url",
+    "Source": "source",
+    "Market": "market",
+    "Source Country": "sourceCountry",
+    "Source Layer": "sourceLayer",
+    "Page Type": "pageType",
+    "Channel": "channel",
+    "Operation Type": "operationType",
+    "Property Type": "propertyType"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

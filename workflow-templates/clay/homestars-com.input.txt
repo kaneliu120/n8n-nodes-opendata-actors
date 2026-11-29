@@ -1,0 +1,4 @@
+{
+  "city": {{City slug}},
+  "maxResults": 10
+}

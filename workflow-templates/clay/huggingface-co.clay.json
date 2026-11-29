@@ -1,0 +1,28 @@
+{
+  "title": "Hugging Face Models Datasets and Spaces Data (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/huggingface-scraper",
+  "actorId": "lentic_clockss~huggingface-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/huggingface-scraper",
+  "inputJsonFile": "huggingface-co.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"searchType\": \"models\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"bert\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Model Id": "modelId",
+    "Owner": "owner",
+    "Name": "name",
+    "Kind": "kind",
+    "Url": "url",
+    "Downloads": "downloads",
+    "Likes": "likes",
+    "Private": "private",
+    "Pipeline Tag": "pipelineTag"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

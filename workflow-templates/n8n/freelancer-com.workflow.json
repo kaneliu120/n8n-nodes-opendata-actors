@@ -1,0 +1,236 @@
+{
+  "name": "Freelancer.com Scraper - Jobs, Profiles & Contests → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Freelancer.com Scraper - Jobs, Profiles & Contests\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run freelancer-scraper**. Main fields: `skills`.\n4. Point **Save to Google Sheets** at a sheet with the columns id, projectUrl, projectId, title, status, isHourly, currency, budgetMin, budgetMax, budgetRange, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxItems`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/freelancer-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "0851625b-26c2-43c3-a7f7-ffd8bcbf5003",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8daa9001-0e01-45e7-a4f2-2b82a735a63a",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "freelancer-com",
+        "actorInput": "{\n  \"skills\": [\n    \"python\"\n  ]\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "9c3c0440-fd53-4e48-a6d4-bf5df50924ba",
+      "name": "Run freelancer-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "freelancer-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ typeof $json.id === 'object' ? JSON.stringify($json.id) : $json.id }}",
+            "projectUrl": "={{ typeof $json.projectUrl === 'object' ? JSON.stringify($json.projectUrl) : $json.projectUrl }}",
+            "projectId": "={{ typeof $json.projectId === 'object' ? JSON.stringify($json.projectId) : $json.projectId }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "status": "={{ typeof $json.status === 'object' ? JSON.stringify($json.status) : $json.status }}",
+            "isHourly": "={{ typeof $json.isHourly === 'object' ? JSON.stringify($json.isHourly) : $json.isHourly }}",
+            "currency": "={{ typeof $json.currency === 'object' ? JSON.stringify($json.currency) : $json.currency }}",
+            "budgetMin": "={{ typeof $json.budgetMin === 'object' ? JSON.stringify($json.budgetMin) : $json.budgetMin }}",
+            "budgetMax": "={{ typeof $json.budgetMax === 'object' ? JSON.stringify($json.budgetMax) : $json.budgetMax }}",
+            "budgetRange": "={{ typeof $json.budgetRange === 'object' ? JSON.stringify($json.budgetRange) : $json.budgetRange }}",
+            "source": "freelancer-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "projectUrl",
+              "displayName": "projectUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "projectId",
+              "displayName": "projectId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isHourly",
+              "displayName": "isHourly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budgetMin",
+              "displayName": "budgetMin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budgetMax",
+              "displayName": "budgetMax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budgetRange",
+              "displayName": "budgetRange",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "16acd476-a8af-4185-aee3-b7894ba0383a",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run freelancer-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run freelancer-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

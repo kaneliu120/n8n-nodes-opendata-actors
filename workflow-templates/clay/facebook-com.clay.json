@@ -1,0 +1,28 @@
+{
+  "title": "Facebook Ad Library Scraper (one Clay row = one searchQuery value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/facebook-ad-library-scraper",
+  "actorId": "lentic_clockss~facebook-ad-library-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/facebook-ad-library-scraper",
+  "inputJsonFile": "facebook-com.input.txt",
+  "inputJson": "{\n  \"searchQuery\": {{Search Query}},\n  \"country\": \"US\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search Query": "Text column with one searchQuery value, for example \"shopify\""
+  },
+  "conditionalRun": "{{Search Query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Ad Archive Id": "adArchiveId",
+    "Page Id": "pageId",
+    "Page Name": "pageName",
+    "Page Profile Url": "pageProfileUrl",
+    "Page Profile Picture Url": "pageProfilePictureUrl",
+    "Body Text": "bodyText",
+    "Title": "title",
+    "Link Url": "linkUrl",
+    "Cta Text": "ctaText",
+    "Display Format": "displayFormat"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

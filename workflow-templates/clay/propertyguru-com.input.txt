@@ -1,0 +1,5 @@
+{
+  "location": {{Location}},
+  "propertyType": "condo",
+  "maxItems": 10
+}

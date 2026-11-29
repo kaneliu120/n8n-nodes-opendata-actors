@@ -1,0 +1,28 @@
+{
+  "title": "Realtor.ca Canadian MLS Property Listings (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/realtor-ca-scraper",
+  "actorId": "lentic_clockss~realtor-ca-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/realtor-ca-scraper",
+  "inputJsonFile": "realtor-ca.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Saskatoon, SK\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Listing Id": "listingId",
+    "Mls Number": "mlsNumber",
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Country": "country",
+    "Authority": "authority",
+    "Listing Type": "listingType",
+    "Property Type Group": "propertyTypeGroup",
+    "Property Search Type": "propertySearchType"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

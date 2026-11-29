@@ -1,0 +1,28 @@
+{
+  "title": "ImmoScout24 Germany Austria and Spain (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/immobilienscout24-scraper",
+  "actorId": "lentic_clockss~immobilienscout24-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/immobilienscout24-scraper",
+  "inputJsonFile": "immobilienscout24-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Berlin\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Channel": "channel",
+    "Real Estate Type": "realEstateType",
+    "Property Category": "propertyCategory",
+    "Title": "title",
+    "Price Amount": "priceAmount",
+    "Price Currency": "priceCurrency"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

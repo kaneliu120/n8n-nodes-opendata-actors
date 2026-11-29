@@ -1,0 +1,28 @@
+{
+  "title": "iFood Brazil Restaurants and Menus (one Clay row = one searchTerm value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/ifood-scraper",
+  "actorId": "lentic_clockss~ifood-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/ifood-scraper",
+  "inputJsonFile": "ifood-com-br.input.txt",
+  "inputJson": "{\n  \"searchTerm\": {{Search term}},\n  \"citySlug\": \"sao-paulo-sp\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search term": "Text column with one searchTerm value, for example \"pizza\""
+  },
+  "conditionalRun": "{{Search term}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Item Type": "itemType",
+    "Merchant Uuid": "merchantUuid",
+    "Name": "name",
+    "Title": "title",
+    "City Slug": "citySlug",
+    "Country": "country",
+    "Source": "source",
+    "Image Url": "imageUrl",
+    "Intention Label": "intentionLabel",
+    "Intention Type": "intentionType"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

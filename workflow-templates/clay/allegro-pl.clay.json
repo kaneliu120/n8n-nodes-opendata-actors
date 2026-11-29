@@ -1,0 +1,28 @@
+{
+  "title": "Allegro Products Prices and Sellers (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/allegro-scraper",
+  "actorId": "lentic_clockss~allegro-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/allegro-scraper",
+  "inputJsonFile": "allegro-pl.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"country\": \"pl\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"rower\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Offer Id": "offerId",
+    "Product Id": "productId",
+    "Title": "title",
+    "Url": "url",
+    "Vendor": "vendor",
+    "Price": "price",
+    "Price Cents": "priceCents",
+    "Currency": "currency",
+    "Category Id": "categoryId",
+    "Category Path": "categoryPath"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "SeLoger France Property Listings Data (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/seloger-property-scraper",
+  "actorId": "lentic_clockss~seloger-property-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/seloger-property-scraper",
+  "inputJsonFile": "seloger-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"nantes\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Cps": "cps",
+    "Legacy Id": "legacyId",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Source Search Url": "sourceSearchUrl",
+    "Brand": "brand",
+    "Portal": "portal",
+    "Status": "status"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

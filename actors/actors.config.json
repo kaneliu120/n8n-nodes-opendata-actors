@@ -138,9 +138,10 @@
     {
       "name": "n8n-nodes-opendata-actors",
       "title": "OpenData Best B2B Actors",
-      "description": "n8n nodes for 10 OpenData Best Apify Actors: US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages and Realtor.com, with spend caps and AI-agent friendly output",
+      "description": "n8n nodes for all 127 public OpenData Best Apify Actors: one catalog node for ecommerce, jobs, travel, real estate, food delivery, events and B2B data, plus 10 dedicated lead nodes (US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com), with spend caps and AI-agent friendly output",
+      "catalog": true,
       "actors": ["us-permits-licenses", "thomasnet-com", "kompass-com", "globalsources-com", "google-maps-scraper", "angi-com", "indiamart-com", "europages-com", "realtor-com", "realtor-com-agents"],
-      "keywords": ["b2b leads", "lead generation", "apify", "permits", "suppliers", "google maps", "real estate"]
+      "keywords": ["b2b leads", "lead generation", "apify", "permits", "suppliers", "google maps", "real estate", "web scraping", "ecommerce", "jobs", "travel"]
     },
     {
       "name": "n8n-nodes-us-permits-licenses",

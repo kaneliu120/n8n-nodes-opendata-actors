@@ -1,0 +1,4 @@
+{
+  "location": {{Location path}},
+  "maxResults": 10
+}

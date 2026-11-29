@@ -1,0 +1,28 @@
+{
+  "title": "Freelancer Jobs Profiles and Contests (one Clay row = one skills value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/freelancer-scraper",
+  "actorId": "lentic_clockss~freelancer-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/freelancer-scraper",
+  "inputJsonFile": "freelancer-com.input.txt",
+  "inputJson": "{\n  \"skills\": [\n    {{Skills or search keywords}}\n  ],\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Skills or search keywords": "Text column with one skills value, for example \"python\""
+  },
+  "conditionalRun": "{{Skills or search keywords}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Project Url": "projectUrl",
+    "Project Id": "projectId",
+    "Title": "title",
+    "Status": "status",
+    "Is Hourly": "isHourly",
+    "Currency": "currency",
+    "Budget Min": "budgetMin",
+    "Budget Max": "budgetMax",
+    "Budget Range": "budgetRange"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

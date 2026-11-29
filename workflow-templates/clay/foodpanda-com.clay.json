@@ -1,0 +1,28 @@
+{
+  "title": "Foodpanda Asia Restaurants and Menus (one Clay row = one citySlug value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/foodpanda-scraper",
+  "actorId": "lentic_clockss~foodpanda-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/foodpanda-scraper",
+  "inputJsonFile": "foodpanda-com.input.txt",
+  "inputJson": "{\n  \"market\": \"sg\",\n  \"citySlug\": {{City slug}},\n  \"cuisineSlug\": \"pizza\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City slug": "Text column with one citySlug value, for example \"singapore\""
+  },
+  "conditionalRun": "{{City slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Item Type": "itemType",
+    "Code": "code",
+    "Vendor Code": "vendorCode",
+    "Id": "id",
+    "Slug": "slug",
+    "Name": "name",
+    "Title": "title",
+    "Url": "url",
+    "Market": "market",
+    "City": "city"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

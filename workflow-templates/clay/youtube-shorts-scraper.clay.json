@@ -1,0 +1,28 @@
+{
+  "title": "YouTube Shorts Scraper - Views & Channel Data (one Clay row = one searchQueries value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/youtube-shorts-scraper",
+  "actorId": "lentic_clockss~youtube-shorts-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/youtube-shorts-scraper",
+  "inputJsonFile": "youtube-shorts-scraper.input.txt",
+  "inputJson": "{\n  \"searchQueries\": [\n    {{Search queries}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search queries": "Text column with one searchQueries value, for example \"cooking tips\""
+  },
+  "conditionalRun": "{{Search queries}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Video Id": "videoId",
+    "Title": "title",
+    "Url": "url",
+    "View Count": "viewCount",
+    "View Count Text": "viewCountText",
+    "Like Count": "likeCount",
+    "Thumbnail Url": "thumbnailUrl",
+    "Accessibility Text": "accessibilityText",
+    "Channel Name": "channelName",
+    "Channel Id": "channelId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

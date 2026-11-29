@@ -1,0 +1,28 @@
+{
+  "title": "ASOS Fashion Products Prices and Stock (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/asos-scraper",
+  "actorId": "lentic_clockss~asos-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/asos-scraper",
+  "inputJsonFile": "asos-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"browseCountry\": \"GB\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"linen shirt\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Name": "name",
+    "Price": "price",
+    "Colour": "colour",
+    "Colour Way Id": "colourWayId",
+    "Brand Name": "brandName",
+    "Has Variant Colours": "hasVariantColours",
+    "Has Multiple Prices": "hasMultiplePrices",
+    "Group Id": "groupId",
+    "Product Code": "productCode"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

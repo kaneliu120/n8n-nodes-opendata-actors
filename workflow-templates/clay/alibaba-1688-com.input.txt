@@ -1,0 +1,5 @@
+{
+  "keyword": {{Search keyword}},
+  "market": "US",
+  "maxResults": 10
+}

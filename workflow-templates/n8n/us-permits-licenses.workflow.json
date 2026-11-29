@@ -1,0 +1,236 @@
+{
+  "name": "US Building Permits & Business Licenses Scraper → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## US Building Permits & Business Licenses Scraper\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run us-permits-licenses-scraper**. Main fields: `zipCodes`.\n4. Point **Save to Google Sheets** at a sheet with the columns recordDate, status, permitId, permitType, description, estimatedCost, contractor, licenseId, licenseType, holderName, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/us-permits-licenses-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "2d53f0a5-5d81-4deb-a1fc-c6210de377e9",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d05517b1-a2d2-459a-ab7b-22843b4ea41c",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "us-permits-licenses",
+        "actorInput": "{\n  \"zipCodes\": [\n    \"78701\"\n  ]\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "27dc8611-cf6c-4159-a23f-f7cb8b1bb3e0",
+      "name": "Run us-permits-licenses-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "us-permits-licenses",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "recordDate": "={{ typeof $json.recordDate === 'object' ? JSON.stringify($json.recordDate) : $json.recordDate }}",
+            "status": "={{ typeof $json.status === 'object' ? JSON.stringify($json.status) : $json.status }}",
+            "permitId": "={{ typeof $json.permitId === 'object' ? JSON.stringify($json.permitId) : $json.permitId }}",
+            "permitType": "={{ typeof $json.permitType === 'object' ? JSON.stringify($json.permitType) : $json.permitType }}",
+            "description": "={{ typeof $json.description === 'object' ? JSON.stringify($json.description) : $json.description }}",
+            "estimatedCost": "={{ typeof $json.estimatedCost === 'object' ? JSON.stringify($json.estimatedCost) : $json.estimatedCost }}",
+            "contractor": "={{ typeof $json.contractor === 'object' ? JSON.stringify($json.contractor) : $json.contractor }}",
+            "licenseId": "={{ typeof $json.licenseId === 'object' ? JSON.stringify($json.licenseId) : $json.licenseId }}",
+            "licenseType": "={{ typeof $json.licenseType === 'object' ? JSON.stringify($json.licenseType) : $json.licenseType }}",
+            "holderName": "={{ typeof $json.holderName === 'object' ? JSON.stringify($json.holderName) : $json.holderName }}",
+            "source": "us-permits-licenses",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "recordDate",
+              "displayName": "recordDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "permitId",
+              "displayName": "permitId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "permitType",
+              "displayName": "permitType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estimatedCost",
+              "displayName": "estimatedCost",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contractor",
+              "displayName": "contractor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "licenseId",
+              "displayName": "licenseId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "licenseType",
+              "displayName": "licenseType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "holderName",
+              "displayName": "holderName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6cbe7998-29ea-4500-af6f-339ba1cb7e51",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run us-permits-licenses-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run us-permits-licenses-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

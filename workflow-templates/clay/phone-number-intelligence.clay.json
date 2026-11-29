@@ -1,0 +1,28 @@
+{
+  "title": "Phone Number Validator - Bulk Format & Carrier Lookup (one Clay row = one phoneNumbers value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/phone-number-intelligence",
+  "actorId": "lentic_clockss~phone-number-intelligence",
+  "storeUrl": "https://apify.com/lentic_clockss/phone-number-intelligence",
+  "inputJsonFile": "phone-number-intelligence.input.txt",
+  "inputJson": "{\n  \"phoneNumbers\": [\n    {{Phone numbers}}\n  ],\n  \"defaultRegion\": \"US\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Phone numbers": "Text column with one phoneNumbers value, for example \"+1 555 0100\""
+  },
+  "conditionalRun": "{{Phone numbers}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Input": "input",
+    "Input Index": "inputIndex",
+    "Possible": "possible",
+    "Valid Number Plan": "validNumberPlan",
+    "Valid": "valid",
+    "Normalized E164": "normalizedE164",
+    "Phone Number E164": "phoneNumberE164",
+    "International": "international",
+    "National": "national",
+    "Country Calling Code": "countryCallingCode"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

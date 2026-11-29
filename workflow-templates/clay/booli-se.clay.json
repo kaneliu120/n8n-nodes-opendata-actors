@@ -1,0 +1,28 @@
+{
+  "title": "Booli Sweden Listings Sold Prices and Agents (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/booli-scraper",
+  "actorId": "lentic_clockss~booli-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/booli-scraper",
+  "inputJsonFile": "booli-se.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"channel\": \"till-salu\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Lund\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Country": "country",
+    "Authority": "authority",
+    "Listing Id": "listingId",
+    "Booli Id": "booliId",
+    "Channel": "channel",
+    "Listing Type": "listingType",
+    "Street Address": "streetAddress"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Rightmove UK Property Sale and Rent (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/rightmove-property-scraper",
+  "actorId": "lentic_clockss~rightmove-property-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/rightmove-property-scraper",
+  "inputJsonFile": "rightmove-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"channel\": \"BUY\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Edinburgh\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Listing Id": "listingId",
+    "Url": "url",
+    "Listing Url": "listingUrl",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Authority": "authority",
+    "Country": "country",
+    "Name": "name",
+    "Type": "type"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

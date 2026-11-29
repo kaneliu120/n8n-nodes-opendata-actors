@@ -1,0 +1,4 @@
+{
+  "keyword": {{Job keyword}},
+  "maxResults": 10
+}

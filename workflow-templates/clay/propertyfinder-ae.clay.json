@@ -1,0 +1,28 @@
+{
+  "title": "Property Finder MENA Listings and Insights (one Clay row = one locationSlug value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/property-finder-uae-scraper",
+  "actorId": "lentic_clockss~property-finder-uae-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/property-finder-uae-scraper",
+  "inputJsonFile": "propertyfinder-ae.input.txt",
+  "inputJson": "{\n  \"locationSlug\": {{Location slug}},\n  \"channel\": \"RENT\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location slug": "Text column with one locationSlug value, for example \"dubai\""
+  },
+  "conditionalRun": "{{Location slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Listing Id": "listingId",
+    "Reference": "reference",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Market": "market",
+    "Country": "country",
+    "Channel": "channel",
+    "Category": "category"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

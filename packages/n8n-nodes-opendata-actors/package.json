@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-opendata-actors",
 	"version": "0.1.0",
-	"description": "n8n nodes for 10 OpenData Best Apify Actors: US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages and Realtor.com, with spend caps and AI-agent friendly output",
+	"description": "n8n nodes for all 127 public OpenData Best Apify Actors: one catalog node for ecommerce, jobs, travel, real estate, food delivery, events and B2B data, plus 10 dedicated lead nodes (US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com), with spend caps and AI-agent friendly output",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n-nodes",
@@ -14,7 +14,11 @@
 		"permits",
 		"suppliers",
 		"google maps",
-		"real estate"
+		"real estate",
+		"web scraping",
+		"ecommerce",
+		"jobs",
+		"travel"
 	],
 	"license": "MIT",
 	"homepage": "https://github.com/kaneliu120/n8n-nodes-opendata-actors/tree/main/packages/n8n-nodes-opendata-actors#readme",
@@ -51,6 +55,7 @@
 			"dist/credentials/ApifyApi.credentials.js"
 		],
 		"nodes": [
+			"dist/nodes/OpenDataCatalog/OpenDataCatalog.node.js",
 			"dist/nodes/OpenDataUsPermitsLicenses/OpenDataUsPermitsLicenses.node.js",
 			"dist/nodes/OpenDataThomasnetSuppliers/OpenDataThomasnetSuppliers.node.js",
 			"dist/nodes/OpenDataKompassCompanies/OpenDataKompassCompanies.node.js",

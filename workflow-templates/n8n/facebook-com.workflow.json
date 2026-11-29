@@ -1,0 +1,236 @@
+{
+  "name": "Facebook Ad Library Scraper → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Facebook Ad Library Scraper\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run facebook-ad-library-scraper**. Main fields: `searchQuery`, `country`.\n4. Point **Save to Google Sheets** at a sheet with the columns adArchiveId, pageId, pageName, pageProfileUrl, pageProfilePictureUrl, bodyText, title, linkUrl, ctaText, displayFormat, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/facebook-ad-library-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "ba0c7e03-7310-4af7-abcd-952e131503de",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "55e659a7-bd10-456e-af9d-67303029549e",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "facebook-com",
+        "actorInput": "{\n  \"searchQuery\": \"shopify\",\n  \"country\": \"US\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "43701410-f1e2-417f-aec9-8f9b19570da2",
+      "name": "Run facebook-ad-library-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "facebook-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "adArchiveId": "={{ typeof $json.adArchiveId === 'object' ? JSON.stringify($json.adArchiveId) : $json.adArchiveId }}",
+            "pageId": "={{ typeof $json.pageId === 'object' ? JSON.stringify($json.pageId) : $json.pageId }}",
+            "pageName": "={{ typeof $json.pageName === 'object' ? JSON.stringify($json.pageName) : $json.pageName }}",
+            "pageProfileUrl": "={{ typeof $json.pageProfileUrl === 'object' ? JSON.stringify($json.pageProfileUrl) : $json.pageProfileUrl }}",
+            "pageProfilePictureUrl": "={{ typeof $json.pageProfilePictureUrl === 'object' ? JSON.stringify($json.pageProfilePictureUrl) : $json.pageProfilePictureUrl }}",
+            "bodyText": "={{ typeof $json.bodyText === 'object' ? JSON.stringify($json.bodyText) : $json.bodyText }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "linkUrl": "={{ typeof $json.linkUrl === 'object' ? JSON.stringify($json.linkUrl) : $json.linkUrl }}",
+            "ctaText": "={{ typeof $json.ctaText === 'object' ? JSON.stringify($json.ctaText) : $json.ctaText }}",
+            "displayFormat": "={{ typeof $json.displayFormat === 'object' ? JSON.stringify($json.displayFormat) : $json.displayFormat }}",
+            "source": "facebook-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "adArchiveId",
+              "displayName": "adArchiveId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pageId",
+              "displayName": "pageId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pageName",
+              "displayName": "pageName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pageProfileUrl",
+              "displayName": "pageProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pageProfilePictureUrl",
+              "displayName": "pageProfilePictureUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "bodyText",
+              "displayName": "bodyText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkUrl",
+              "displayName": "linkUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ctaText",
+              "displayName": "ctaText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "displayFormat",
+              "displayName": "displayFormat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43f32a02-ca9d-49ab-a4ff-1ccacd9dacc3",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run facebook-ad-library-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run facebook-ad-library-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

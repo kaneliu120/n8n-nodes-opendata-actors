@@ -1,0 +1,27 @@
+{
+  "title": "Watsons Asia Pacific Products and Reviews (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/watsons-scraper",
+  "actorId": "lentic_clockss~watsons-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/watsons-scraper",
+  "inputJsonFile": "watsons-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"market\": \"ph\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"sunscreen\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Name": "name",
+    "Url": "url",
+    "Price": "price",
+    "Currency": "currency",
+    "Brand": "brand",
+    "Average Rating": "averageRating",
+    "Review Count": "reviewCount",
+    "Uid": "uid"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

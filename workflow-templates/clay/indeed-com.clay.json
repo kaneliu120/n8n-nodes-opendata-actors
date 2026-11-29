@@ -1,0 +1,28 @@
+{
+  "title": "Indeed Global Job Search (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/indeed-jobs-scraper",
+  "actorId": "lentic_clockss~indeed-jobs-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/indeed-jobs-scraper",
+  "inputJsonFile": "indeed-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Search keyword}},\n  \"location\": \"Phoenix, AZ\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one keyword value, for example \"pharmacist\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Source": "source",
+    "Job Id": "job_id",
+    "Job Id Hash": "job_id_hash",
+    "Job Key": "jobKey",
+    "Title": "title",
+    "Company": "company",
+    "Location Text": "location_text",
+    "City": "city",
+    "State": "state",
+    "Country": "country"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

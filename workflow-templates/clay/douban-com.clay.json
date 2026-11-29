@@ -1,0 +1,28 @@
+{
+  "title": "Douban Movies Books and Community Data (one Clay row = one subjectIds value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/douban-scraper",
+  "actorId": "lentic_clockss~douban-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/douban-scraper",
+  "inputJsonFile": "douban-com.input.txt",
+  "inputJson": "{\n  \"subjectIds\": [\n    {{Film book or music}}\n  ],\n  \"subjectType\": \"movie\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Film book or music": "Text column with one subjectIds value, for example \"1292052\""
+  },
+  "conditionalRun": "{{Film book or music}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Source": "source",
+    "Id": "id",
+    "Target Type": "targetType",
+    "Type Name": "typeName",
+    "Layout": "layout",
+    "Title": "title",
+    "Year": "year",
+    "Card Subtitle": "cardSubtitle",
+    "Cover Url": "coverUrl",
+    "Rating": "rating"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

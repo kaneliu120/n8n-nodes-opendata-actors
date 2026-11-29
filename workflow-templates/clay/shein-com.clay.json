@@ -1,0 +1,28 @@
+{
+  "title": "SHEIN Fashion Products Prices and Categories (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/shein-scraper",
+  "actorId": "lentic_clockss~shein-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/shein-scraper",
+  "inputJsonFile": "shein-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"region\": \"us\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"linen dress\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Goods Id": "goodsId",
+    "Url": "url",
+    "Product Url": "productUrl",
+    "Sale Price": "salePrice",
+    "Currency": "currency",
+    "Review Count": "reviewCount",
+    "Cat Id": "catId",
+    "Id": "id",
+    "Product Relation Id": "productRelationId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

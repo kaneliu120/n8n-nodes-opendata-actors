@@ -1,0 +1,5 @@
+{
+  "query": {{Search query}},
+  "host": "de",
+  "maxResults": 10
+}

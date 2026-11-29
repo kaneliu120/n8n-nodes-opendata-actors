@@ -1,0 +1,28 @@
+{
+  "title": "LinkedIn Scraper - Jobs, Profiles, Posts & Companies (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/linkedin-jobs-scraper",
+  "actorId": "lentic_clockss~linkedin-jobs-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/linkedin-jobs-scraper",
+  "inputJsonFile": "linkedin-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Search keyword}},\n  \"country\": \"gb\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one keyword value, for example \"data engineer\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Job Id": "jobId",
+    "Job Title": "jobTitle",
+    "Company Name": "companyName",
+    "Company Url": "companyUrl",
+    "Location": "location",
+    "Posted At": "postedAt",
+    "Employment Type": "employmentType",
+    "Experience Level": "experienceLevel",
+    "Job Function": "jobFunction",
+    "Industry": "industry"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

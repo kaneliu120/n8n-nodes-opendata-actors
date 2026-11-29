@@ -1,0 +1,28 @@
+{
+  "title": "Craigslist Scraper - Housing, Jobs and Cars (one Clay row = one locations value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/craigslist-housing-scraper",
+  "actorId": "lentic_clockss~craigslist-housing-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/craigslist-housing-scraper",
+  "inputJsonFile": "craigslist-com.input.txt",
+  "inputJson": "{\n  \"locations\": [\n    {{Craigslist area slugs}}\n  ],\n  \"category\": \"apa\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Craigslist area slugs": "Text column with one locations value, for example \"phoenix\""
+  },
+  "conditionalRun": "{{Craigslist area slugs}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Posting Id": "postingId",
+    "Title": "title",
+    "Price": "price",
+    "Price Currency": "priceCurrency",
+    "Price Text": "priceText",
+    "Category": "category",
+    "Search Category": "searchCategory",
+    "Category Section": "categorySection"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

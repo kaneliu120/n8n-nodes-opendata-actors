@@ -1,0 +1,28 @@
+{
+  "title": "Cdiscount France Products and Offers (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/cdiscount-scraper",
+  "actorId": "lentic_clockss~cdiscount-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/cdiscount-scraper",
+  "inputJsonFile": "cdiscount-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"ecouteurs\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Sku": "sku",
+    "Category Id": "categoryId",
+    "Url": "url",
+    "Title": "title",
+    "Price": "price",
+    "Currency": "currency",
+    "Rating": "rating",
+    "Review Count": "reviewCount",
+    "Mpos": "mpos",
+    "Offer Id": "offerId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

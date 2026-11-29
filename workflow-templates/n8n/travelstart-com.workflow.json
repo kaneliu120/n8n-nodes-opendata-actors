@@ -1,0 +1,226 @@
+{
+  "name": "Travelstart Scraper - Flights, Hotels and Buses → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Travelstart Scraper - Flights, Hotels and Buses\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run travelstart-scraper**. Main fields: `mode`, `query`.\n4. Point **Save to Google Sheets** at a sheet with the columns id, priceText, departureDate, airlineName, airlineCode, amount, cabin, countrySite, currencyCode, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/travelstart-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "225554b6-c897-48c5-a362-f0fe9d8c6e74",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "de4e577d-b0c3-48ad-a3be-d048d6c1310b",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "travelstart-com",
+        "actorInput": "{\n  \"mode\": \"suggestions\",\n  \"query\": \"JNB\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "10fe9813-94d2-4970-a655-dab48d1ebffe",
+      "name": "Run travelstart-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "travelstart-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ typeof $json.id === 'object' ? JSON.stringify($json.id) : $json.id }}",
+            "priceText": "={{ typeof $json.priceText === 'object' ? JSON.stringify($json.priceText) : $json.priceText }}",
+            "departureDate": "={{ typeof $json.departureDate === 'object' ? JSON.stringify($json.departureDate) : $json.departureDate }}",
+            "airlineName": "={{ typeof $json.airlineName === 'object' ? JSON.stringify($json.airlineName) : $json.airlineName }}",
+            "airlineCode": "={{ typeof $json.airlineCode === 'object' ? JSON.stringify($json.airlineCode) : $json.airlineCode }}",
+            "amount": "={{ typeof $json.amount === 'object' ? JSON.stringify($json.amount) : $json.amount }}",
+            "cabin": "={{ typeof $json.cabin === 'object' ? JSON.stringify($json.cabin) : $json.cabin }}",
+            "countrySite": "={{ typeof $json.countrySite === 'object' ? JSON.stringify($json.countrySite) : $json.countrySite }}",
+            "currencyCode": "={{ typeof $json.currencyCode === 'object' ? JSON.stringify($json.currencyCode) : $json.currencyCode }}",
+            "source": "travelstart-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceText",
+              "displayName": "priceText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "departureDate",
+              "displayName": "departureDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "airlineName",
+              "displayName": "airlineName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "airlineCode",
+              "displayName": "airlineCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cabin",
+              "displayName": "cabin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "countrySite",
+              "displayName": "countrySite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currencyCode",
+              "displayName": "currencyCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "797ac43d-2cb1-46b6-a104-dddf1ceddc0a",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run travelstart-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run travelstart-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

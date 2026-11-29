@@ -1,0 +1,6 @@
+{
+  "urls": [
+    {{Input URLs one row}}
+  ],
+  "maxResults": 10
+}

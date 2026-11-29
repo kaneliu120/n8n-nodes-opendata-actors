@@ -1,0 +1,28 @@
+{
+  "title": "Foodora Restaurants Menus and Offers (one Clay row = one citySlug value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/foodora-scraper",
+  "actorId": "lentic_clockss~foodora-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/foodora-scraper",
+  "inputJsonFile": "foodora-com.input.txt",
+  "inputJson": "{\n  \"market\": \"no\",\n  \"citySlug\": {{City or place}},\n  \"cuisineSlug\": \"pizza\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City or place": "Text column with one citySlug value, for example \"oslo\""
+  },
+  "conditionalRun": "{{City or place}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Item Type": "itemType",
+    "Id": "id",
+    "Code": "code",
+    "Vendor Code": "vendorCode",
+    "Slug": "slug",
+    "Name": "name",
+    "Title": "title",
+    "Url": "url",
+    "Market": "market",
+    "Latitude": "latitude"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

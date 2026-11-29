@@ -1,0 +1,5 @@
+{
+  "keyword": {{Keyword}},
+  "market": "ph",
+  "maxResults": 10
+}

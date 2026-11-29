@@ -1,0 +1,5 @@
+{
+  "location": {{Location}},
+  "propertyType": "APT",
+  "maxItems": 10
+}

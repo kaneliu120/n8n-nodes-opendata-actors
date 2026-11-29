@@ -1,0 +1,7 @@
+{
+  "locations": [
+    {{Craigslist area slugs}}
+  ],
+  "category": "apa",
+  "maxResults": 10
+}

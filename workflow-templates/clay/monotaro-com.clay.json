@@ -1,0 +1,28 @@
+{
+  "title": "MonotaRO Japan Industrial MRO Catalog (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/monotaro-scraper",
+  "actorId": "lentic_clockss~monotaro-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/monotaro-scraper",
+  "inputJsonFile": "monotaro-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Search keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one keyword value, for example \"手袋\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Url": "url",
+    "Review Count": "reviewCount",
+    "Sales Price": "salesPrice",
+    "Tax Price": "taxPrice",
+    "Avg Review Rank": "avgReviewRank",
+    "Brand Name": "brandName",
+    "Product Name": "productName",
+    "Can Order": "canOrder",
+    "Monotaro No": "monotaroNo"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

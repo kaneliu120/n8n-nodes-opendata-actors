@@ -1,0 +1,196 @@
+{
+  "name": "Global Sources Scraper - B2B Products & Suppliers → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Global Sources Scraper - B2B Products & Suppliers\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run globalsources-scraper**. Main fields: `query`.\n4. Point **Save to Google Sheets** at a sheet with the columns leadTime, categoryId, firstOnlineDate, maxContractLevel, fobPort, modelNumber, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/globalsources-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "4c351726-2518-4ed3-a81f-c4e0b950500c",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "95ec11eb-c53e-45d9-a8a3-aa74d9eada68",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "globalsources-com",
+        "actorInput": "{\n  \"query\": \"usb hub\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "f093593b-31aa-4634-af6c-3ad055ba0987",
+      "name": "Run globalsources-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "globalsources-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "leadTime": "={{ typeof $json.leadTime === 'object' ? JSON.stringify($json.leadTime) : $json.leadTime }}",
+            "categoryId": "={{ typeof $json.categoryId === 'object' ? JSON.stringify($json.categoryId) : $json.categoryId }}",
+            "firstOnlineDate": "={{ typeof $json.firstOnlineDate === 'object' ? JSON.stringify($json.firstOnlineDate) : $json.firstOnlineDate }}",
+            "maxContractLevel": "={{ typeof $json.maxContractLevel === 'object' ? JSON.stringify($json.maxContractLevel) : $json.maxContractLevel }}",
+            "fobPort": "={{ typeof $json.fobPort === 'object' ? JSON.stringify($json.fobPort) : $json.fobPort }}",
+            "modelNumber": "={{ typeof $json.modelNumber === 'object' ? JSON.stringify($json.modelNumber) : $json.modelNumber }}",
+            "source": "globalsources-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "leadTime",
+              "displayName": "leadTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoryId",
+              "displayName": "categoryId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "firstOnlineDate",
+              "displayName": "firstOnlineDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "maxContractLevel",
+              "displayName": "maxContractLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fobPort",
+              "displayName": "fobPort",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "modelNumber",
+              "displayName": "modelNumber",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a361b6e0-6727-4308-a8d4-670732aa2ae0",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run globalsources-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run globalsources-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

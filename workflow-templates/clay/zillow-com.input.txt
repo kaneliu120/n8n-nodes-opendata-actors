@@ -1,0 +1,6 @@
+{
+  "location": {{Location}},
+  "brand": "zillow",
+  "channel": "sale",
+  "maxResults": 10
+}

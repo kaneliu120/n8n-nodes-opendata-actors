@@ -1,0 +1,236 @@
+{
+  "name": "Google Play Scraper | Apps & Developer Emails → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Google Play Scraper | Apps & Developer Emails\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run google-play-scraper**. Main fields: `q`, `market`.\n4. Point **Save to Google Sheets** at a sheet with the columns packageId, name, developer, developerId, applicationCategory, ratingValue, ratingCount, installs, isPaid, containsAds, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/google-play-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "c36e6c7f-908e-4493-a0df-1abb0e6b9a3b",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "76d19985-fd5b-456a-a51a-06c6ee22a623",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "play-google-com",
+        "actorInput": "{\n  \"q\": \"tide chart\",\n  \"market\": \"us\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "d53d7f28-694e-4897-a576-88c6c7c76149",
+      "name": "Run google-play-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "play-google-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "packageId": "={{ typeof $json.packageId === 'object' ? JSON.stringify($json.packageId) : $json.packageId }}",
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "developer": "={{ typeof $json.developer === 'object' ? JSON.stringify($json.developer) : $json.developer }}",
+            "developerId": "={{ typeof $json.developerId === 'object' ? JSON.stringify($json.developerId) : $json.developerId }}",
+            "applicationCategory": "={{ typeof $json.applicationCategory === 'object' ? JSON.stringify($json.applicationCategory) : $json.applicationCategory }}",
+            "ratingValue": "={{ typeof $json.ratingValue === 'object' ? JSON.stringify($json.ratingValue) : $json.ratingValue }}",
+            "ratingCount": "={{ typeof $json.ratingCount === 'object' ? JSON.stringify($json.ratingCount) : $json.ratingCount }}",
+            "installs": "={{ typeof $json.installs === 'object' ? JSON.stringify($json.installs) : $json.installs }}",
+            "isPaid": "={{ typeof $json.isPaid === 'object' ? JSON.stringify($json.isPaid) : $json.isPaid }}",
+            "containsAds": "={{ typeof $json.containsAds === 'object' ? JSON.stringify($json.containsAds) : $json.containsAds }}",
+            "source": "play-google-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "packageId",
+              "displayName": "packageId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "developer",
+              "displayName": "developer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "developerId",
+              "displayName": "developerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applicationCategory",
+              "displayName": "applicationCategory",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ratingValue",
+              "displayName": "ratingValue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ratingCount",
+              "displayName": "ratingCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "installs",
+              "displayName": "installs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isPaid",
+              "displayName": "isPaid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "containsAds",
+              "displayName": "containsAds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "513c606c-1cd8-4f11-afce-1d571cd63d76",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run google-play-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run google-play-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Zonaprop Scraper - Argentina Property Listings (one Clay row = one geo value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/zonaprop-scraper",
+  "actorId": "lentic_clockss~zonaprop-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/zonaprop-scraper",
+  "inputJsonFile": "zonaprop-com-ar.input.txt",
+  "inputJson": "{\n  \"geo\": {{Geo}},\n  \"operation\": \"alquiler\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Geo": "Text column with one geo value, for example \"capital-federal\""
+  },
+  "conditionalRun": "{{Geo}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Listing Id": "listingId",
+    "Title": "title",
+    "Operation": "operation",
+    "Property Type": "propertyType",
+    "Price": "price",
+    "Currency": "currency",
+    "Expenses": "expenses",
+    "Rooms": "rooms",
+    "Bedrooms": "bedrooms",
+    "Bathrooms": "bathrooms"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

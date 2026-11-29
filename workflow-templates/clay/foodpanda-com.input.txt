@@ -1,0 +1,6 @@
+{
+  "market": "sg",
+  "citySlug": {{City slug}},
+  "cuisineSlug": "pizza",
+  "maxResults": 10
+}

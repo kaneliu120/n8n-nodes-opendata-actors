@@ -1,0 +1,235 @@
+{
+  "name": "Craigslist Scraper: Apartments, Rentals, Housing, Jobs, Cars → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Craigslist Scraper: Apartments, Rentals, Housing, Jobs, Cars\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run craigslist-housing-scraper**. Main fields: `locations`, `category`.\n4. Point **Save to Google Sheets** at a sheet with the columns source, sourceLayer, postingId, title, price, priceCurrency, priceText, category, searchCategory, categorySection, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/craigslist-housing-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "e7c86990-d1f7-44e5-a9ba-d1c0e2d3d0d9",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8cfef61e-e642-49c9-a6e0-443bd4ca4cbe",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "craigslist-com",
+        "actorInput": "{\n  \"locations\": [\n    \"phoenix\"\n  ],\n  \"category\": \"apa\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "8c7aa7bb-bb40-4506-a48c-15f506bd3e8c",
+      "name": "Run craigslist-housing-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "craigslist-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "source": "craigslist-com",
+            "sourceLayer": "={{ typeof $json.sourceLayer === 'object' ? JSON.stringify($json.sourceLayer) : $json.sourceLayer }}",
+            "postingId": "={{ typeof $json.postingId === 'object' ? JSON.stringify($json.postingId) : $json.postingId }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "price": "={{ typeof $json.price === 'object' ? JSON.stringify($json.price) : $json.price }}",
+            "priceCurrency": "={{ typeof $json.priceCurrency === 'object' ? JSON.stringify($json.priceCurrency) : $json.priceCurrency }}",
+            "priceText": "={{ typeof $json.priceText === 'object' ? JSON.stringify($json.priceText) : $json.priceText }}",
+            "category": "={{ typeof $json.category === 'object' ? JSON.stringify($json.category) : $json.category }}",
+            "searchCategory": "={{ typeof $json.searchCategory === 'object' ? JSON.stringify($json.searchCategory) : $json.searchCategory }}",
+            "categorySection": "={{ typeof $json.categorySection === 'object' ? JSON.stringify($json.categorySection) : $json.categorySection }}",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sourceLayer",
+              "displayName": "sourceLayer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postingId",
+              "displayName": "postingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceCurrency",
+              "displayName": "priceCurrency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceText",
+              "displayName": "priceText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searchCategory",
+              "displayName": "searchCategory",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categorySection",
+              "displayName": "categorySection",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "41d1fcfd-a296-4bda-a208-b6ea21466419",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run craigslist-housing-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run craigslist-housing-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

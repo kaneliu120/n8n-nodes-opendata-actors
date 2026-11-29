@@ -1,0 +1,28 @@
+{
+  "title": "Otodom Poland Property Listings Data (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/otodom-scraper",
+  "actorId": "lentic_clockss~otodom-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/otodom-scraper",
+  "inputJsonFile": "otodom-pl.input.txt",
+  "inputJson": "{\n  \"location\": {{City location}},\n  \"maxResults\": 10,\n  \"enrichDetails\": true\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City location": "Text column with one location value, for example \"warszawa\""
+  },
+  "conditionalRun": "{{City location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Name": "name",
+    "Listing Id": "listingId",
+    "Listing Url": "listingUrl",
+    "Price": "price",
+    "Price Display": "priceDisplay",
+    "Currency": "currency",
+    "Address": "address",
+    "City": "city",
+    "State": "state"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Telegram Public Channels and Posts Data (one Clay row = one channels value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/telegram-channel-scraper",
+  "actorId": "lentic_clockss~telegram-channel-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/telegram-channel-scraper",
+  "inputJsonFile": "telegram-com.input.txt",
+  "inputJson": "{\n  \"channels\": [\n    {{Channels}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Channels": "Text column with one channels value, for example \"durov\""
+  },
+  "conditionalRun": "{{Channels}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Channel": "channel",
+    "Post Id": "postId",
+    "Published At": "publishedAt",
+    "Text": "text",
+    "Views": "views",
+    "Views Display": "viewsDisplay",
+    "Views Approx": "viewsApprox",
+    "Forwards": "forwards",
+    "Replies Count": "repliesCount",
+    "Media Type": "mediaType"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

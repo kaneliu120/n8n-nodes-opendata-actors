@@ -1,0 +1,5 @@
+{
+  "location": {{Location path}},
+  "channel": "BUY",
+  "maxItems": 10
+}

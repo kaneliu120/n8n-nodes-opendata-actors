@@ -1,0 +1,236 @@
+{
+  "name": "Apartments.com Scraper - US & Canada Rentals, Units & Fees → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Apartments.com Scraper - US & Canada Rentals, Units & Fees\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run apartments-com-rental-scraper**. Main fields: `location`.\n4. Point **Save to Google Sheets** at a sheet with the columns propertyName, city, state, price, lowPrice, highPrice, telephone, floorplanCount, unitCount, listingUrl, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxItems`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/apartments-com-rental-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "80c97b35-f979-4e1c-ab50-0752aa98ff6e",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b4fd70c7-afe5-43e7-a490-2de3de7dd95a",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "apartments-com",
+        "actorInput": "{\n  \"location\": \"Austin, TX\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "e7d9f7b8-9898-45cd-acb4-ff8d11ba7c11",
+      "name": "Run apartments-com-rental-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "apartments-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "propertyName": "={{ typeof $json.propertyName === 'object' ? JSON.stringify($json.propertyName) : $json.propertyName }}",
+            "city": "={{ typeof $json.city === 'object' ? JSON.stringify($json.city) : $json.city }}",
+            "state": "={{ typeof $json.state === 'object' ? JSON.stringify($json.state) : $json.state }}",
+            "price": "={{ typeof $json.price === 'object' ? JSON.stringify($json.price) : $json.price }}",
+            "lowPrice": "={{ typeof $json.lowPrice === 'object' ? JSON.stringify($json.lowPrice) : $json.lowPrice }}",
+            "highPrice": "={{ typeof $json.highPrice === 'object' ? JSON.stringify($json.highPrice) : $json.highPrice }}",
+            "telephone": "={{ typeof $json.telephone === 'object' ? JSON.stringify($json.telephone) : $json.telephone }}",
+            "floorplanCount": "={{ typeof $json.floorplanCount === 'object' ? JSON.stringify($json.floorplanCount) : $json.floorplanCount }}",
+            "unitCount": "={{ typeof $json.unitCount === 'object' ? JSON.stringify($json.unitCount) : $json.unitCount }}",
+            "listingUrl": "={{ typeof $json.listingUrl === 'object' ? JSON.stringify($json.listingUrl) : $json.listingUrl }}",
+            "source": "apartments-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "propertyName",
+              "displayName": "propertyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lowPrice",
+              "displayName": "lowPrice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "highPrice",
+              "displayName": "highPrice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telephone",
+              "displayName": "telephone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "floorplanCount",
+              "displayName": "floorplanCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "unitCount",
+              "displayName": "unitCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "listingUrl",
+              "displayName": "listingUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e09100c0-d2c4-466d-a686-74d3c2ec1c52",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run apartments-com-rental-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run apartments-com-rental-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,27 @@
+{
+  "title": "TikTok Ads Scraper - Ad Library & Top Ads (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/tiktok-ads-top-ads-actor",
+  "actorId": "lentic_clockss~tiktok-ads-top-ads-actor",
+  "storeUrl": "https://apify.com/lentic_clockss/tiktok-ads-top-ads-actor",
+  "inputJsonFile": "tiktok-ads-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search keyword}},\n  \"country\": \"FR\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one query value, for example \"shopify\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Advertiser Name": "advertiserName",
+    "Ad Id": "adId",
+    "Ad Title": "adTitle",
+    "Ad Type": "adType",
+    "Ad Start Date": "adStartDate",
+    "Ad End Date": "adEndDate",
+    "Ad Impressions": "adImpressions",
+    "Country": "country",
+    "Content Type": "contentType"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

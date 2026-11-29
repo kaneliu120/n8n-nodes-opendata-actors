@@ -1,0 +1,7 @@
+{
+  "keywords": [
+    {{Keywords}}
+  ],
+  "market": "US",
+  "maxResults": 10
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Funda Netherlands Property Listings (one Clay row = one selectedArea value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/funda-scraper",
+  "actorId": "lentic_clockss~funda-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/funda-scraper",
+  "inputJsonFile": "funda-nl.input.txt",
+  "inputJson": "{\n  \"channel\": \"koop\",\n  \"selectedArea\": {{Selected area}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Selected area": "Text column with one selectedArea value, for example \"amsterdam\""
+  },
+  "conditionalRun": "{{Selected area}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Country": "country",
+    "Authority": "authority",
+    "Source": "source",
+    "Brand": "brand",
+    "Listing Id": "listingId",
+    "Url Id": "urlId",
+    "Internal Listing Id": "internalListingId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

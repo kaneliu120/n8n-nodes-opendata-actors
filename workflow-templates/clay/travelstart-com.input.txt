@@ -1,0 +1,5 @@
+{
+  "mode": "suggestions",
+  "query": {{Query}},
+  "maxResults": 10
+}

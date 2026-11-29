@@ -55,6 +55,15 @@ export async function runActorForItem(
 	specs: InputSpec[],
 ): Promise<INodeExecutionData[]> {
 	const input = buildActorInput(this, itemIndex, specs);
+	return await runActorWithInput.call(this, itemIndex, actor, input);
+}
+
+export async function runActorWithInput(
+	this: IExecuteFunctions,
+	itemIndex: number,
+	actor: ActorRuntimeConfig,
+	input: IDataObject,
+): Promise<INodeExecutionData[]> {
 	const maxTotalChargeUsd = this.getNodeParameter('maxTotalChargeUsd', itemIndex, 0) as number;
 	const options = this.getNodeParameter('runOptions', itemIndex, {}) as RunOptions;
 	const asTool = isUsedAsAiTool(this.getNode().type);
@@ -131,11 +140,18 @@ export async function executeActorNode(
 	actor: ActorRuntimeConfig,
 	specs: InputSpec[],
 ): Promise<INodeExecutionData[][]> {
+	return await executeForEachItem.call(this, async (i) => await runActorForItem.call(this, i, actor, specs));
+}
+
+export async function executeForEachItem(
+	this: IExecuteFunctions,
+	runItem: (itemIndex: number) => Promise<INodeExecutionData[]>,
+): Promise<INodeExecutionData[][]> {
 	const items = this.getInputData();
 	const returnData: INodeExecutionData[] = [];
 	for (let i = 0; i < items.length; i++) {
 		try {
-			returnData.push(...(await runActorForItem.call(this, i, actor, specs)));
+			returnData.push(...(await runItem(i)));
 		} catch (error) {
 			if (this.continueOnFail()) {
 				returnData.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });

@@ -1,0 +1,28 @@
+{
+  "title": "Care.com Caregivers Day Care and Jobs (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/care-scraper",
+  "actorId": "lentic_clockss~care-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/care-scraper",
+  "inputJsonFile": "care-com.input.txt",
+  "inputJson": "{\n  \"searchType\": \"listings\",\n  \"vertical\": \"day-care\",\n  \"location\": {{City slug}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City slug": "Text column with one location value, for example \"chicago-il\""
+  },
+  "conditionalRun": "{{City slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Kind": "kind",
+    "Name": "name",
+    "Title": "title",
+    "Url": "url",
+    "Username": "username",
+    "Vertical Code": "verticalCode",
+    "Vertical": "vertical",
+    "Location": "location",
+    "City": "city"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

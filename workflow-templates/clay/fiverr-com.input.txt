@@ -1,0 +1,4 @@
+{
+  "searchQuery": {{Site wide search keyword}},
+  "maxItems": 10
+}

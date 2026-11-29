@@ -1,0 +1,6 @@
+{
+  "searchType": "listings",
+  "vertical": "day-care",
+  "location": {{City slug}},
+  "maxResults": 10
+}

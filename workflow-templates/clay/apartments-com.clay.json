@@ -1,0 +1,28 @@
+{
+  "title": "Apartments.com US Rentals Units and Fees (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/apartments-com-rental-scraper",
+  "actorId": "lentic_clockss~apartments-com-rental-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/apartments-com-rental-scraper",
+  "inputJsonFile": "apartments-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Austin, TX\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Property Name": "propertyName",
+    "City": "city",
+    "State": "state",
+    "Price": "price",
+    "Low Price": "lowPrice",
+    "High Price": "highPrice",
+    "Telephone": "telephone",
+    "Floorplan Count": "floorplanCount",
+    "Unit Count": "unitCount",
+    "Listing Url": "listingUrl"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

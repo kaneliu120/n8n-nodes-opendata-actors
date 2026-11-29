@@ -1,0 +1,236 @@
+{
+  "name": "Google Ads Transparency Center Scraper → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Google Ads Transparency Center Scraper\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run google-ads-transparency-center-vn**. Main fields: `targets`.\n4. Point **Save to Google Sheets** at a sheet with the columns region, searchMode, searchValue, targetLabel, advertiserName, creativeId, headline, destinationUrl, previewUrl, formatCode, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/google-ads-transparency-center-vn",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "33851f38-36c4-44e4-a65f-2d57f3ff0a0d",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "22bc6472-d9b2-4fc7-a069-92134d0f77dc",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "google-ads-transparency-vn",
+        "actorInput": "{\n  \"targets\": [\n    {\n      \"searchMode\": \"domain\",\n      \"searchValue\": \"shopee.vn\"\n    }\n  ]\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "b3a582f0-b47c-46fb-abd9-86b2640154ba",
+      "name": "Run google-ads-transparency-center-vn",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "google-ads-transparency-vn",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "region": "={{ typeof $json.region === 'object' ? JSON.stringify($json.region) : $json.region }}",
+            "searchMode": "={{ typeof $json.searchMode === 'object' ? JSON.stringify($json.searchMode) : $json.searchMode }}",
+            "searchValue": "={{ typeof $json.searchValue === 'object' ? JSON.stringify($json.searchValue) : $json.searchValue }}",
+            "targetLabel": "={{ typeof $json.targetLabel === 'object' ? JSON.stringify($json.targetLabel) : $json.targetLabel }}",
+            "advertiserName": "={{ typeof $json.advertiserName === 'object' ? JSON.stringify($json.advertiserName) : $json.advertiserName }}",
+            "creativeId": "={{ typeof $json.creativeId === 'object' ? JSON.stringify($json.creativeId) : $json.creativeId }}",
+            "headline": "={{ typeof $json.headline === 'object' ? JSON.stringify($json.headline) : $json.headline }}",
+            "destinationUrl": "={{ typeof $json.destinationUrl === 'object' ? JSON.stringify($json.destinationUrl) : $json.destinationUrl }}",
+            "previewUrl": "={{ typeof $json.previewUrl === 'object' ? JSON.stringify($json.previewUrl) : $json.previewUrl }}",
+            "formatCode": "={{ typeof $json.formatCode === 'object' ? JSON.stringify($json.formatCode) : $json.formatCode }}",
+            "source": "google-ads-transparency-vn",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searchMode",
+              "displayName": "searchMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searchValue",
+              "displayName": "searchValue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "targetLabel",
+              "displayName": "targetLabel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "advertiserName",
+              "displayName": "advertiserName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "creativeId",
+              "displayName": "creativeId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "headline",
+              "displayName": "headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "destinationUrl",
+              "displayName": "destinationUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "previewUrl",
+              "displayName": "previewUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "formatCode",
+              "displayName": "formatCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "29d07022-7529-46e1-a230-c38c011b6cef",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run google-ads-transparency-center-vn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run google-ads-transparency-center-vn": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

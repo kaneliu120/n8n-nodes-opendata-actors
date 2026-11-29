@@ -1,0 +1,5 @@
+{
+  "keyword": {{Keyword}},
+  "countryCode": "ph",
+  "maxResults": 10
+}

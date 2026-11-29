@@ -1,0 +1,4 @@
+{
+  "place": {{Destination code or city}},
+  "maxResults": 10
+}

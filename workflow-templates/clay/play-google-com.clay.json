@@ -1,0 +1,28 @@
+{
+  "title": "Google Play Apps and Reviews (one Clay row = one q value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/google-play-scraper",
+  "actorId": "lentic_clockss~google-play-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/google-play-scraper",
+  "inputJsonFile": "play-google-com.input.txt",
+  "inputJson": "{\n  \"q\": {{Search keyword}},\n  \"market\": \"us\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one q value, for example \"tide chart\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Package Id": "packageId",
+    "Name": "name",
+    "Developer": "developer",
+    "Developer Id": "developerId",
+    "Application Category": "applicationCategory",
+    "Rating Value": "ratingValue",
+    "Rating Count": "ratingCount",
+    "Installs": "installs",
+    "Is Paid": "isPaid",
+    "Contains Ads": "containsAds"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

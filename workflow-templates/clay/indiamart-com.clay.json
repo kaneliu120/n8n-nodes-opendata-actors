@@ -1,0 +1,28 @@
+{
+  "title": "IndiaMART B2B Products and Suppliers (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/indiamart-scraper",
+  "actorId": "lentic_clockss~indiamart-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/indiamart-scraper",
+  "inputJsonFile": "indiamart-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"solar panel\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Disp Id": "dispId",
+    "Title": "title",
+    "Original Title": "originalTitle",
+    "Product Url": "productUrl",
+    "Url": "url",
+    "Mobile Product Url": "mobileProductUrl",
+    "Price": "price",
+    "Price Text": "priceText",
+    "Currency": "currency",
+    "Moq": "moq"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

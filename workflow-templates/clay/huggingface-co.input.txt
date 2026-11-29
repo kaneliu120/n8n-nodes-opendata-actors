@@ -1,0 +1,5 @@
+{
+  "query": {{Search query}},
+  "searchType": "models",
+  "maxResults": 10
+}

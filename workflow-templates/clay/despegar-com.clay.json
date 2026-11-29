@@ -1,0 +1,28 @@
+{
+  "title": "Despegar Latin America Hotels and Flights Data (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/despegar-scraper",
+  "actorId": "lentic_clockss~despegar-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/despegar-scraper",
+  "inputJsonFile": "despegar-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Place name}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Place name": "Text column with one query value, for example \"Argentina\""
+  },
+  "conditionalRun": "{{Place name}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Type": "type",
+    "Mode": "mode",
+    "Hotel Id": "hotelId",
+    "Name": "name",
+    "Price Text": "priceText",
+    "Score": "score",
+    "Checkin": "checkin",
+    "Checkout": "checkout",
+    "Currency": "currency",
+    "Country Site": "countrySite"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

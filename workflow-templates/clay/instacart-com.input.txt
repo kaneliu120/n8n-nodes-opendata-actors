@@ -1,0 +1,6 @@
+{
+  "query": {{Search query}},
+  "retailerSlug": "costco",
+  "postalCode": "10001",
+  "maxResults": 10
+}

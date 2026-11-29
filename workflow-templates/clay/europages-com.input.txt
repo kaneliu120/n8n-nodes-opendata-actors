@@ -1,0 +1,5 @@
+{
+  "mode": "company_search",
+  "query": {{Query}},
+  "maxResults": 10
+}

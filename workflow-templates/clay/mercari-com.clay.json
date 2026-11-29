@@ -1,0 +1,27 @@
+{
+  "title": "Mercari Japan Listings and Sellers (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/mercari-scraper",
+  "actorId": "lentic_clockss~mercari-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/mercari-scraper",
+  "inputJsonFile": "mercari-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Search keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one keyword value, for example \"kindle\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Name": "name",
+    "Item Id": "itemId",
+    "Url": "url",
+    "Price": "price",
+    "Currency": "currency",
+    "Brand": "brand",
+    "Seller Name": "sellerName",
+    "Image Url": "imageUrl"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

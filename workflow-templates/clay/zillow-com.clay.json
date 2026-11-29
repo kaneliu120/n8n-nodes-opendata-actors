@@ -1,0 +1,28 @@
+{
+  "title": "Zillow Trulia and HotPads Real Estate (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/zillow-group-scraper",
+  "actorId": "lentic_clockss~zillow-group-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/zillow-group-scraper",
+  "inputJsonFile": "zillow-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"brand\": \"zillow\",\n  \"channel\": \"sale\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Austin, TX\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Listing Id": "listingId",
+    "Listing Type": "listingType",
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Country": "country",
+    "Authority": "authority",
+    "Source": "source",
+    "Address": "address",
+    "Suburb": "suburb"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

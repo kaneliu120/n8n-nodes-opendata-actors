@@ -1,0 +1,28 @@
+{
+  "title": "Metrocuadrado Colombia Real Estate Data (one Clay row = one city value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/metrocuadrado-scraper",
+  "actorId": "lentic_clockss~metrocuadrado-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/metrocuadrado-scraper",
+  "inputJsonFile": "metrocuadrado-com.input.txt",
+  "inputJson": "{\n  \"city\": {{City}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City": "Text column with one city value, for example \"bogota\""
+  },
+  "conditionalRun": "{{City}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Listing Id": "listingId",
+    "Title": "title",
+    "Operation": "operation",
+    "Property Type": "propertyType",
+    "City": "city",
+    "Neighborhood": "neighborhood",
+    "Price": "price",
+    "Currency": "currency",
+    "Area M2": "areaM2",
+    "Bedrooms": "bedrooms"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

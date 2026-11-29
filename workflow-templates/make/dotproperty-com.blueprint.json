@@ -1,0 +1,125 @@
+{
+  "name": "OpenData Dot Property Scraper - TH, PH, MY & VN Listings → Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "lentic_clockss~dot-property-th-scraper",
+        "runSync": true,
+        "inputBodylentic_clockss~dot-property-th-scraper": "{\n  \"location\": \"bangkok\",\n  \"propertyType\": \"condos\",\n  \"maxItems\": 10\n}",
+        "maxTotalChargeUsd": 1,
+        "timeout": 900
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "actorId": {
+              "mode": "chose",
+              "label": "Dot Property Scraper - TH, PH, MY & VN Listings (lentic_clockss/dot-property-th-scraper)"
+            },
+            "actor_search_type": {
+              "label": "Apify Store"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "100"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "PASTE_SPREADSHEET_ID",
+        "sheetId": "dotproperty-com",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "values": {
+          "0": "{{2.id}}",
+          "1": "{{2.uuid}}",
+          "2": "{{2.url}}",
+          "3": "{{2.source}}",
+          "4": "{{2.sourceLayer}}",
+          "5": "{{2.market}}",
+          "6": "{{2.category}}",
+          "7": "{{2.channel}}",
+          "8": "{{2.title}}",
+          "9": "{{2.descriptionTitle}}",
+          "10": "dotproperty-com",
+          "11": "{{formatDate(now; YYYY-MM-DD)}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

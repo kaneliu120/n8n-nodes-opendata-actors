@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generates workflow-templates/ (n8n workflows, Make blueprints, Clay inputs,
-// README snippets) from actors/actors.config.json. Re-run after changing an
+// README snippets) from actors/actors.config.json and actors/catalog.json. Re-run after changing an
 // Actor ID, a template spec below or an Actor input/dataset schema.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -802,47 +802,265 @@ function n8nFiles() {
 }
 
 // ---------------------------------------------------------------------------
-// README snippet (one per Actor), injected into Actor READMEs by
-// scripts/inject-readme-snippet.py between markers.
+// Per-Actor templates for every public Actor in actors/catalog.json: Clay
+// input, Make blueprint, n8n workflow (catalog node) and the README
+// "Integrations" snippet. Curated Clay specs above win for their slugs.
 // ---------------------------------------------------------------------------
-const SINGLE_PACKAGES = Object.fromEntries(
-	config.packages.filter((p) => p.actors.length === 1).map((p) => [p.actors[0], p.name]),
-);
-function snippet(slug) {
-	const a = actors[slug];
-	const pkg = SINGLE_PACKAGES[slug] || BUNDLE;
-	const lines = [
-		'<!-- opendata-integrations:start -->',
-		'## Use it in n8n, Clay, Make, MCP or as a CSV',
-		'',
-		`- **n8n**: install the community node \`${pkg}\` (Settings → Community Nodes) and add an Apify API credential. The node sets \`maxTotalChargeUsd\` for you and works as an AI Agent tool. No community nodes allowed? Use the [HTTP Request template](${REPO_URL}/blob/main/workflow-templates/n8n/02-google-maps-http-request-no-community-node.json) with Actor ID \`${a.actorId}\`.`,
-	];
-	if (CLAY[slug]) lines.push(`- **Clay**: add **Run Apify Actor**, pick \`${config.publisher}/${a.actorName}\` and paste [this Input JSON](${REPO_URL}/blob/main/workflow-templates/clay/${slug}.input.txt). Keys stay quoted; \`{{Column}}\` tokens stay unquoted.`);
-	else lines.push(`- **Clay**: add **Run Apify Actor**, pick \`${config.publisher}/${a.actorName}\` and paste the JSON input from the Input tab. Keys stay quoted; \`{{Column}}\` tokens stay unquoted.`);
-	if (MAKE[slug]) lines.push(`- **Make**: import [this blueprint](${REPO_URL}/blob/main/workflow-templates/make/${MAKE[slug].file}.blueprint.json) (Run an Actor → Get Dataset Items → HubSpot, Slack, Google Sheets).`);
-	else lines.push(`- **Make**: Apify → **Run an Actor** with Actor ID \`${a.actorId}\`, then **Get Dataset Items**. [Example blueprints](${REPO_URL}/tree/main/workflow-templates/make).`);
-	lines.push(
-		`- **MCP** (Claude, Cursor, ChatGPT, n8n MCP Client): \`https://ai.opendata.best/s/${slug}/mcp\`, no Apify account needed.`,
-		'- **CSV**: ready-made sample datasets at [shop.opendata.best](https://shop.opendata.best).',
-		'',
-		'Flat columns for CRMs and sheets: `phones[0].e164` (or `.value`), `emails[0].value`, `web.website`, `address.locality`, `address.region`, `address.postalCode`, `person.name`.',
-		'<!-- opendata-integrations:end -->',
-		'',
-	);
-	return lines.join('\n');
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'actors/catalog.json'), 'utf8'));
+const CATALOG_TYPE = `${BUNDLE}.openDataCatalog`;
+const TOKEN = '__CLAY_TOKEN__';
+const titleCase = (key) =>
+	key
+		.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+		.replace(/[_-]+/g, ' ')
+		.replace(/\b\w/g, (c) => c.toUpperCase());
+const actorPath = (e) => `${config.publisher}/${e.actorName}`;
+
+function catalogInput(e, rows) {
+	const input = { ...e.exampleInput };
+	input[e.rowLimitField] = rows;
+	return input;
 }
-function snippetFiles() {
+
+// Clay body: example input with the token field mapped to a table column.
+function clayBody(e, rows, { compact = false } = {}) {
+	const t = e.clayToken;
+	const input = compact ? { [t.field]: e.exampleInput[t.field] } : catalogInput(e, rows);
+	if (compact) input[e.rowLimitField] = rows;
+	if (t.shape === 'string') input[t.field] = TOKEN;
+	else if (t.shape === 'array') input[t.field] = [TOKEN];
+	else if (t.shape === 'urlObjects') input[t.field] = [{ ...input[t.field][0], url: TOKEN }];
+	else if (t.shape === 'objectKey') input[t.field] = [{ ...input[t.field][0], [t.subKey]: TOKEN }];
+	const text = compact ? JSON.stringify(input).replace(/,"/g, ', "').replace(/":/g, '": ') : JSON.stringify(input, null, 2);
+	return text.replace(`"${TOKEN}"`, `{{${t.column}}}`);
+}
+
+function tokenExample(e) {
+	const t = e.clayToken;
+	const v = e.exampleInput[t.field];
+	if (t.shape === 'string') return v;
+	if (t.shape === 'array') return v[0];
+	if (t.shape === 'urlObjects') return v[0].url;
+	return v[0][t.subKey];
+}
+
+function catalogClayFiles() {
+	for (const e of catalog.actors) {
+		if (CLAY[e.slug]) continue;
+		const col = e.clayToken.column;
+		const body = `${clayBody(e, 10)}\n`;
+		write(`clay/${e.slug}.input.txt`, body);
+		write(`clay/${e.slug}.clay.json`, {
+			title: `${e.datasetTitle} (one Clay row = one ${e.clayToken.field} value)`,
+			clayEnrichment: 'Apify → Run Apify Actor',
+			actor: actorPath(e),
+			actorId: e.actorId,
+			storeUrl: `https://apify.com/${actorPath(e)}`,
+			inputJsonFile: `${e.slug}.input.txt`,
+			inputJson: body,
+			tokenRule: 'JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.',
+			requiredColumns: { [col]: `Text column with one ${e.clayToken.field} value, for example ${JSON.stringify(tokenExample(e))}` },
+			conditionalRun: `{{${col}}}`,
+			autoUpdate: 'Off until the first 5 test rows look right',
+			outputColumns: Object.fromEntries(e.outputFields.map((f) => [titleCase(f), f])),
+			rowLimit: `${e.rowLimitField} = 10 rows per Clay row; each delivered row is billed`,
+		});
+	}
+}
+
+function catalogMakeBlueprint(e) {
+	const input = catalogInput(e, 10);
+	const values = Object.fromEntries(e.outputFields.map((f, i) => [i, `{{2.${f}}}`]));
+	values[e.outputFields.length] = e.slug;
+	values[e.outputFields.length + 1] = '{{formatDate(now; YYYY-MM-DD)}}';
+	return {
+		name: `OpenData ${e.title} → Google Sheets`,
+		flow: [
+			{
+				id: 1,
+				module: 'apify:runActorNew',
+				version: 1,
+				parameters: { __IMTCONN__: null },
+				mapper: {
+					actor_search_type: 'store',
+					actorId: e.actorId,
+					runSync: true,
+					[`inputBody${e.actorId}`]: JSON.stringify(input, null, 2),
+					maxTotalChargeUsd: 1,
+					timeout: 900,
+				},
+				metadata: makeMeta(0, 0, {
+					restore: { expect: { actorId: { mode: 'chose', label: `${e.title} (${actorPath(e)})` }, actor_search_type: { label: 'Apify Store' } } },
+				}),
+			},
+			{
+				id: 2,
+				module: 'apify:fetchDatasetItems',
+				version: 1,
+				parameters: { __IMTCONN__: null },
+				mapper: { datasetId: '{{1.defaultDatasetId}}', type: 'clean', format: 'json', limit: '100' },
+				metadata: makeMeta(300, 0, { restore: { expect: { type: { mode: 'chose', label: 'Clean' }, format: { mode: 'chose', label: 'JSON' } } } }),
+			},
+			{
+				id: 3,
+				module: 'google-sheets:addRow',
+				version: 2,
+				parameters: { __IMTCONN__: null },
+				mapper: {
+					from: 'drive',
+					mode: 'select',
+					spreadsheetId: 'PASTE_SPREADSHEET_ID',
+					sheetId: e.slug.slice(0, 30),
+					includesHeaders: true,
+					insertDataOption: 'INSERT_ROWS',
+					valueInputOption: 'USER_ENTERED',
+					values,
+				},
+				metadata: makeMeta(600, 0),
+			},
+		],
+		metadata: {
+			instant: false,
+			version: 1,
+			scenario: {
+				roundtrips: 1,
+				maxErrors: 3,
+				autoCommit: true,
+				autoCommitTriggerLast: true,
+				sequential: false,
+				confidential: false,
+				dataloss: false,
+				dlq: false,
+				freshVariables: false,
+			},
+			designer: { orphans: [] },
+		},
+	};
+}
+
+function catalogMakeFiles() {
+	for (const e of catalog.actors) write(`make/${e.slug}.blueprint.json`, catalogMakeBlueprint(e));
+}
+
+function catalogWorkflow(e) {
+	const wf = `catalog-${e.slug}`;
+	const input = { ...e.exampleInput };
+	delete input[e.rowLimitField];
+	const runName = `Run ${e.actorName}`;
+	const sheetCols = [...e.outputFields.map((f) => [f, `={{ typeof $json.${f} === 'object' ? JSON.stringify($json.${f}) : $json.${f} }}`]), ['source', e.slug], ['collectedOn', "={{ $now.toFormat('yyyy-MM-dd') }}"]];
+	const nodes = [
+		sticky(
+			'Setup',
+			`## ${e.title}\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **${runName}**. Main fields: ${e.mainInputs.map((f) => `\`${f.name}\``).join(', ') || 'see the input schema'}.\n4. Point **Save to Google Sheets** at a sheet with the columns ${sheetCols.map(([k]) => k).join(', ')}.\n\n**Cost:** Rows per Input = 10 (sent as \`${e.rowLimitField}\`), Max Total Charge = $1 (\`maxTotalChargeUsd\`). The Actor charges per delivered row.\n\nActor: https://apify.com/${actorPath(e)}`,
+			[-260, -380],
+			480,
+			400,
+		),
+		node(wf, 'Run manually', 'n8n-nodes-base.manualTrigger', 1, [0, 0], {}),
+		node(wf, runName, CATALOG_TYPE, 1, [240, 0], {
+			actor: e.slug,
+			actorInput: JSON.stringify(input, null, 2),
+			rowLimit: 10,
+			maxTotalChargeUsd: 1,
+			runOptions: { flattenLeadFields: true, datasetLimit: 500 },
+		}),
+		node(wf, 'Save to Google Sheets', 'n8n-nodes-base.googleSheets', 4.5, [480, 0], {
+			operation: 'append',
+			documentId: { __rl: true, value: '', mode: 'url' },
+			sheetName: { __rl: true, value: e.slug.slice(0, 30), mode: 'name' },
+			columns: sheetColumns(sheetCols),
+			options: {},
+		}),
+	];
+	return {
+		name: `${e.title} → Google Sheets (OpenData catalog node)`,
+		nodes,
+		connections: {
+			'Run manually': main(runName),
+			[runName]: main('Save to Google Sheets'),
+		},
+		pinData: {},
+		settings: wfSettings,
+		meta: { templateCredsSetupCompleted: false },
+		tags: [],
+	};
+}
+
+function catalogN8nFiles() {
+	for (const e of catalog.actors) write(`n8n/${e.slug}.workflow.json`, catalogWorkflow(e));
+}
+
+// README "### Integrations" subsection for the Actor's own README. Must pass
+// worker-shared readme_lint: no H1/H2, no banned infrastructure words, no
+// exclamation marks, and only this Actor's lentic_clockss/<name> reference.
+function integrationsSnippet(e, variant) {
+	const ap = `\`${actorPath(e)}\``;
+	const main = [e.clayToken.field, ...e.mainInputs.map((f) => f.name)].filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+	const fieldText = main.map((f) => `\`${f}\``).join(' and ');
+	const clay = `\`${clayBody(e, 5, { compact: true })}\``;
+	if (variant === 'block' || variant === 'bare') {
+		// Fenced blocks do not count toward the README prose word budget.
+		const input = { ...e.exampleInput };
+		delete input[e.rowLimitField];
+		const bare = variant === 'bare';
+		return [
+			'### Integrations',
+			'',
+			...(bare ? [] : ['n8n, Clay and Make setups for this Actor:', '']),
+			'```text',
+			`n8n:  package n8n-nodes-opendata-actors, node "OpenData Actors Catalog", Actor ${actorPath(e)}`,
+			`      input ${JSON.stringify(input).replace(/,"/g, ', "').replace(/":/g, '": ')}`,
+			`      Rows per Input -> ${e.rowLimitField}, maxTotalChargeUsd 1`,
+			`Clay: Run Apify Actor -> ${actorPath(e)} -> ${clayBody(e, 5, { compact: true })}`,
+			'Make: Run an Actor (synchronous, maxTotalChargeUsd 1) -> Get Dataset Items (defaultDatasetId)',
+			...(bare ? [`Templates: ${REPO_URL}`] : []),
+			'```',
+			'',
+			...(bare ? [] : [`[Templates for n8n, Clay and Make](${REPO_URL}).`, '']),
+		].join('\n');
+	}
+	if (variant === 'compact') {
+		return [
+			'### Integrations',
+			'',
+			`- **n8n:** the **OpenData Actors Catalog** node in \`n8n-nodes-opendata-actors\` runs ${ap} with ${fieldText}, \`${e.rowLimitField}\` and \`maxTotalChargeUsd\`.`,
+			`- **Clay:** **Run Apify Actor** with ${clay}.`,
+			'- **Make:** **Run an Actor**, then **Get Dataset Items**.',
+			`- [Templates](${REPO_URL}) for n8n, Clay and Make.`,
+			'',
+		].join('\n');
+	}
+	return [
+		'### Integrations',
+		'',
+		`- **n8n:** install the community package \`n8n-nodes-opendata-actors\`, add the **OpenData Actors Catalog** node and choose ${ap}. Fill ${fieldText} in the input JSON, set **Rows per Input** (sent as \`${e.rowLimitField}\`) and keep \`maxTotalChargeUsd\` at \`1\` for a capped first run. The node also works as an AI Agent tool and returns compact rows.`,
+		`- **Clay:** add a **Run Apify Actor** column, pick ${ap} and map a table column into the input, for example ${clay}. Keep keys quoted and leave the column token unquoted.`,
+		`- **Make:** add the Apify module **Run an Actor** for ${ap} with synchronous mode and \`maxTotalChargeUsd\`, then **Get Dataset Items** with the run's default dataset ID.`,
+		`- **Templates:** importable n8n, Clay and Make files for this Actor are in the [n8n-nodes-opendata-actors repository](${REPO_URL}). Schedules, webhooks, Google Sheets, Slack and Zapier are on the **Integrations** tab.`,
+		'',
+	].join('\n');
+}
+
+function catalogSnippetFiles() {
 	const all = {};
-	for (const slug of Object.keys(actors)) {
-		const s = snippet(slug);
-		all[slug] = s;
-		write(`readme-snippet/${slug}.md`, s);
+	for (const e of catalog.actors) {
+		const full = integrationsSnippet(e, 'full');
+		all[e.slug] = { actor: actorPath(e), actorName: e.actorName, full, compact: integrationsSnippet(e, 'compact'), block: integrationsSnippet(e, 'block'), bare: integrationsSnippet(e, 'bare') };
+		write(`readme-snippet/${e.slug}.md`, full);
 	}
 	write('readme-snippet/snippets.json', all);
 }
-
+// Templates are regenerated from scratch so removed Actors leave no stale files.
+for (const dir of ['clay', 'make', 'n8n', 'readme-snippet']) {
+	const abs = path.join(OUT, dir);
+	if (!fs.existsSync(abs)) continue;
+	for (const name of fs.readdirSync(abs)) if (/\.(json|txt)$/.test(name) || (dir === 'readme-snippet' && name.endsWith('.md'))) fs.rmSync(path.join(abs, name));
+}
 clayFiles();
+catalogClayFiles();
 makeFiles();
+catalogMakeFiles();
 n8nFiles();
-snippetFiles();
+catalogN8nFiles();
+catalogSnippetFiles();
 console.log(`wrote ${written.length} files under workflow-templates/`);

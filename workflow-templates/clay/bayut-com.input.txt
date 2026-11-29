@@ -1,0 +1,5 @@
+{
+  "market": "AE",
+  "location": {{Location slug}},
+  "maxItems": 10
+}

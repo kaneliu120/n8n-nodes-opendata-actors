@@ -1,0 +1,28 @@
+{
+  "title": "Mercado Libre Latin America Stores and Catalog (one Clay row = one countrySite value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/mercadolibre-scraper",
+  "actorId": "lentic_clockss~mercadolibre-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/mercadolibre-scraper",
+  "inputJsonFile": "mercadolibre-com.input.txt",
+  "inputJson": "{\n  \"mode\": \"tiendas\",\n  \"countrySite\": {{Country site}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Country site": "Text column with one countrySite value, for example \"mercadolibre.com.ar\""
+  },
+  "conditionalRun": "{{Country site}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Site Id": "siteId",
+    "Country Site": "countrySite",
+    "Item Id": "item_id",
+    "Product Id": "product_id",
+    "User Product Id": "user_product_id",
+    "Title": "title",
+    "Currency": "currency",
+    "Price": "price",
+    "Previous Price": "previous_price",
+    "Discount Label": "discount_label"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

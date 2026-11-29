@@ -1,0 +1,236 @@
+{
+  "name": "Faire Scraper | Products, Brands & Categories → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Faire Scraper | Products, Brands & Categories\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run faire-scraper**. Main fields: `keyword`.\n4. Point **Save to Google Sheets** at a sheet with the columns productToken, brandToken, name, title, state, isNew, preorderable, avgBrandReviewRating, brandReviewCount, minOptionRetailPrice, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/faire-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "51551f28-a60c-4ae2-a20a-df5c141a7171",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "76b1f6eb-69b8-4494-a29c-8cd43a863a2d",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "faire-com",
+        "actorInput": "{\n  \"keyword\": \"candles\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "03856269-aad6-47a4-a2e6-9e8cfd8ec684",
+      "name": "Run faire-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "faire-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "productToken": "={{ typeof $json.productToken === 'object' ? JSON.stringify($json.productToken) : $json.productToken }}",
+            "brandToken": "={{ typeof $json.brandToken === 'object' ? JSON.stringify($json.brandToken) : $json.brandToken }}",
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "state": "={{ typeof $json.state === 'object' ? JSON.stringify($json.state) : $json.state }}",
+            "isNew": "={{ typeof $json.isNew === 'object' ? JSON.stringify($json.isNew) : $json.isNew }}",
+            "preorderable": "={{ typeof $json.preorderable === 'object' ? JSON.stringify($json.preorderable) : $json.preorderable }}",
+            "avgBrandReviewRating": "={{ typeof $json.avgBrandReviewRating === 'object' ? JSON.stringify($json.avgBrandReviewRating) : $json.avgBrandReviewRating }}",
+            "brandReviewCount": "={{ typeof $json.brandReviewCount === 'object' ? JSON.stringify($json.brandReviewCount) : $json.brandReviewCount }}",
+            "minOptionRetailPrice": "={{ typeof $json.minOptionRetailPrice === 'object' ? JSON.stringify($json.minOptionRetailPrice) : $json.minOptionRetailPrice }}",
+            "source": "faire-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "productToken",
+              "displayName": "productToken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brandToken",
+              "displayName": "brandToken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isNew",
+              "displayName": "isNew",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preorderable",
+              "displayName": "preorderable",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "avgBrandReviewRating",
+              "displayName": "avgBrandReviewRating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brandReviewCount",
+              "displayName": "brandReviewCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "minOptionRetailPrice",
+              "displayName": "minOptionRetailPrice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0a3339b9-2add-4829-a4d0-9f1776fbd426",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run faire-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run faire-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

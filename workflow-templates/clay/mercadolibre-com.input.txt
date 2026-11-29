@@ -1,0 +1,5 @@
+{
+  "mode": "tiendas",
+  "countrySite": {{Country site}},
+  "maxResults": 10
+}

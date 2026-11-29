@@ -1,0 +1,28 @@
+{
+  "title": "Naver Land Korea Property Listings (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/naver-land-scraper",
+  "actorId": "lentic_clockss~naver-land-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/naver-land-scraper",
+  "inputJsonFile": "naver-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"propertyType\": \"APT\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"gangnam\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Complex No": "complexNo",
+    "Article No": "articleNo",
+    "Real Estate Type Code": "realEstateTypeCode",
+    "Real Estate Type Name": "realEstateTypeName",
+    "Url": "url",
+    "Article Url": "articleUrl",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Channel": "channel"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

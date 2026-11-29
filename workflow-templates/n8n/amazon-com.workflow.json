@@ -1,0 +1,236 @@
+{
+  "name": "Amazon Product, Search, Offer & Movers Scraper → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Amazon Product, Search, Offer & Movers Scraper\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run amazon-search-results-collector**. Main fields: `keywords`, `market`.\n4. Point **Save to Google Sheets** at a sheet with the columns market, marketName, country, mode, kind, category, categoryTitle, categoryNodeId, categorySlug, absoluteRank, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/amazon-search-results-collector",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "42c8c1ab-9ef1-4ffe-ad32-a3988ce78f5f",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8678f3f3-0f27-47fa-ace5-3344bf8f3a1a",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "amazon-com",
+        "actorInput": "{\n  \"keywords\": [\n    \"usb hub\"\n  ],\n  \"market\": \"US\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "4977e834-ad8a-4e90-aed0-89eafa802bc6",
+      "name": "Run amazon-search-results-collector",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "amazon-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "market": "={{ typeof $json.market === 'object' ? JSON.stringify($json.market) : $json.market }}",
+            "marketName": "={{ typeof $json.marketName === 'object' ? JSON.stringify($json.marketName) : $json.marketName }}",
+            "country": "={{ typeof $json.country === 'object' ? JSON.stringify($json.country) : $json.country }}",
+            "mode": "={{ typeof $json.mode === 'object' ? JSON.stringify($json.mode) : $json.mode }}",
+            "kind": "={{ typeof $json.kind === 'object' ? JSON.stringify($json.kind) : $json.kind }}",
+            "category": "={{ typeof $json.category === 'object' ? JSON.stringify($json.category) : $json.category }}",
+            "categoryTitle": "={{ typeof $json.categoryTitle === 'object' ? JSON.stringify($json.categoryTitle) : $json.categoryTitle }}",
+            "categoryNodeId": "={{ typeof $json.categoryNodeId === 'object' ? JSON.stringify($json.categoryNodeId) : $json.categoryNodeId }}",
+            "categorySlug": "={{ typeof $json.categorySlug === 'object' ? JSON.stringify($json.categorySlug) : $json.categorySlug }}",
+            "absoluteRank": "={{ typeof $json.absoluteRank === 'object' ? JSON.stringify($json.absoluteRank) : $json.absoluteRank }}",
+            "source": "amazon-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "market",
+              "displayName": "market",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "marketName",
+              "displayName": "marketName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoryTitle",
+              "displayName": "categoryTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoryNodeId",
+              "displayName": "categoryNodeId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categorySlug",
+              "displayName": "categorySlug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "absoluteRank",
+              "displayName": "absoluteRank",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1bed121-2aca-43cc-a735-007200656e3a",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run amazon-search-results-collector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run amazon-search-results-collector": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,5 @@
+{
+  "findDesc": {{Search query}},
+  "findLoc": "New York, NY",
+  "maxResults": 10
+}

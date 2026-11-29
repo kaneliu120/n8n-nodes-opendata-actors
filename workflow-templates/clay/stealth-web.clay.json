@@ -1,0 +1,28 @@
+{
+  "title": "Stealth Web Scraper - HTML, Text & Contact Data (one Clay row = one urls value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/stealth-web-scraper",
+  "actorId": "lentic_clockss~stealth-web-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/stealth-web-scraper",
+  "inputJsonFile": "stealth-web.input.txt",
+  "inputJson": "{\n  \"urls\": [\n    {{Input URLs one row}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Input URLs one row": "Text column with one urls value, for example \"https://example.com\""
+  },
+  "conditionalRun": "{{Input URLs one row}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Url": "url",
+    "Status Code": "statusCode",
+    "Blocked": "blocked",
+    "Title": "title",
+    "Text": "text",
+    "Html": "html",
+    "Extracted": "extracted",
+    "Wait Selector Satisfied": "waitSelectorSatisfied",
+    "Data Quality": "dataQuality"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

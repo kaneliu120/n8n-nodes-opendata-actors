@@ -1,0 +1,5 @@
+{
+  "query": {{Business search query}},
+  "city": "hillsboro--or",
+  "maxResults": 10
+}

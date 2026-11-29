@@ -1,0 +1,5 @@
+{
+  "searchTerm": {{Search term}},
+  "citySlug": "sao-paulo-sp",
+  "maxResults": 10
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Email Risk Validator - Bulk Email Checker & MX Signals (one Clay row = one emails value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/email-risk-validator",
+  "actorId": "lentic_clockss~email-risk-validator",
+  "storeUrl": "https://apify.com/lentic_clockss/email-risk-validator",
+  "inputJsonFile": "email-risk-validator.input.txt",
+  "inputJson": "{\n  \"emails\": [\n    {{Emails}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Emails": "Text column with one emails value, for example \"ceo@apple.com\""
+  },
+  "conditionalRun": "{{Emails}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Input": "input",
+    "Input Index": "inputIndex",
+    "Email": "email",
+    "Normalized Email": "normalizedEmail",
+    "Local Part": "localPart",
+    "Domain": "domain",
+    "Syntax Valid": "syntaxValid",
+    "Domain Status": "domainStatus",
+    "Mx Found": "mxFound",
+    "Mx Records": "mxRecords"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

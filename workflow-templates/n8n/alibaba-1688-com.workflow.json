@@ -1,0 +1,236 @@
+{
+  "name": "1688 Global Scraper - Wholesale Products, MOQ & Suppliers → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1688 Global Scraper - Wholesale Products, MOQ & Suppliers\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run 1688-global-scraper**. Main fields: `keyword`, `market`.\n4. Point **Save to Google Sheets** at a sheet with the columns offerId, title, sellerName, priceMin, priceText, priceCurrency, priceInCny, cnyToUsdRate, mainImage, galleryImages, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/1688-global-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "aecb3a14-4b46-45cb-ac20-f9770d9b1ed1",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "7423ae31-13ee-4a81-a92f-386e112895d2",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "alibaba-1688-com",
+        "actorInput": "{\n  \"keyword\": \"phone case\",\n  \"market\": \"US\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "c1a8eb41-2047-4422-a3fc-dded69dde25d",
+      "name": "Run 1688-global-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "alibaba-1688-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "offerId": "={{ typeof $json.offerId === 'object' ? JSON.stringify($json.offerId) : $json.offerId }}",
+            "title": "={{ typeof $json.title === 'object' ? JSON.stringify($json.title) : $json.title }}",
+            "sellerName": "={{ typeof $json.sellerName === 'object' ? JSON.stringify($json.sellerName) : $json.sellerName }}",
+            "priceMin": "={{ typeof $json.priceMin === 'object' ? JSON.stringify($json.priceMin) : $json.priceMin }}",
+            "priceText": "={{ typeof $json.priceText === 'object' ? JSON.stringify($json.priceText) : $json.priceText }}",
+            "priceCurrency": "={{ typeof $json.priceCurrency === 'object' ? JSON.stringify($json.priceCurrency) : $json.priceCurrency }}",
+            "priceInCny": "={{ typeof $json.priceInCny === 'object' ? JSON.stringify($json.priceInCny) : $json.priceInCny }}",
+            "cnyToUsdRate": "={{ typeof $json.cnyToUsdRate === 'object' ? JSON.stringify($json.cnyToUsdRate) : $json.cnyToUsdRate }}",
+            "mainImage": "={{ typeof $json.mainImage === 'object' ? JSON.stringify($json.mainImage) : $json.mainImage }}",
+            "galleryImages": "={{ typeof $json.galleryImages === 'object' ? JSON.stringify($json.galleryImages) : $json.galleryImages }}",
+            "source": "alibaba-1688-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "offerId",
+              "displayName": "offerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sellerName",
+              "displayName": "sellerName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceMin",
+              "displayName": "priceMin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceText",
+              "displayName": "priceText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceCurrency",
+              "displayName": "priceCurrency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priceInCny",
+              "displayName": "priceInCny",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cnyToUsdRate",
+              "displayName": "cnyToUsdRate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mainImage",
+              "displayName": "mainImage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "galleryImages",
+              "displayName": "galleryImages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8845e9e8-3140-4e3c-a68a-68a9227b88cf",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run 1688-global-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 1688-global-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

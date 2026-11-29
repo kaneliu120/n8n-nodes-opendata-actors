@@ -1,0 +1,236 @@
+{
+  "name": "Realtor.com Agents Scraper - Profiles & Contact Data → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Realtor.com Agents Scraper - Profiles & Contact Data\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run realtor-com-agents-scraper**. Main fields: `location`.\n4. Point **Save to Google Sheets** at a sheet with the columns name, phone, officeName, brokerName, averageRating, reviewsCount, forSaleCount, recentlySoldCount, isRealtor, licenseNumber, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/realtor-com-agents-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "419b921b-718c-4d75-afa7-d6ce9340724c",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5c7d4b38-dbfa-4630-a0e4-31132154f51a",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "realtor-com-agents",
+        "actorInput": "{\n  \"location\": \"Austin, TX\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "2ae9fb06-b16b-4a94-a670-aebc8d8e4ddf",
+      "name": "Run realtor-com-agents-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "realtor-com-agents",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "phone": "={{ typeof $json.phone === 'object' ? JSON.stringify($json.phone) : $json.phone }}",
+            "officeName": "={{ typeof $json.officeName === 'object' ? JSON.stringify($json.officeName) : $json.officeName }}",
+            "brokerName": "={{ typeof $json.brokerName === 'object' ? JSON.stringify($json.brokerName) : $json.brokerName }}",
+            "averageRating": "={{ typeof $json.averageRating === 'object' ? JSON.stringify($json.averageRating) : $json.averageRating }}",
+            "reviewsCount": "={{ typeof $json.reviewsCount === 'object' ? JSON.stringify($json.reviewsCount) : $json.reviewsCount }}",
+            "forSaleCount": "={{ typeof $json.forSaleCount === 'object' ? JSON.stringify($json.forSaleCount) : $json.forSaleCount }}",
+            "recentlySoldCount": "={{ typeof $json.recentlySoldCount === 'object' ? JSON.stringify($json.recentlySoldCount) : $json.recentlySoldCount }}",
+            "isRealtor": "={{ typeof $json.isRealtor === 'object' ? JSON.stringify($json.isRealtor) : $json.isRealtor }}",
+            "licenseNumber": "={{ typeof $json.licenseNumber === 'object' ? JSON.stringify($json.licenseNumber) : $json.licenseNumber }}",
+            "source": "realtor-com-agents",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "officeName",
+              "displayName": "officeName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brokerName",
+              "displayName": "brokerName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "averageRating",
+              "displayName": "averageRating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviewsCount",
+              "displayName": "reviewsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "forSaleCount",
+              "displayName": "forSaleCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recentlySoldCount",
+              "displayName": "recentlySoldCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isRealtor",
+              "displayName": "isRealtor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "licenseNumber",
+              "displayName": "licenseNumber",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0163b04b-6f84-40fa-a09b-0c93f1047d49",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run realtor-com-agents-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run realtor-com-agents-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

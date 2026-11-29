@@ -1,0 +1,7 @@
+{
+  "mode": "profile",
+  "profiles": [
+    {{User profiles}}
+  ],
+  "maxResults": 10
+}

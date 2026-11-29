@@ -1,0 +1,5 @@
+{
+  "area": {{Area}},
+  "searchType": "rent",
+  "maxResults": 10
+}

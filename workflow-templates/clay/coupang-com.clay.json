@@ -1,0 +1,28 @@
+{
+  "title": "Coupang Korea Products and Sellers (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/coupang-scraper",
+  "actorId": "lentic_clockss~coupang-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/coupang-scraper",
+  "inputJsonFile": "coupang-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"샴푸\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Product Id": "productId",
+    "Url": "url",
+    "Price": "price",
+    "Currency": "currency",
+    "Rating": "rating",
+    "Review Count": "reviewCount",
+    "Image Url": "imageUrl",
+    "Delivery Promise": "deliveryPromise",
+    "Is Ad": "isAd"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

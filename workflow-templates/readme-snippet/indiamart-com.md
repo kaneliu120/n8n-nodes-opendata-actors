@@ -1,11 +1,6 @@
-<!-- opendata-integrations:start -->
-## Use it in n8n, Clay, Make, MCP or as a CSV
+### Integrations
 
-- **n8n**: install the community node `n8n-nodes-opendata-actors` (Settings → Community Nodes) and add an Apify API credential. The node sets `maxTotalChargeUsd` for you and works as an AI Agent tool. No community nodes allowed? Use the [HTTP Request template](https://github.com/kaneliu120/n8n-nodes-opendata-actors/blob/main/workflow-templates/n8n/02-google-maps-http-request-no-community-node.json) with Actor ID `OJ6q5ycc54Lo7EkXZ`.
-- **Clay**: add **Run Apify Actor**, pick `lentic_clockss/indiamart-scraper` and paste the JSON input from the Input tab. Keys stay quoted; `{{Column}}` tokens stay unquoted.
-- **Make**: Apify → **Run an Actor** with Actor ID `OJ6q5ycc54Lo7EkXZ`, then **Get Dataset Items**. [Example blueprints](https://github.com/kaneliu120/n8n-nodes-opendata-actors/tree/main/workflow-templates/make).
-- **MCP** (Claude, Cursor, ChatGPT, n8n MCP Client): `https://ai.opendata.best/s/indiamart-com/mcp`, no Apify account needed.
-- **CSV**: ready-made sample datasets at [shop.opendata.best](https://shop.opendata.best).
-
-Flat columns for CRMs and sheets: `phones[0].e164` (or `.value`), `emails[0].value`, `web.website`, `address.locality`, `address.region`, `address.postalCode`, `person.name`.
-<!-- opendata-integrations:end -->
+- **n8n:** install the community package `n8n-nodes-opendata-actors`, add the **OpenData Actors Catalog** node and choose `lentic_clockss/indiamart-scraper`. Fill `query` in the input JSON, set **Rows per Input** (sent as `maxResults`) and keep `maxTotalChargeUsd` at `1` for a capped first run. The node also works as an AI Agent tool and returns compact rows.
+- **Clay:** add a **Run Apify Actor** column, pick `lentic_clockss/indiamart-scraper` and map a table column into the input, for example `{"query": {{Search query}}, "maxResults": 5}`. Keep keys quoted and leave the column token unquoted.
+- **Make:** add the Apify module **Run an Actor** for `lentic_clockss/indiamart-scraper` with synchronous mode and `maxTotalChargeUsd`, then **Get Dataset Items** with the run's default dataset ID.
+- **Templates:** importable n8n, Clay and Make files for this Actor are in the [n8n-nodes-opendata-actors repository](https://github.com/kaneliu120/n8n-nodes-opendata-actors). Schedules, webhooks, Google Sheets, Slack and Zapier are on the **Integrations** tab.

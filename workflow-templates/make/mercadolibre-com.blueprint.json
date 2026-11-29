@@ -1,0 +1,125 @@
+{
+  "name": "OpenData Mercado Libre Scraper | Stores, Products & Categories → Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "lentic_clockss~mercadolibre-scraper",
+        "runSync": true,
+        "inputBodylentic_clockss~mercadolibre-scraper": "{\n  \"mode\": \"tiendas\",\n  \"countrySite\": \"mercadolibre.com.ar\",\n  \"maxResults\": 10\n}",
+        "maxTotalChargeUsd": 1,
+        "timeout": 900
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "actorId": {
+              "mode": "chose",
+              "label": "Mercado Libre Scraper | Stores, Products & Categories (lentic_clockss/mercadolibre-scraper)"
+            },
+            "actor_search_type": {
+              "label": "Apify Store"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "100"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "PASTE_SPREADSHEET_ID",
+        "sheetId": "mercadolibre-com",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "values": {
+          "0": "{{2.siteId}}",
+          "1": "{{2.countrySite}}",
+          "2": "{{2.item_id}}",
+          "3": "{{2.product_id}}",
+          "4": "{{2.user_product_id}}",
+          "5": "{{2.title}}",
+          "6": "{{2.currency}}",
+          "7": "{{2.price}}",
+          "8": "{{2.previous_price}}",
+          "9": "{{2.discount_label}}",
+          "10": "mercadolibre-com",
+          "11": "{{formatDate(now; YYYY-MM-DD)}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

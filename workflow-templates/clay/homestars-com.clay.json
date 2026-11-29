@@ -1,0 +1,28 @@
+{
+  "title": "HomeStars Canada Contractors Directory (one Clay row = one city value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/homestars-scraper",
+  "actorId": "lentic_clockss~homestars-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/homestars-scraper",
+  "inputJsonFile": "homestars-com.input.txt",
+  "inputJson": "{\n  \"city\": {{City slug}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City slug": "Text column with one city value, for example \"edmonton\""
+  },
+  "conditionalRun": "{{City slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Service Pro Id": "serviceProId",
+    "Name": "name",
+    "Rating": "rating",
+    "Review Count": "reviewCount",
+    "Phones": "phones",
+    "Web": "web",
+    "Address": "address",
+    "Professions": "professions",
+    "Work Area": "workArea"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

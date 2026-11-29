@@ -1,0 +1,28 @@
+{
+  "title": "Immobiliare.it Italy Property Listings (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/immobiliare-property-scraper",
+  "actorId": "lentic_clockss~immobiliare-property-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/immobiliare-property-scraper",
+  "inputJsonFile": "immobiliare-it.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"channel\": \"RENT\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"milano\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Uuid": "uuid",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Channel": "channel",
+    "Title": "title",
+    "Typology": "typology",
+    "Category": "category",
+    "Category Group": "categoryGroup"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

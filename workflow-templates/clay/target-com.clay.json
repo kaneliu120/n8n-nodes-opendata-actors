@@ -1,0 +1,28 @@
+{
+  "title": "Target Products Prices Reviews and Stores (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/target-scraper",
+  "actorId": "lentic_clockss~target-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/target-scraper",
+  "inputJsonFile": "target-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"paper towels\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Store Id": "storeId",
+    "Tcin": "tcin",
+    "Dpci": "dpci",
+    "Url": "url",
+    "Product Url": "productUrl",
+    "Price": "price",
+    "Currency": "currency",
+    "Brand": "brand",
+    "Rating": "rating"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

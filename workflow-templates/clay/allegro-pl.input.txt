@@ -1,0 +1,5 @@
+{
+  "query": {{Search query}},
+  "country": "pl",
+  "maxResults": 10
+}

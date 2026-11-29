@@ -1,0 +1,5 @@
+{
+  "query": {{Search query}},
+  "region": "ph",
+  "maxResults": 10
+}

@@ -1,0 +1,6 @@
+{
+  "channels": [
+    {{Channels}}
+  ],
+  "maxResults": 10
+}

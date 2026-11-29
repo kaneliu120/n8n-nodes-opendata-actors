@@ -1,0 +1,28 @@
+{
+  "title": "TaskRabbit Taskers and Services Data (one Clay row = one citySlug value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/taskrabbit-scraper",
+  "actorId": "lentic_clockss~taskrabbit-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/taskrabbit-scraper",
+  "inputJsonFile": "taskrabbit-com.input.txt",
+  "inputJson": "{\n  \"citySlug\": {{City slug}},\n  \"serviceSlug\": \"help-moving\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City slug": "Text column with one citySlug value, for example \"chicago\""
+  },
+  "conditionalRun": "{{City slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Tasker Id": "taskerId",
+    "Name": "name",
+    "Average Rating": "averageRating",
+    "Reviews Count": "reviewsCount",
+    "Tasks Count": "tasksCount",
+    "Elite": "elite",
+    "City Slug": "citySlug",
+    "Service Slug": "serviceSlug",
+    "Market": "market",
+    "Url": "url"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

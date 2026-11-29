@@ -1,0 +1,27 @@
+{
+  "title": "Zumper US Rentals and Property Listings (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/us-real-estate-scraper",
+  "actorId": "lentic_clockss~us-real-estate-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/us-real-estate-scraper",
+  "inputJsonFile": "zumper-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"sites\": [\n    \"zumper\"\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"Tucson, AZ\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Listing Id": "listingId",
+    "Status": "status",
+    "Country": "country",
+    "Source": "source",
+    "Address": "address",
+    "City": "city",
+    "State": "state",
+    "Zip Code": "zipCode",
+    "Neighborhood": "neighborhood"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,5 @@
+{
+  "location": {{City location}},
+  "maxResults": 10,
+  "enrichDetails": true
+}

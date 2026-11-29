@@ -1,0 +1,236 @@
+{
+  "name": "MonotaRO Scraper | Industrial MRO Catalog & Price Monitoring → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## MonotaRO Scraper | Industrial MRO Catalog & Price Monitoring\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run monotaro-scraper**. Main fields: `keyword`.\n4. Point **Save to Google Sheets** at a sheet with the columns name, url, reviewCount, salesPrice, taxPrice, avgReviewRank, brandName, productName, canOrder, monotaroNo, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/monotaro-scraper",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "7b21468a-8731-49d0-a6ce-6acab362a5da",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "ea19de5b-39ba-44de-a66a-34e3c5c32d29",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "monotaro-com",
+        "actorInput": "{\n  \"keyword\": \"手袋\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "5e006e1d-fd39-4293-a1b9-bb388f371dfe",
+      "name": "Run monotaro-scraper",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "monotaro-com",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ typeof $json.name === 'object' ? JSON.stringify($json.name) : $json.name }}",
+            "url": "={{ typeof $json.url === 'object' ? JSON.stringify($json.url) : $json.url }}",
+            "reviewCount": "={{ typeof $json.reviewCount === 'object' ? JSON.stringify($json.reviewCount) : $json.reviewCount }}",
+            "salesPrice": "={{ typeof $json.salesPrice === 'object' ? JSON.stringify($json.salesPrice) : $json.salesPrice }}",
+            "taxPrice": "={{ typeof $json.taxPrice === 'object' ? JSON.stringify($json.taxPrice) : $json.taxPrice }}",
+            "avgReviewRank": "={{ typeof $json.avgReviewRank === 'object' ? JSON.stringify($json.avgReviewRank) : $json.avgReviewRank }}",
+            "brandName": "={{ typeof $json.brandName === 'object' ? JSON.stringify($json.brandName) : $json.brandName }}",
+            "productName": "={{ typeof $json.productName === 'object' ? JSON.stringify($json.productName) : $json.productName }}",
+            "canOrder": "={{ typeof $json.canOrder === 'object' ? JSON.stringify($json.canOrder) : $json.canOrder }}",
+            "monotaroNo": "={{ typeof $json.monotaroNo === 'object' ? JSON.stringify($json.monotaroNo) : $json.monotaroNo }}",
+            "source": "monotaro-com",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviewCount",
+              "displayName": "reviewCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "salesPrice",
+              "displayName": "salesPrice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "taxPrice",
+              "displayName": "taxPrice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "avgReviewRank",
+              "displayName": "avgReviewRank",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brandName",
+              "displayName": "brandName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "productName",
+              "displayName": "productName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canOrder",
+              "displayName": "canOrder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monotaroNo",
+              "displayName": "monotaroNo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "84ec995d-d607-47af-a274-cbdbbd6963eb",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run monotaro-scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run monotaro-scraper": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

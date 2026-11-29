@@ -1,0 +1,28 @@
+{
+  "title": "Skyscanner Flights Hotels and Travel Deals Data (one Clay row = one place value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/skyscanner-scraper",
+  "actorId": "lentic_clockss~skyscanner-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/skyscanner-scraper",
+  "inputJsonFile": "skyscanner-net.input.txt",
+  "inputJson": "{\n  \"place\": {{Destination code or city}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Destination code or city": "Text column with one place value, for example \"dxb\""
+  },
+  "conditionalRun": "{{Destination code or city}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Origin": "origin",
+    "Destination": "destination",
+    "Departure Date": "departureDate",
+    "Return Date": "returnDate",
+    "Cabinclass": "cabinclass",
+    "Carrier Names": "carrierNames",
+    "Price": "price",
+    "Currency": "currency",
+    "Summary": "summary"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,5 @@
+{
+  "query": {{Search keyword}},
+  "country": "FR",
+  "maxItems": 10
+}

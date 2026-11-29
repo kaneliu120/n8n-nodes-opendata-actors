@@ -1,0 +1,28 @@
+{
+  "title": "TikTok Scraper - Videos, Profiles & Comments (one Clay row = one profiles value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/tiktok-scraper",
+  "actorId": "lentic_clockss~tiktok-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/tiktok-scraper",
+  "inputJsonFile": "tiktok-com.input.txt",
+  "inputJson": "{\n  \"mode\": \"profile\",\n  \"profiles\": [\n    {{User profiles}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "User profiles": "Text column with one profiles value, for example \"openai\""
+  },
+  "conditionalRun": "{{User profiles}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Video Id": "videoId",
+    "Description": "description",
+    "Author": "author",
+    "Author Name": "authorName",
+    "Play Count": "playCount",
+    "Like Count": "likeCount",
+    "Comment Count": "commentCount",
+    "Share Count": "shareCount",
+    "Collect Count": "collectCount",
+    "Hashtags": "hashtags"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

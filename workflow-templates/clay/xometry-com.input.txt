@@ -1,0 +1,6 @@
+{
+  "mode": "capabilities",
+  "country": {{Country market}},
+  "language": "de",
+  "maxResults": 10
+}

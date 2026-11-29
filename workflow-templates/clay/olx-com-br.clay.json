@@ -1,0 +1,28 @@
+{
+  "title": "OLX Brazil Classifieds Vehicles and Real Estate (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/olx-br-scraper",
+  "actorId": "lentic_clockss~olx-br-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/olx-br-scraper",
+  "inputJsonFile": "olx-com-br.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"sofa\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "List Id": "listId",
+    "Subject": "subject",
+    "Price": "price",
+    "Currency": "currency",
+    "City": "city",
+    "Uf": "uf",
+    "Ddd": "ddd",
+    "Category Name": "categoryName",
+    "Seller": "seller",
+    "Professional Ad": "professionalAd"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

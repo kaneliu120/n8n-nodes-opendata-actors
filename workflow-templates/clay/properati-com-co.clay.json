@@ -1,0 +1,28 @@
+{
+  "title": "Properati Colombia Property Listings Data (one Clay row = one geo value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/properati-scraper",
+  "actorId": "lentic_clockss~properati-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/properati-scraper",
+  "inputJsonFile": "properati-com-co.input.txt",
+  "inputJson": "{\n  \"geo\": {{City}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City": "Text column with one geo value, for example \"bogota-d-c-colombia\""
+  },
+  "conditionalRun": "{{City}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Listing Id": "listingId",
+    "Title": "title",
+    "Operation": "operation",
+    "Property Type": "propertyType",
+    "Price Amount": "priceAmount",
+    "Currency": "currency",
+    "Locality Label": "localityLabel",
+    "Bedrooms": "bedrooms",
+    "Bathrooms": "bathrooms",
+    "Area Text": "areaText"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

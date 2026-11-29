@@ -1,0 +1,6 @@
+{
+  "skills": [
+    {{Skills or search keywords}}
+  ],
+  "maxItems": 10
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Hacker News Stories Jobs and Comments (one Clay row = one searchQuery value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/hacker-news-scraper",
+  "actorId": "lentic_clockss~hacker-news-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/hacker-news-scraper",
+  "inputJsonFile": "hackernews-com.input.txt",
+  "inputJson": "{\n  \"searchQuery\": {{Search keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one searchQuery value, for example \"AI agents\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Item Id": "itemId",
+    "Type": "type",
+    "By": "by",
+    "Time": "time",
+    "Created At": "createdAt",
+    "Title": "title",
+    "Text": "text",
+    "Url": "url",
+    "Hn Url": "hnUrl",
+    "Parent Id": "parentId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

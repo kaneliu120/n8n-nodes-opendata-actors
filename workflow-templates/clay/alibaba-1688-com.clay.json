@@ -1,0 +1,28 @@
+{
+  "title": "1688 Global Wholesale and Suppliers (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/1688-global-scraper",
+  "actorId": "lentic_clockss~1688-global-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/1688-global-scraper",
+  "inputJsonFile": "alibaba-1688-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Search keyword}},\n  \"market\": \"US\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search keyword": "Text column with one keyword value, for example \"phone case\""
+  },
+  "conditionalRun": "{{Search keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Offer Id": "offerId",
+    "Title": "title",
+    "Seller Name": "sellerName",
+    "Price Min": "priceMin",
+    "Price Text": "priceText",
+    "Price Currency": "priceCurrency",
+    "Price In Cny": "priceInCny",
+    "Cny To Usd Rate": "cnyToUsdRate",
+    "Main Image": "mainImage",
+    "Gallery Images": "galleryImages"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

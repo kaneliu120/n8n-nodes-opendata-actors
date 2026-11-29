@@ -1,0 +1,28 @@
+{
+  "title": "SEEK Jobs Reviews and Salaries (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/seek-scraper",
+  "actorId": "lentic_clockss~seek-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/seek-scraper",
+  "inputJsonFile": "seek-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"location\": \"Sydney NSW\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"software engineer\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Country": "country",
+    "Authority": "authority",
+    "Source": "source",
+    "Data Type": "dataType",
+    "Brand": "brand",
+    "Channel": "channel",
+    "Market": "market"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

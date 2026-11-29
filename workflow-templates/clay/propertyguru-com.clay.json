@@ -1,0 +1,28 @@
+{
+  "title": "PropertyGuru Singapore and Malaysia Homes (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/propertyguru-sg-scraper",
+  "actorId": "lentic_clockss~propertyguru-sg-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/propertyguru-sg-scraper",
+  "inputJsonFile": "propertyguru-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location}},\n  \"propertyType\": \"condo\",\n  \"maxItems\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location": "Text column with one location value, for example \"orchard\""
+  },
+  "conditionalRun": "{{Location}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Url": "url",
+    "Source": "source",
+    "Source Layer": "sourceLayer",
+    "Engine": "engine",
+    "Marketplace": "marketplace",
+    "Market": "market",
+    "Market Label": "marketLabel",
+    "Currency": "currency",
+    "Channel": "channel"
+  },
+  "rowLimit": "maxItems = 10 rows per Clay row; each delivered row is billed"
+}

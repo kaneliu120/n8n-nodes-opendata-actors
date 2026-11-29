@@ -1,0 +1,5 @@
+{
+  "location": {{Location}},
+  "listingType": "rent",
+  "maxResults": 10
+}

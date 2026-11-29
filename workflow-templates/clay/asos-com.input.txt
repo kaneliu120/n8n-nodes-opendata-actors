@@ -1,0 +1,5 @@
+{
+  "query": {{Search query}},
+  "browseCountry": "GB",
+  "maxResults": 10
+}

@@ -1,0 +1,7 @@
+{
+  "location": {{Location}},
+  "sites": [
+    "zumper"
+  ],
+  "maxResults": 10
+}

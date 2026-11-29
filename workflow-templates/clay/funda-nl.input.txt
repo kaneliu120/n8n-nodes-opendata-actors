@@ -1,0 +1,5 @@
+{
+  "channel": "koop",
+  "selectedArea": {{Selected area}},
+  "maxResults": 10
+}

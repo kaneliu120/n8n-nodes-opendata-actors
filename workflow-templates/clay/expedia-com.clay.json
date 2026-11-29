@@ -1,0 +1,28 @@
+{
+  "title": "Expedia Hotels Flights Cars and Activities Data (one Clay row = one destination value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/expedia-scraper",
+  "actorId": "lentic_clockss~expedia-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/expedia-scraper",
+  "inputJsonFile": "expedia-com.input.txt",
+  "inputJson": "{\n  \"service\": \"hotels\",\n  \"destination\": {{Destination}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Destination": "Text column with one destination value, for example \"Austin\""
+  },
+  "conditionalRun": "{{Destination}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Source": "source",
+    "Listing Id": "listingId",
+    "Listing Type": "listingType",
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Market": "market",
+    "Country": "country",
+    "Authority": "authority",
+    "Domain": "domain"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

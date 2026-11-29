@@ -1,0 +1,28 @@
+{
+  "title": "Shopee Regional Products Suggestions and Shops (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/shopee-search-scraper",
+  "actorId": "lentic_clockss~shopee-search-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/shopee-search-scraper",
+  "inputJsonFile": "shopee-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Keyword}},\n  \"market\": \"SG\",\n  \"limit\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keyword": "Text column with one keyword value, for example \"phone case\""
+  },
+  "conditionalRun": "{{Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Price": "price",
+    "Currency": "currency",
+    "Country": "country",
+    "Location": "location",
+    "Item Id": "item_id",
+    "Product Id": "product_id",
+    "Shop Id": "shop_id",
+    "Product Url": "product_url",
+    "Source Url": "source_url"
+  },
+  "rowLimit": "limit = 10 rows per Clay row; each delivered row is billed"
+}

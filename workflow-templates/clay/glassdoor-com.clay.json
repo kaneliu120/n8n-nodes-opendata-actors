@@ -1,0 +1,28 @@
+{
+  "title": "Glassdoor Jobs Reviews and Salaries (one Clay row = one keyword value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/glassdoor-scraper",
+  "actorId": "lentic_clockss~glassdoor-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/glassdoor-scraper",
+  "inputJsonFile": "glassdoor-com.input.txt",
+  "inputJson": "{\n  \"keyword\": {{Job keyword}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Job keyword": "Text column with one keyword value, for example \"software engineer\""
+  },
+  "conditionalRun": "{{Job keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Data Type": "dataType",
+    "Job Listing Id": "jobListingId",
+    "Listing Id": "listingId",
+    "Title": "title",
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Country": "country",
+    "Authority": "authority",
+    "Source": "source"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

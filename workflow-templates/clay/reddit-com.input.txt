@@ -1,0 +1,6 @@
+{
+  "subreddits": [
+    {{Subreddits}}
+  ],
+  "maxResults": 10
+}

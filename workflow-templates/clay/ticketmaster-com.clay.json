@@ -1,0 +1,28 @@
+{
+  "title": "Ticketmaster Events Venues and Pricing Data (one Clay row = one query value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/ticketmaster-scraper",
+  "actorId": "lentic_clockss~ticketmaster-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/ticketmaster-scraper",
+  "inputJsonFile": "ticketmaster-com.input.txt",
+  "inputJson": "{\n  \"query\": {{Search query}},\n  \"market\": \"us\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search query": "Text column with one query value, for example \"concert\""
+  },
+  "conditionalRun": "{{Search query}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Event Id": "eventId",
+    "Url": "url",
+    "Venue Name": "venueName",
+    "Venue City": "venueCity",
+    "Discovery Id": "discoveryId",
+    "Genre Id": "genreId",
+    "Id": "id",
+    "Segment Id": "segmentId",
+    "Sub Genre Id": "subGenreId"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

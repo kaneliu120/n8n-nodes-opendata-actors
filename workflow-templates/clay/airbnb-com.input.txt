@@ -1,0 +1,5 @@
+{
+  "destination": {{Destination}},
+  "market": "FR",
+  "maxResults": 10
+}

@@ -1,0 +1,5 @@
+{
+  "citySlug": {{City slug}},
+  "serviceSlug": "help-moving",
+  "maxResults": 10
+}

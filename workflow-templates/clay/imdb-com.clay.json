@@ -1,0 +1,28 @@
+{
+  "title": "IMDb Movies Series and People Data (one Clay row = one titleIds value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/imdb-scraper",
+  "actorId": "lentic_clockss~imdb-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/imdb-scraper",
+  "inputJsonFile": "imdb-com.input.txt",
+  "inputJson": "{\n  \"titleIds\": [\n    {{IMDb title IDs tt}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "IMDb title IDs tt": "Text column with one titleIds value, for example \"tt0111161\""
+  },
+  "conditionalRun": "{{IMDb title IDs tt}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Title": "title",
+    "Title Type": "titleType",
+    "Release Year": "releaseYear",
+    "End Year": "endYear",
+    "Rating": "rating",
+    "Vote Count": "voteCount",
+    "Certificate": "certificate",
+    "Plot": "plot",
+    "Genres": "genres"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

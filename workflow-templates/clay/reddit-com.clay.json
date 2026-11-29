@@ -1,0 +1,26 @@
+{
+  "title": "Reddit Posts Comments and Subreddits Data (one Clay row = one subreddits value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/reddit-scraper",
+  "actorId": "lentic_clockss~reddit-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/reddit-scraper",
+  "inputJsonFile": "reddit-com.input.txt",
+  "inputJson": "{\n  \"subreddits\": [\n    {{Subreddits}}\n  ],\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Subreddits": "Text column with one subreddits value, for example \"forhire\""
+  },
+  "conditionalRun": "{{Subreddits}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Title": "title",
+    "Subreddit": "subreddit",
+    "Author": "author",
+    "Score": "score",
+    "Num Comments": "numComments",
+    "Flair": "flair",
+    "Created At": "createdAt",
+    "Url": "url"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

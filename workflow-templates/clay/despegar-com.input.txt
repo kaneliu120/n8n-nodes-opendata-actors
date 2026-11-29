@@ -1,0 +1,4 @@
+{
+  "query": {{Place name}},
+  "maxResults": 10
+}

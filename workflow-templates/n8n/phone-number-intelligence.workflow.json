@@ -1,0 +1,236 @@
+{
+  "name": "Phone Number Validator - Bulk Format & Carrier Lookup → Google Sheets (OpenData catalog node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Phone Number Validator - Bulk Format & Carrier Lookup\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Edit **Actor Input (JSON)** in **Run phone-number-intelligence**. Main fields: `phoneNumbers`, `defaultRegion`.\n4. Point **Save to Google Sheets** at a sheet with the columns input, inputIndex, possible, validNumberPlan, valid, normalizedE164, phoneNumberE164, international, national, countryCallingCode, source, collectedOn.\n\n**Cost:** Rows per Input = 10 (sent as `maxResults`), Max Total Charge = $1 (`maxTotalChargeUsd`). The Actor charges per delivered row.\n\nActor: https://apify.com/lentic_clockss/phone-number-intelligence",
+        "height": 400,
+        "width": 480,
+        "color": 5
+      },
+      "id": "84986fe9-dae5-4a50-a9a7-b3c4c8a9937f",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4a7235d9-8ae1-4168-a971-a85610264a0e",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "actor": "phone-number-intelligence",
+        "actorInput": "{\n  \"phoneNumbers\": [\n    \"+1 555 0100\"\n  ],\n  \"defaultRegion\": \"US\"\n}",
+        "rowLimit": 10,
+        "maxTotalChargeUsd": 1,
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 500
+        }
+      },
+      "id": "acc7625b-8001-4c79-aab6-e600a6a059d2",
+      "name": "Run phone-number-intelligence",
+      "type": "n8n-nodes-opendata-actors.openDataCatalog",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "phone-number-intelligence",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "input": "={{ typeof $json.input === 'object' ? JSON.stringify($json.input) : $json.input }}",
+            "inputIndex": "={{ typeof $json.inputIndex === 'object' ? JSON.stringify($json.inputIndex) : $json.inputIndex }}",
+            "possible": "={{ typeof $json.possible === 'object' ? JSON.stringify($json.possible) : $json.possible }}",
+            "validNumberPlan": "={{ typeof $json.validNumberPlan === 'object' ? JSON.stringify($json.validNumberPlan) : $json.validNumberPlan }}",
+            "valid": "={{ typeof $json.valid === 'object' ? JSON.stringify($json.valid) : $json.valid }}",
+            "normalizedE164": "={{ typeof $json.normalizedE164 === 'object' ? JSON.stringify($json.normalizedE164) : $json.normalizedE164 }}",
+            "phoneNumberE164": "={{ typeof $json.phoneNumberE164 === 'object' ? JSON.stringify($json.phoneNumberE164) : $json.phoneNumberE164 }}",
+            "international": "={{ typeof $json.international === 'object' ? JSON.stringify($json.international) : $json.international }}",
+            "national": "={{ typeof $json.national === 'object' ? JSON.stringify($json.national) : $json.national }}",
+            "countryCallingCode": "={{ typeof $json.countryCallingCode === 'object' ? JSON.stringify($json.countryCallingCode) : $json.countryCallingCode }}",
+            "source": "phone-number-intelligence",
+            "collectedOn": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "input",
+              "displayName": "input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inputIndex",
+              "displayName": "inputIndex",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "possible",
+              "displayName": "possible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "validNumberPlan",
+              "displayName": "validNumberPlan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "valid",
+              "displayName": "valid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "normalizedE164",
+              "displayName": "normalizedE164",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phoneNumberE164",
+              "displayName": "phoneNumberE164",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "international",
+              "displayName": "international",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "national",
+              "displayName": "national",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "countryCallingCode",
+              "displayName": "countryCallingCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collectedOn",
+              "displayName": "collectedOn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d2f95c54-a87f-41b9-a991-6a98921995a1",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run phone-number-intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run phone-number-intelligence": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Eventbrite Events Organizers and Tickets Data (one Clay row = one geo value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/eventbrite-scraper",
+  "actorId": "lentic_clockss~eventbrite-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/eventbrite-scraper",
+  "inputJsonFile": "eventbrite-com.input.txt",
+  "inputJson": "{\n  \"geo\": {{City or geographic identifier}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City or geographic identifier": "Text column with one geo value, for example \"ny--new-york\""
+  },
+  "conditionalRun": "{{City or geographic identifier}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Type": "type",
+    "Id": "id",
+    "Name": "name",
+    "Url": "url",
+    "Image": "image",
+    "Description": "description",
+    "Start Date": "startDate",
+    "End Date": "endDate",
+    "Location": "location",
+    "Geo": "geo"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "SeatGeek Events and Tickets (one Clay row = one city value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/seatgeek-scraper",
+  "actorId": "lentic_clockss~seatgeek-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/seatgeek-scraper",
+  "inputJsonFile": "seatgeek-com.input.txt",
+  "inputJson": "{\n  \"city\": {{City slug}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City slug": "Text column with one city value, for example \"nyc\""
+  },
+  "conditionalRun": "{{City slug}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Event Id": "eventId",
+    "Title": "title",
+    "Short Title": "shortTitle",
+    "Type": "type",
+    "Status": "status",
+    "Url": "url",
+    "Relative Url": "relativeUrl",
+    "Datetime Local": "datetimeLocal",
+    "Datetime Utc": "datetimeUtc"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

@@ -1,0 +1,5 @@
+{
+  "keyword": {{Search keyword}},
+  "country": "gb",
+  "maxResults": 10
+}

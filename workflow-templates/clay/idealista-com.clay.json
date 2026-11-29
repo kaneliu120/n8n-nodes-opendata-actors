@@ -1,0 +1,28 @@
+{
+  "title": "Idealista Spain Italy and Portugal Homes (one Clay row = one location value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/idealista-scraper",
+  "actorId": "lentic_clockss~idealista-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/idealista-scraper",
+  "inputJsonFile": "idealista-com.input.txt",
+  "inputJson": "{\n  \"location\": {{Location path}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Location path": "Text column with one location value, for example \"madrid-madrid\""
+  },
+  "conditionalRun": "{{Location path}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Id": "id",
+    "Url": "url",
+    "Source": "source",
+    "Country": "country",
+    "Source Layer": "sourceLayer",
+    "Channel": "channel",
+    "Property Type": "propertyType",
+    "Title": "title",
+    "Address": "address",
+    "Address Text": "addressText"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

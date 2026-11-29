@@ -1,0 +1,28 @@
+{
+  "title": "Amazon Products Search and Best Sellers (one Clay row = one keywords value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/amazon-search-results-collector",
+  "actorId": "lentic_clockss~amazon-search-results-collector",
+  "storeUrl": "https://apify.com/lentic_clockss/amazon-search-results-collector",
+  "inputJsonFile": "amazon-com.input.txt",
+  "inputJson": "{\n  \"keywords\": [\n    {{Keywords}}\n  ],\n  \"market\": \"US\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Keywords": "Text column with one keywords value, for example \"usb hub\""
+  },
+  "conditionalRun": "{{Keywords}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Market": "market",
+    "Market Name": "marketName",
+    "Country": "country",
+    "Mode": "mode",
+    "Kind": "kind",
+    "Category": "category",
+    "Category Title": "categoryTitle",
+    "Category Node Id": "categoryNodeId",
+    "Category Slug": "categorySlug",
+    "Absolute Rank": "absoluteRank"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

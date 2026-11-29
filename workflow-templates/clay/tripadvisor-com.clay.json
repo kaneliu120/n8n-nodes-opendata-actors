@@ -1,0 +1,28 @@
+{
+  "title": "Tripadvisor Hotels Restaurants and Attractions Data (one Clay row = one destination value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/tripadvisor-scraper",
+  "actorId": "lentic_clockss~tripadvisor-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/tripadvisor-scraper",
+  "inputJsonFile": "tripadvisor-com.input.txt",
+  "inputJson": "{\n  \"service\": \"restaurants\",\n  \"destination\": {{Destination}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Destination": "Text column with one destination value, for example \"London\""
+  },
+  "conditionalRun": "{{Destination}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Source": "source",
+    "Listing Id": "listingId",
+    "Listing Type": "listingType",
+    "Name": "name",
+    "Type": "type",
+    "Status": "status",
+    "Listing Status": "listingStatus",
+    "Quote Status": "quoteStatus",
+    "Country": "country",
+    "Proxy Country": "proxyCountry"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

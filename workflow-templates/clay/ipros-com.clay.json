@@ -1,0 +1,28 @@
+{
+  "title": "iPROS Japan Industrial Manufacturers and Products (one Clay row = one prefecture value)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/ipros-scraper",
+  "actorId": "lentic_clockss~ipros-scraper",
+  "storeUrl": "https://apify.com/lentic_clockss/ipros-scraper",
+  "inputJsonFile": "ipros-com.input.txt",
+  "inputJson": "{\n  \"mode\": \"company_search\",\n  \"prefecture\": {{Prefecture foreign region}},\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Prefecture foreign region": "Text column with one prefecture value, for example \"Tokyo\""
+  },
+  "conditionalRun": "{{Prefecture foreign region}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Type": "type",
+    "Product Id": "productId",
+    "Name": "name",
+    "Title": "title",
+    "Url": "url",
+    "Description": "description",
+    "Image": "image",
+    "Company Id": "companyId",
+    "Company Name": "companyName",
+    "Company Url": "companyUrl"
+  },
+  "rowLimit": "maxResults = 10 rows per Clay row; each delivered row is billed"
+}

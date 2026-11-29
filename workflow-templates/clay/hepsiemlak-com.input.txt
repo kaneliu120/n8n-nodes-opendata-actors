@@ -1,0 +1,5 @@
+{
+  "location": {{City location slug}},
+  "maxResults": 10,
+  "enrichDetails": true
+}
