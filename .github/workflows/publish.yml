@@ -34,7 +34,7 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: PKG_VERSION=${{ inputs.version }} node scripts/generate.mjs
       - run: npm install --no-audit --no-fund
-      - run: npm run build --workspace ${{ inputs.package }}
+      - run: npm run build
       - run: npm run lint --workspace ${{ inputs.package }}
       - run: npm test
       - run: npm publish --provenance --access public --workspace ${{ inputs.package }}
