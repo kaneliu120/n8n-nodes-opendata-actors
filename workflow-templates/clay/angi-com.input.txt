@@ -1,0 +1,7 @@
+{
+  "searchType": "search",
+  "category": {{Service Category}},
+  "postalCode": {{ZIP Code}},
+  "market": "us",
+  "maxResults": 10
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Thomasnet industrial suppliers by product keyword and state",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/thomasnet-scraper",
+  "actorId": "79EJaRtXa1gp87mD3",
+  "storeUrl": "https://apify.com/lentic_clockss/thomasnet-scraper",
+  "inputJsonFile": "thomasnet-com.input.txt",
+  "inputJson": "{\n  \"mode\": \"supplier_search\",\n  \"query\": {{Product Keyword}},\n  \"market\": \"usa\",\n  \"state\": {{State}},\n  \"maxResults\": 10,\n  \"enrichDetails\": true,\n  \"redactPhones\": false\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Product Keyword": "Text, such as cnc machining",
+    "State": "Text, US state or Canadian province code such as OH"
+  },
+  "conditionalRun": "{{Product Keyword}} && {{State}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Company Name": "name",
+    "Website": "website",
+    "Phone": "primaryPhone",
+    "Phone (E.164)": "phones[0].e164",
+    "City": "city",
+    "State": "state",
+    "ZIP": "zip",
+    "Annual Sales": "annualSales",
+    "Employees": "numberEmployees",
+    "Year Founded": "yearFounded",
+    "Thomasnet Profile": "profileUrl",
+    "Full Address": "address.full"
+  },
+  "waterfallKey": "Website",
+  "mcpAlternative": "https://ai.opendata.best/s/thomasnet-com/mcp"
+}

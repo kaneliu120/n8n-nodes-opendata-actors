@@ -1,0 +1,114 @@
+{
+  "title": "Google Maps Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQuery": {
+      "title": "Search query",
+      "description": "One Google Maps search in the United States, such as coffee in Chicago. An empty input runs that example with a limit of 3 rows; normal charges apply.",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "coffee in Chicago",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "maxResults": {
+      "title": "Max rows per search query",
+      "description": "Maximum combined place and review rows for this search. Default 70; larger requests are collected in parts of 70, subject to your maximum run cost. Free-plan users are limited to 200 rows per run and 10 runs of this Actor.",
+      "type": "integer",
+      "editor": "number",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "includeReviews": {
+      "title": "Include reviews",
+      "description": "Collect reviews as separate rows, requested newest first. Off by default; each review is billed at the same price as a place and counts toward maxResults.",
+      "type": "boolean",
+      "default": false,
+      "prefill": false
+    },
+    "maxReviewsPerPlace": {
+      "title": "Max reviews per place",
+      "description": "Maximum reviews for each place when includeReviews is true. Zero means up to 500 available reviews per place; all reviews still share the maxResults limit with places.",
+      "type": "integer",
+      "editor": "number",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "language": {
+      "title": "Language",
+      "description": "Google language code, such as en, es, es-419 or zh-TW. It does not change the US market or guarantee translated review text.",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "prefill": "en",
+      "minLength": 2,
+      "maxLength": 8,
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,4})?$",
+      "errorMessage": {
+        "pattern": "Use a Google language code such as en, es, es-419 or zh-TW."
+      }
+    },
+    "country": {
+      "title": "Market country",
+      "description": "Supported market: United States only. Leave this set to US.",
+      "type": "string",
+      "editor": "select",
+      "default": "US",
+      "prefill": "US",
+      "enum": [
+        "US"
+      ],
+      "enumTitles": [
+        "United States"
+      ]
+    },
+    "gridBbox": {
+      "title": "Grid bounding box (optional)",
+      "description": "Optional US rectangle as min_lat,min_lng,max_lat,max_lng. Searches up to 100 cells and returns only places inside the rectangle; use a category without a city in searchQuery.",
+      "type": "string",
+      "editor": "textfield",
+      "default": "",
+      "pattern": "^\\s*$|^\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*$",
+      "errorMessage": {
+        "pattern": "Write four numbers separated by commas: min latitude, min longitude, max latitude, max longitude (for example 41.87,-87.65,41.90,-87.61)."
+      },
+      "sectionCaption": "Advanced: area search",
+      "sectionDescription": "Search a US map rectangle. Leave gridBbox empty for a normal search."
+    },
+    "gridCellSizeKm": {
+      "title": "Grid cell size (km)",
+      "description": "Requested grid cell size in kilometers, used only with gridBbox. It increases automatically if needed to keep the rectangle within 100 cells.",
+      "type": "number",
+      "editor": "number",
+      "default": 1.0,
+      "minimum": 0.1,
+      "maximum": 10.0
+    },
+    "runMode": {
+      "title": "Developer test setting",
+      "description": "Leave at real. The fixture option is used only by the developer for testing.",
+      "type": "string",
+      "editor": "select",
+      "default": "real",
+      "enum": [
+        "real",
+        "fixture"
+      ],
+      "enumTitles": [
+        "Live Google Maps",
+        "Developer test data"
+      ]
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

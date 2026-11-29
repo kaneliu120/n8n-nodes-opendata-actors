@@ -1,0 +1,167 @@
+{
+  "title": "Realtor.com Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Collect US Realtor.com listings for one city or ZIP, or supply specific listing URLs. The default limit is 70 rows per input; Free plan users have a 200-row run cap and 10 runs of this Actor, and the run also stops at your maximum cost.",
+  "properties": {
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "US city and state or ZIP, e.g. 'Austin, TX' or '78701'. Leave empty when you fill in Detail URLs.",
+      "editor": "textfield",
+      "prefill": "Austin, TX",
+      "maxLength": 120
+    },
+    "detailUrls": {
+      "title": "Detail URLs (optional)",
+      "type": "array",
+      "description": "Realtor.com listing URLs ending with a property identifier such as _M12345-67890; use real listing links, not search pages. Each URL is an input with its own maxResults allowance and takes precedence over location search.",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://([A-Za-z0-9-]+\\.)*realtor\\.com([/?#]|$)"
+      }
+    },
+    "maxResults": {
+      "title": "Maximum listings per input",
+      "type": "integer",
+      "description": "Maximum listings for each location or supplied detail URL (1–200; split across sale and rent when listingType is both). The default is 70. The whole run still stops at the free-plan quota or your maximum charge limit.",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "listingType": {
+      "title": "Listing type",
+      "type": "string",
+      "description": "Scrape for-sale listings, rentals, recently sold homes, or both sale and rent. Sold is a separate choice and is not part of both.",
+      "editor": "select",
+      "enum": [
+        "sale",
+        "rent",
+        "sold",
+        "both"
+      ],
+      "enumTitles": [
+        "For sale",
+        "For rent",
+        "Recently sold",
+        "Both (sale and rent)"
+      ],
+      "default": "sale",
+      "prefill": "sale",
+      "sectionCaption": "Filters"
+    },
+    "propertyTypes": {
+      "title": "Property types",
+      "type": "array",
+      "description": "Optional residential property-type filters (multi-select). Leave empty for all types. Full set: house, condo, townhouse, multi_family, mobile, farm, land, apartment.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "house",
+          "condo",
+          "townhouse",
+          "multi_family",
+          "mobile",
+          "farm",
+          "land",
+          "apartment"
+        ],
+        "enumTitles": [
+          "House",
+          "Condo",
+          "Townhouse",
+          "Multi-family",
+          "Mobile / manufactured",
+          "Farm / ranch",
+          "Land",
+          "Apartment"
+        ]
+      },
+      "default": []
+    },
+    "propertyType": {
+      "title": "Property type (legacy single)",
+      "type": "string",
+      "description": "Legacy single property-type filter. Prefer propertyTypes. Merged with propertyTypes when both are set.",
+      "editor": "select",
+      "enum": [
+        "",
+        "house",
+        "condo",
+        "townhouse",
+        "multi_family",
+        "mobile",
+        "farm",
+        "land",
+        "apartment"
+      ],
+      "enumTitles": [
+        "Any",
+        "House",
+        "Condo",
+        "Townhouse",
+        "Multi-family",
+        "Mobile",
+        "Farm",
+        "Land",
+        "Apartment"
+      ],
+      "default": ""
+    },
+    "minPrice": {
+      "title": "Min price ($)",
+      "type": "integer",
+      "description": "Optional minimum list price or rent in USD.",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Max price ($)",
+      "type": "integer",
+      "description": "Optional maximum list price or rent in USD.",
+      "minimum": 0
+    },
+    "minBeds": {
+      "title": "Min bedrooms",
+      "type": "integer",
+      "description": "Optional minimum number of bedrooms.",
+      "minimum": 0
+    },
+    "minSqft": {
+      "title": "Min floor area (sqft)",
+      "type": "integer",
+      "description": "Optional minimum interior floor area in square feet.",
+      "minimum": 0
+    },
+    "enrichDetails": {
+      "title": "Enrich details",
+      "type": "boolean",
+      "description": "Add available detail-page information, such as fees, history, photos, and contacts, to search results. Enabled by default; specific listing URLs always fetch details.",
+      "default": true,
+      "sectionCaption": "Advanced"
+    },
+    "includeRaw": {
+      "title": "Include raw payload",
+      "type": "boolean",
+      "description": "Attach source property data under raw when enabled; this increases row size. Off by default, with embedded unit data capped at 5.",
+      "default": false
+    },
+    "workerBaseUrl": {
+      "title": "Developer testing setting",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield",
+      "prefill": "",
+      "default": ""
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

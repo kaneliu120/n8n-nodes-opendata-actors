@@ -1,0 +1,29 @@
+{
+  "title": "Angi home-service contractors by trade and ZIP code",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/angi-scraper",
+  "actorId": "41kad1LRaygrFzyQD",
+  "storeUrl": "https://apify.com/lentic_clockss/angi-scraper",
+  "inputJsonFile": "angi-com.input.txt",
+  "inputJson": "{\n  \"searchType\": \"search\",\n  \"category\": {{Service Category}},\n  \"postalCode\": {{ZIP Code}},\n  \"market\": \"us\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Service Category": "Text, Angi trade slug such as hvac, roofing, plumbing",
+    "ZIP Code": "Text, 5-digit US ZIP"
+  },
+  "conditionalRun": "{{Service Category}} && String({{ZIP Code}}).trim().length === 5",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Business Name": "name",
+    "Rating": "rating",
+    "Review Count": "reviewCount",
+    "City": "city",
+    "State": "state",
+    "Full Address": "address.full",
+    "Phone": "phones[0].value",
+    "Website": "web.website",
+    "Angi URL": "url"
+  },
+  "waterfallKey": "Website (often empty on Angi: use Clay \"Find Company Domain\" with Business Name + City)",
+  "mcpAlternative": "https://ai.opendata.best/s/angi-com/mcp"
+}

@@ -1,0 +1,216 @@
+{
+  "name": "OpenData Google Maps Leads → HubSpot + Slack + Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "9125WLgSklmrpXf7H",
+        "runSync": true,
+        "inputBody9125WLgSklmrpXf7H": "{\n  \"searchQuery\": \"plumbers in Austin, TX\",\n  \"maxResults\": 25,\n  \"includeReviews\": false,\n  \"language\": \"en\"\n}",
+        "maxTotalChargeUsd": 1,
+        "timeout": 900
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "actorId": {
+              "mode": "chose",
+              "label": "Google Maps Leads (OpenData) (lentic_clockss/google-maps-scraper)"
+            },
+            "actor_search_type": {
+              "label": "Apify Store"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "100"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "filter": {
+        "name": "Has phone or website",
+        "conditions": [
+          [
+            {
+              "a": "{{2.phone}}",
+              "o": "exist"
+            }
+          ],
+          [
+            {
+              "a": "{{2.website}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.hubapi.com/crm/v3/objects/companies",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer PASTE_HUBSPOT_PRIVATE_APP_TOKEN"
+                  }
+                ],
+                "qs": [],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"properties\": {\n    \"name\": \"{{2.name}}\",\n    \"phone\": \"{{2.phone}}\",\n    \"website\": \"{{2.website}}\",\n    \"city\": \"{{2.addressParts.locality}}\",\n    \"state\": \"{{2.addressParts.region}}\",\n    \"zip\": \"{{2.addressParts.postalCode}}\",\n    \"country\": \"US\",\n    \"description\": \"{{2.category}} / rating {{2.rating}} ({{2.review_count}} reviews) | Source: {{2.google_maps_url}}\"\n  }\n}",
+                "parseResponse": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -200,
+                  "name": "HubSpot: create company"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "channel": "PASTE_SLACK_CHANNEL_ID",
+                "text": "New Google Maps Leads (OpenData) lead: *{{2.name}}* {{2.phone}} {{2.website}}\n{{2.category}} / rating {{2.rating}} ({{2.review_count}} reviews)\n{{2.google_maps_url}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "spreadsheetId": "PASTE_SPREADSHEET_ID",
+                "sheetId": "Leads",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{2.name}}",
+                  "1": "{{2.phone}}",
+                  "2": "",
+                  "3": "{{2.website}}",
+                  "4": "{{2.addressParts.locality}}",
+                  "5": "{{2.addressParts.region}}",
+                  "6": "{{2.addressParts.postalCode}}",
+                  "7": "US",
+                  "8": "{{2.category}} / rating {{2.rating}} ({{2.review_count}} reviews)",
+                  "9": "{{2.google_maps_url}}",
+                  "10": "google-maps-scraper",
+                  "11": "{{formatDate(now; YYYY-MM-DD)}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 200
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

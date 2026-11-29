@@ -1,0 +1,7 @@
+{
+  "mode": "company_search",
+  "country": {{Country Code}},
+  "query": {{Activity Keyword}},
+  "maxResults": 10,
+  "enrichDetails": true
+}

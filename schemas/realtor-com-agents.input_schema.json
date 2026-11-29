@@ -1,0 +1,82 @@
+{
+  "title": "Realtor.com Agents Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Search Realtor.com agents with maxResults applied to one location. Free Apify plan users are limited to 10 runs of this Actor and 200 rows per run, as set by the Actor developer.",
+  "properties": {
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Enter one US city and two-letter state, such as Austin, TX, or a ZIP code such as 78701; state-only values are not supported. Leaving all target fields empty starts the Austin example with up to 3 rows, at normal run prices.",
+      "editor": "textfield",
+      "prefill": "Austin, TX",
+      "maxLength": 120,
+      "pattern": "^(?:[A-Za-z][A-Za-z .'-]*,\\s*[A-Za-z]{2}|\\d{5}(?:-\\d{4})?)$",
+      "errorMessage": {
+        "pattern": "Enter a US city with its two-letter state, like Austin, TX, or a 5-digit ZIP code like 78701. A state on its own is not supported."
+      }
+    },
+    "agentName": {
+      "title": "Agent name filter",
+      "type": "string",
+      "description": "Optional agent name or surname to narrow the location search, such as Jane Doe. Spaces in the name are treated as hyphens for the search.",
+      "editor": "textfield",
+      "default": "",
+      "maxLength": 80
+    },
+    "maxResults": {
+      "title": "Max results per location",
+      "type": "integer",
+      "description": "Maximum agent rows for one location: 1–500, default 70; larger requests are collected in parts of 70, and enrichment stays in the same row. Your maximum run cost can stop delivery earlier; Free plan users are limited to 200 rows per run and 10 runs of this Actor.",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "isRealtor": {
+      "title": "Realtor.com member only",
+      "type": "boolean",
+      "description": "When enabled, restricts results to agents Realtor.com marks as members (is_realtor).",
+      "default": false
+    },
+    "minPrice": {
+      "title": "Min price ($)",
+      "type": "integer",
+      "description": "Optional minimum listing price filter for agent search. If min is above max, the two are swapped.",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Max price ($)",
+      "type": "integer",
+      "description": "Optional maximum listing price filter for agent search. If min is above max, the two are swapped.",
+      "minimum": 0
+    },
+    "enrichProfiles": {
+      "title": "Enrich profiles",
+      "type": "boolean",
+      "description": "Add available profile details, including phones, office information, MLS memberships, and specializations. Details stay in the same agent row without another row charge.",
+      "default": true
+    },
+    "includeFeaturedEmail": {
+      "title": "Include featured agent email",
+      "type": "boolean",
+      "description": "When profile enrichment is on, also look up the featured agent for the searched area. If that featured agent is the same agent as a row, the public email shown for the featured agent is added to that row's emails. Other rows keep an empty emails list. No extra row charge.",
+      "default": true
+    },
+    "workerBaseUrl": {
+      "sectionCaption": "Advanced",
+      "title": "Developer test setting",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield",
+      "prefill": "",
+      "default": ""
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

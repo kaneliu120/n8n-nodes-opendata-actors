@@ -1,0 +1,363 @@
+{
+  "name": "Weekly B2B prospecting: Thomasnet suppliers → Google Sheets + Slack (OpenData community node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly B2B prospecting (community node)\n\n1. Install the community node **n8n-nodes-opendata-actors** (Settings → Community Nodes).\n2. Add an **Apify API** credential with your own token.\n3. Point **Save to Google Sheets** at a sheet with the columns company, phone, email, website, street, city, region, postalCode, country, annualSales, employees, profileUrl, source, firstSeen.\n4. Pick a Slack channel.\n\n**Cost:** Max Total Charge caps each run at $2. maxResults 25 rows per keyword. The Actor charges per delivered row.\n\nRows are upserted on **website**, so suppliers found again next week update instead of duplicating.",
+        "height": 380,
+        "width": 460,
+        "color": 5
+      },
+      "id": "1b15c6b7-3f19-4008-adfd-acd5373a4e60",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "e20d9f6a-6212-4d33-a2ae-eb49d41bc962",
+      "name": "Every Monday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "supplier_search",
+        "query": "cnc machining",
+        "searchQueries": "precision machining\nsheet metal fabrication",
+        "market": "usa",
+        "state": "OH",
+        "maxResults": 25,
+        "enrichDetails": true,
+        "maxTotalChargeUsd": 2,
+        "additionalInput": {
+          "redactPhones": false
+        },
+        "runOptions": {
+          "flattenLeadFields": true,
+          "datasetLimit": 300
+        }
+      },
+      "id": "275d65cd-6e2a-4c85-ad63-346ef1328ae8",
+      "name": "Find Thomasnet suppliers",
+      "type": "n8n-nodes-opendata-actors.openDataThomasnetSuppliers",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "2003ca8f-d741-4c79-a0ee-fd5a62ad5870",
+              "leftValue": "={{ $json.leadPhone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b0b4992f-bf43-40a8-a452-7b9b77d7268d",
+              "leftValue": "={{ $json.leadWebsite }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "6f92d181-e241-49f4-a063-474593f1bda5",
+      "name": "Has phone or website",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "company": "={{ $json.leadCompany }}",
+            "phone": "={{ $json.leadPhone }}",
+            "email": "={{ $json.leadEmail }}",
+            "website": "={{ $json.leadWebsite }}",
+            "street": "={{ $json.leadStreet }}",
+            "city": "={{ $json.leadCity }}",
+            "region": "={{ $json.leadRegion }}",
+            "postalCode": "={{ $json.leadPostalCode }}",
+            "country": "={{ $json.leadCountry }}",
+            "annualSales": "={{ $json.annualSales }}",
+            "employees": "={{ $json.numberEmployees }}",
+            "profileUrl": "={{ $json.profileUrl }}",
+            "source": "thomasnet-com",
+            "firstSeen": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [
+            "website"
+          ],
+          "schema": [
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "street",
+              "displayName": "street",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postalCode",
+              "displayName": "postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "annualSales",
+              "displayName": "annualSales",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employees",
+              "displayName": "employees",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profileUrl",
+              "displayName": "profileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "firstSeen",
+              "displayName": "firstSeen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4debf809-f7f9-4f7c-ac6e-79640febd614",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#leads",
+          "mode": "name"
+        },
+        "text": "=Weekly Thomasnet run: {{ $('Has phone or website').all().length }} suppliers with a phone or website saved to Google Sheets ({{ $('Find Thomasnet suppliers').all().length }} rows returned).",
+        "otherOptions": {}
+      },
+      "id": "757d1818-c1f5-4217-ae9f-05059aef6f19",
+      "name": "Post summary to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        0
+      ],
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00": {
+      "main": [
+        [
+          {
+            "node": "Find Thomasnet suppliers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Thomasnet suppliers": {
+      "main": [
+        [
+          {
+            "node": "Has phone or website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has phone or website": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Post summary to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

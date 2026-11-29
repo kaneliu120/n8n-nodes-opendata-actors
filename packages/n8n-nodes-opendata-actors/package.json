@@ -1,0 +1,75 @@
+{
+	"name": "n8n-nodes-opendata-actors",
+	"version": "0.1.0",
+	"description": "n8n nodes for 10 OpenData Best Apify Actors: US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages and Realtor.com, with spend caps and AI-agent friendly output",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n-nodes",
+		"n8n",
+		"apify",
+		"opendata",
+		"b2b leads",
+		"lead generation",
+		"apify",
+		"permits",
+		"suppliers",
+		"google maps",
+		"real estate"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/kaneliu120/n8n-nodes-opendata-actors/tree/main/packages/n8n-nodes-opendata-actors#readme",
+	"author": {
+		"name": "OpenData Best",
+		"email": "kaneliu10@gmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/kaneliu120/n8n-nodes-opendata-actors.git",
+		"directory": "packages/n8n-nodes-opendata-actors"
+	},
+	"bugs": {
+		"url": "https://github.com/kaneliu120/n8n-nodes-opendata-actors/issues"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/**/*.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ApifyApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/OpenDataUsPermitsLicenses/OpenDataUsPermitsLicenses.node.js",
+			"dist/nodes/OpenDataThomasnetSuppliers/OpenDataThomasnetSuppliers.node.js",
+			"dist/nodes/OpenDataKompassCompanies/OpenDataKompassCompanies.node.js",
+			"dist/nodes/OpenDataGlobalSourcesSuppliers/OpenDataGlobalSourcesSuppliers.node.js",
+			"dist/nodes/OpenDataGoogleMapsLeads/OpenDataGoogleMapsLeads.node.js",
+			"dist/nodes/OpenDataAngiContractors/OpenDataAngiContractors.node.js",
+			"dist/nodes/OpenDataIndiaMartSuppliers/OpenDataIndiaMartSuppliers.node.js",
+			"dist/nodes/OpenDataEuropagesCompanies/OpenDataEuropagesCompanies.node.js",
+			"dist/nodes/OpenDataRealtorListings/OpenDataRealtorListings.node.js",
+			"dist/nodes/OpenDataRealtorAgents/OpenDataRealtorAgents.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

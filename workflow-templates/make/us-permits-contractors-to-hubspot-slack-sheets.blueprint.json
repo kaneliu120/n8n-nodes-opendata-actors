@@ -1,0 +1,216 @@
+{
+  "name": "OpenData US Building Permits & Licenses → HubSpot + Slack + Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "pzDiS3aeD07UByLNr",
+        "runSync": true,
+        "inputBodypzDiS3aeD07UByLNr": "{\n  \"zipCodes\": [\n    \"78701\",\n    \"78702\"\n  ],\n  \"recordTypes\": [\n    \"building_permit\"\n  ],\n  \"permitTypes\": [\n    \"roofing\",\n    \"solar\"\n  ],\n  \"sortBy\": \"newest\",\n  \"maxResults\": 25\n}",
+        "maxTotalChargeUsd": 1,
+        "timeout": 900
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "actorId": {
+              "mode": "chose",
+              "label": "US Building Permits & Licenses (OpenData) (lentic_clockss/us-permits-licenses-scraper)"
+            },
+            "actor_search_type": {
+              "label": "Apify Store"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "100"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "filter": {
+        "name": "Has phone or website",
+        "conditions": [
+          [
+            {
+              "a": "{{ifempty(2.contractor.phone; 2.phones[1])}}",
+              "o": "exist"
+            }
+          ],
+          [
+            {
+              "a": "{{2.web[1]}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.hubapi.com/crm/v3/objects/companies",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer PASTE_HUBSPOT_PRIVATE_APP_TOKEN"
+                  }
+                ],
+                "qs": [],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"properties\": {\n    \"name\": \"{{ifempty(2.contractor.name; 2.holderName)}}\",\n    \"phone\": \"{{ifempty(2.contractor.phone; 2.phones[1])}}\",\n    \"website\": \"{{2.web[1]}}\",\n    \"city\": \"{{2.address.locality}}\",\n    \"state\": \"{{2.address.region}}\",\n    \"zip\": \"{{2.address.postalCode}}\",\n    \"country\": \"US\",\n    \"description\": \"{{2.permitType}} permit {{2.permitId}} / est. cost {{2.estimatedCost}} / {{2.address.full}} | Source: {{2.sourceUrl}}\"\n  }\n}",
+                "parseResponse": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -200,
+                  "name": "HubSpot: create company"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "channel": "PASTE_SLACK_CHANNEL_ID",
+                "text": "New US Building Permits & Licenses (OpenData) lead: *{{ifempty(2.contractor.name; 2.holderName)}}* {{ifempty(2.contractor.phone; 2.phones[1])}} {{2.web[1]}}\n{{2.permitType}} permit {{2.permitId}} / est. cost {{2.estimatedCost}} / {{2.address.full}}\n{{2.sourceUrl}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "spreadsheetId": "PASTE_SPREADSHEET_ID",
+                "sheetId": "Leads",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "valueInputOption": "USER_ENTERED",
+                "values": {
+                  "0": "{{ifempty(2.contractor.name; 2.holderName)}}",
+                  "1": "{{ifempty(2.contractor.phone; 2.phones[1])}}",
+                  "2": "{{2.contractor.email}}",
+                  "3": "{{2.web[1]}}",
+                  "4": "{{2.address.locality}}",
+                  "5": "{{2.address.region}}",
+                  "6": "{{2.address.postalCode}}",
+                  "7": "US",
+                  "8": "{{2.permitType}} permit {{2.permitId}} / est. cost {{2.estimatedCost}} / {{2.address.full}}",
+                  "9": "{{2.sourceUrl}}",
+                  "10": "us-permits-licenses",
+                  "11": "{{formatDate(now; YYYY-MM-DD)}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 200
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

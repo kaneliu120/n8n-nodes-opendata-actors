@@ -1,0 +1,905 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": [
+  "apify-default-dataset-item",
+  0.003
+ ],
+ "fields": {
+  "rowType": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string"
+  },
+  "type": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "lang": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "surface": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "productId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierShortName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "homepageId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "priceText": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "image": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "scrapedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phone": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "email": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "website": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "e164",
+    "type",
+    "value"
+   ]
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "type",
+    "value"
+   ]
+  },
+  "address": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "country",
+    "full",
+    "locality",
+    "postalCode",
+    "region",
+    "street",
+    "unit"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "lat",
+    "lng"
+   ]
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "name",
+    "role"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "id",
+    "name"
+   ]
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "socials",
+    "website"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "companyProfileUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "enriched": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "enrichedProfile": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "city": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "country": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "description": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "fax": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "mainProducts": {
+   "type": [
+    "array",
+    "string",
+    "null"
+   ],
+   "itemType": [
+    "string",
+    "object",
+    "null"
+   ]
+  },
+  "supplierId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "addressText": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "price": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "priceLow": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "priceHigh": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "priceCurrency": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "priceUnit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "category": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "breadcrumb": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "brand": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "manufacturer": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "wechat": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "whatsapp": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "telegram": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "skype": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "facebook": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "linkedin": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "instagram": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "twitter": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "youtube": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "tiktok": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "mode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "market": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "searchQuery": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "searchType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "inputType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "minOrderQuantity": {
+   "type": [
+    "string",
+    "number",
+    "integer",
+    "null"
+   ]
+  },
+  "minOrderUnit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "fobPriceMin": {
+   "type": [
+    "string",
+    "number",
+    "null"
+   ]
+  },
+  "productFOBMin": {
+   "type": [
+    "string",
+    "number",
+    "null"
+   ]
+  },
+  "fobPriceMax": {
+   "type": [
+    "string",
+    "number",
+    "null"
+   ]
+  },
+  "productFOBMax": {
+   "type": [
+    "string",
+    "number",
+    "null"
+   ]
+  },
+  "fobPriceShowType": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "modelNumber": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "fobPort": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadTime": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "paymentMethod": {
+   "type": [
+    "string",
+    "array",
+    "null"
+   ]
+  },
+  "categoryId": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "imageUrls": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "primaryImageUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "firstOnlineDate": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "newProductFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "exportMarket": {
+   "type": [
+    "string",
+    "array",
+    "null"
+   ]
+  },
+  "brandName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "countryOrigin": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sampleOrdersAcceptedFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "dataTier": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierLevel": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "employeeCount": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "yearInBusiness": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "verifiedBusinessType": {
+   "type": [
+    "string",
+    "array",
+    "null"
+   ]
+  },
+  "registerNumber": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "registerCompanyName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "registerAddress": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "homePageUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "otherHomepageUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "logoUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "tradeShows": {
+   "type": [
+    "array",
+    "string",
+    "null"
+   ],
+   "itemType": [
+    "string",
+    "object",
+    "null"
+   ]
+  },
+  "exhibitorIconFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "hasMobileNumber": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "booth": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "boothNum": {
+   "type": [
+    "string",
+    "array",
+    "null"
+   ]
+  },
+  "hall": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "hallId": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "exhibitorRegion": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "o2oFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "vmFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "vsFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "contractCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contractGroupCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "memberTypeNum": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "memberSince": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "maxContractLevel": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "supplierType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "websiteName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contactName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contactRole": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contactDepartment": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "websiteDomain": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "addressCountry": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "addressRegion": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "addressPostalCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "latitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "longitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "categoryGroup": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "level": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "parentId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leafFlag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "keyword": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "seedQuery": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierCountry": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierLocation": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierRank": {
+   "type": [
+    "string",
+    "integer",
+    "null"
+   ]
+  },
+  "oemServices": {
+   "type": [
+    "string",
+    "boolean",
+    "null"
+   ]
+  },
+  "paymentTerms": {
+   "type": [
+    "string",
+    "array",
+    "null"
+   ]
+  },
+  "smallOrderAccept": {
+   "type": [
+    "string",
+    "boolean",
+    "null"
+   ]
+  },
+  "totalAnnualSales": {
+   "type": [
+    "string",
+    "number",
+    "integer",
+    "null"
+   ]
+  },
+  "changeType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "previousValue": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

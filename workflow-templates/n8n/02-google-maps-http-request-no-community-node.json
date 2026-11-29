@@ -1,0 +1,415 @@
+{
+  "name": "Google Maps leads via Apify HTTP API (no community node) → Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## No community node needed\n\nCalls the Apify API directly with the built-in **HTTP Request** node, so it also works on n8n Cloud plans that block community nodes.\n\n1. Create a **Header Auth** credential: Name `Authorization`, Value `Bearer <your Apify token>`.\n2. Edit **Search settings** (query, rows, spend cap).\n3. Point **Append to Google Sheets** at your sheet.\n\nEndpoint: `POST /v2/acts/9125WLgSklmrpXf7H/run-sync-get-dataset-items?maxTotalChargeUsd=…`\n\n**Limits:** the synchronous endpoint waits up to 300 s. Keep maxResults small (≤ 50) or switch to the community node, which polls longer. `maxTotalChargeUsd` caps the run cost in USD.",
+        "height": 420,
+        "width": 480,
+        "color": 5
+      },
+      "id": "875a30fc-2dbe-4ade-a938-c6f64a276aef",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "5d8b99d3-d424-47c7-a625-960040e26831",
+      "name": "Every weekday 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f35a146-5645-4fb1-a913-ac52dd1c9064",
+              "name": "searchQuery",
+              "value": "plumbers in Austin, TX",
+              "type": "string"
+            },
+            {
+              "id": "7e8e9bab-0fab-4450-a90f-df299973cf54",
+              "name": "maxResults",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "c32aa2b0-6649-40b0-aa5d-bd3d9dc6317f",
+              "name": "maxTotalChargeUsd",
+              "value": 0.5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a55d2b4d-c8f1-4f16-a179-145994377aff",
+      "name": "Search settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/9125WLgSklmrpXf7H/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "={{ $json.maxTotalChargeUsd }}"
+            },
+            {
+              "name": "maxItems",
+              "value": "={{ $json.maxResults }}"
+            },
+            {
+              "name": "timeout",
+              "value": "280"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchQuery: $json.searchQuery, maxResults: $json.maxResults, includeReviews: false, language: 'en' }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "3086b8b1-9d82-4793-a1b8-4a6783073a97",
+      "name": "Run Google Maps Actor (sync)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns the Actor's nested lead block (phones[], emails[], address{}, web{}, person{})\n// into flat columns. Values the source does not publish stay empty.\nconst first = (v) => (Array.isArray(v) ? v.find((x) => x !== null && x !== undefined && x !== '') : v);\nconst val = (x) => (x && typeof x === 'object' ? x.e164 || x.value || x.url || x.email || '' : x || '');\nreturn $input.all().map(({ json: r }) => {\n  const addr = r.addressParts || (r.address && typeof r.address === 'object' ? r.address : {});\n  const web = r.web && !Array.isArray(r.web) ? r.web : {};\n  return {\n    json: {\n      company: r.name || r.companyName || (r.org && r.org.name) || '',\n      phone: r.phone || val(first(r.phones)),\n      email: r.email || val(first(r.emails)),\n      website: r.website || web.website || val(first(r.web)),\n      street: addr.street || '',\n      city: addr.locality || r.city || '',\n      region: addr.region || r.state || '',\n      postalCode: addr.postalCode || r.zipCode || '',\n      fullAddress: addr.full || (typeof r.address === 'string' ? r.address : ''),\n      category: r.category || '',\n      rating: r.rating ?? '',\n      reviews: r.review_count ?? r.reviewCount ?? '',\n      mapsUrl: r.google_maps_url || r.url || '',\n    },\n  };\n});"
+      },
+      "id": "07ceb3d6-2eec-43cc-a0ca-3e06bf53a005",
+      "name": "Flatten lead fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f631f060-d07e-4d68-a04b-4488799ad3da",
+              "leftValue": "={{ $json.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "21630979-93a9-4e6d-a807-9d0847ebe0bf",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "b7ca517e-d5fd-43ab-a965-9850d61e83d1",
+      "name": "Has phone or website",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Local leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "company": "={{ $json.company }}",
+            "phone": "={{ $json.phone }}",
+            "email": "={{ $json.email }}",
+            "website": "={{ $json.website }}",
+            "street": "={{ $json.street }}",
+            "city": "={{ $json.city }}",
+            "region": "={{ $json.region }}",
+            "postalCode": "={{ $json.postalCode }}",
+            "fullAddress": "={{ $json.fullAddress }}",
+            "category": "={{ $json.category }}",
+            "rating": "={{ $json.rating }}",
+            "reviews": "={{ $json.reviews }}",
+            "mapsUrl": "={{ $json.mapsUrl }}"
+          },
+          "matchingColumns": [
+            "mapsUrl"
+          ],
+          "schema": [
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "street",
+              "displayName": "street",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postalCode",
+              "displayName": "postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fullAddress",
+              "displayName": "fullAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviews",
+              "displayName": "reviews",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mapsUrl",
+              "displayName": "mapsUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "19fbadad-da8d-4eda-a17f-b4e8d033a70b",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every weekday 07:00": {
+      "main": [
+        [
+          {
+            "node": "Search settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search settings": {
+      "main": [
+        [
+          {
+            "node": "Run Google Maps Actor (sync)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Google Maps Actor (sync)": {
+      "main": [
+        [
+          {
+            "node": "Flatten lead fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten lead fields": {
+      "main": [
+        [
+          {
+            "node": "Has phone or website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has phone or website": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

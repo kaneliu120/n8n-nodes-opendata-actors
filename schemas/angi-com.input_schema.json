@@ -1,0 +1,241 @@
+{
+  "title": "Angi Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Extract public Angi listings, supported profiles, project cost guides, company information, catalogs and sitemap rows. Empty input requests up to 3 US HVAC contractor rows for ZIP 10001 at the normal event prices.",
+  "properties": {
+    "searchType": {
+      "title": "Search type",
+      "type": "string",
+      "description": "Choose US contractor search (fast), project cost guides, near-me listings, supported profiles, company pages, catalogs or sitemaps. Map, city hub, quote request and other Angi country-domain modes are not available.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "cost-guide",
+        "nearme",
+        "detail",
+        "intl-catalog",
+        "intl-service-pro",
+        "intl-list",
+        "intl-detail",
+        "homestars",
+        "catalog",
+        "sitemap",
+        "contact",
+        "about"
+      ],
+      "enumTitles": [
+        "US contractor search (fast)",
+        "Project cost guide & task pricing",
+        "Near-me contractor listings",
+        "US contractor profiles",
+        "International service catalog",
+        "International ServicePro merchant",
+        "International city listings",
+        "International profiles",
+        "HomeStars profiles",
+        "Public catalogs",
+        "Sitemap URL entries",
+        "Angi Inc contact page",
+        "Angi About page"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to collect"
+    },
+    "detailUrls": {
+      "title": "Detail URLs",
+      "type": "array",
+      "description": "Supported Angi or international marketplace page URLs, including profiles and company pages. URLs take priority over search settings; a US profile can produce a contractor row plus separate review rows within the row limit.",
+      "editor": "json"
+    },
+    "slice": {
+      "title": "Built-in service or city choice",
+      "type": "string",
+      "description": "Built-in service or city choice such as us/plumbing or ca/toronto; a bare name uses the selected market. It replaces the US category or international city, but does not change searchType.",
+      "editor": "textfield"
+    },
+    "category": {
+      "title": "Near-me service category",
+      "type": "string",
+      "description": "Service slug or trade name, such as hvac, roofing or plumbing. For US search, 250+ trades resolve to the right categoryId automatically when categoryId is omitted.",
+      "editor": "textfield",
+      "prefill": "hvac"
+    },
+    "categoryId": {
+      "title": "US search category ID",
+      "type": "integer",
+      "description": "Optional numeric category for US search. 250+ US service categories (such as hvac, roofing, plumbing, electrical, landscaping) resolve automatically from category or query when categoryId is omitted."
+    },
+    "postalCode": {
+      "title": "US postal code",
+      "type": "string",
+      "description": "US ZIP or ZIP+4; an explicit ZIP takes priority over city and region. 10001 is used only when no postalCode, zipCodes, location or city is provided.",
+      "editor": "textfield",
+      "pattern": "^(\\d{5}(-\\d{4})?)?$",
+      "errorMessage": {
+        "pattern": "Use a 5-digit US ZIP such as 10001 (or ZIP+4), or leave it empty."
+      }
+    },
+    "zipCodes": {
+      "title": "Multiple US ZIP codes",
+      "type": "array",
+      "description": "Optional list of 5-digit US ZIP codes to search across within maxResults (e.g. ['78701', '78702']).",
+      "editor": "stringList"
+    },
+    "location": {
+      "title": "US location (City, State or ZIP)",
+      "type": "string",
+      "description": "Convenience location such as 'Austin, TX' or '78701' when postalCode is empty.",
+      "editor": "textfield"
+    },
+    "city": {
+      "title": "City / international city slug",
+      "type": "string",
+      "description": "US city used with optional region when postalCode is omitted or empty, or the source site city slug for intl-list. An explicit postalCode takes priority for US searches.",
+      "editor": "textfield"
+    },
+    "region": {
+      "title": "US state / region",
+      "type": "string",
+      "description": "US state code or name, such as WA, used with city when postalCode is empty. A region without a city or ZIP is not accepted.",
+      "editor": "textfield"
+    },
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Trade or task text. For US search it resolves the service category when category is empty; for cost-guide it is the project (e.g. roof replacement); for catalog it selects entries.",
+      "editor": "textfield"
+    },
+    "serviceProSlug": {
+      "title": "ServicePro slug",
+      "type": "string",
+      "description": "Single merchant slug for searchType=intl-service-pro (e.g. 217845-new-canadian-drain-plumbing-ltd). Leave empty to enumerate the market's ServicePro directory instead of fetching one merchant.",
+      "editor": "textfield",
+      "sectionCaption": "International ServicePro"
+    },
+    "market": {
+      "title": "Market",
+      "type": "string",
+      "description": "Select the marketplace: Angi in the US; HomeStars in Canada; MyBuilder in the UK; MyHammer in Germany or Austria; Travaux in France; Werkspot in the Netherlands; Instapro in Italy.",
+      "editor": "select",
+      "enum": [
+        "us",
+        "ca",
+        "uk",
+        "de",
+        "at",
+        "fr",
+        "nl",
+        "it"
+      ],
+      "enumTitles": [
+        "United States (angi.com)",
+        "Canada (HomeStars)",
+        "United Kingdom (MyBuilder)",
+        "Germany (MyHammer)",
+        "Austria (MyHammer)",
+        "France (Travaux)",
+        "Netherlands (Werkspot)",
+        "Italy (Instapro)"
+      ],
+      "default": "us",
+      "prefill": "us"
+    },
+    "maxResults": {
+      "title": "Max results per search or detail URL",
+      "type": "integer",
+      "description": "Maximum rows for each category/ZIP search or detail URL, from 1 to 70. Default 70; contractor and review rows share this allowance. The whole run also stops at your maximum total charge. Free Apify plan users have developer-set limits of 200 rows per run and 10 runs of this Actor.",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 70,
+      "sectionCaption": "Limits"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "No longer used. Delivered rows follow maxResults only.",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "wantsPhone": {
+      "title": "Request phone disclosure",
+      "type": "boolean",
+      "description": "For US search, ask the gateway for its contact field block. On requests large enough to cover a full result page the gateway returns a shared call-tracking number per business (not a direct line). Off by default; only applies to US category search.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Advanced"
+    },
+    "ssaFilter": {
+      "title": "Super Service Award filter",
+      "type": "boolean",
+      "description": "Limit US category search to businesses with the Super Service Award. This filter does not apply to other modes.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Advanced"
+    },
+    "enrichDetails": {
+      "title": "Enrich details",
+      "type": "boolean",
+      "description": "Add available public profile fields to listing rows. Off by default; inaccessible profiles can leave the original listing unchanged.",
+      "default": false,
+      "prefill": false
+    },
+    "mergeNearmeStreets": {
+      "title": "Merge nearme streets onto search",
+      "type": "boolean",
+      "description": "Off by default so US search runs on the fast JSON path. Enable to overlay published street addresses from matching near-me pages.",
+      "default": false,
+      "prefill": false
+    },
+    "catalogKind": {
+      "title": "Catalog kind",
+      "type": "string",
+      "description": "For catalog, select categories, algolia-tasks, xm-categories, costguide-categories, businessHighlights, featureflags or platformConfig. For sitemap, select category-sitemap, nearme-sitemap, pro-pool, statecat-sitemap, topic-sitemap, article-sitemap or leaf-index; pro-pool returns profile URLs, not profile content.",
+      "editor": "select",
+      "enum": [
+        "categories",
+        "algolia-tasks",
+        "xm-categories",
+        "costguide-categories",
+        "businessHighlights",
+        "featureflags",
+        "platformConfig",
+        "category-sitemap",
+        "nearme-sitemap",
+        "pro-pool",
+        "statecat-sitemap",
+        "topic-sitemap",
+        "article-sitemap",
+        "leaf-index"
+      ]
+    },
+    "sitemapShard": {
+      "title": "Sitemap shard",
+      "type": "integer",
+      "description": "Provider sitemap part from 1 to 72, used with searchType=sitemap and catalogKind=pro-pool. The first part is used when omitted.",
+      "minimum": 1,
+      "maximum": 72
+    },
+    "harvestSeeds": {
+      "title": "Save discovered service and city choices",
+      "type": "boolean",
+      "description": "Save service slugs, cities and category IDs discovered during the run for later reuse. Off by default; this does not guarantee additional output rows.",
+      "default": false,
+      "prefill": false
+    },
+    "workerBaseUrl": {
+      "title": "Developer testing",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield"
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

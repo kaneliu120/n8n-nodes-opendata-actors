@@ -1,0 +1,225 @@
+{
+  "title": "IndiaMART Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Extract public IndiaMART products, suppliers, categories, cities and keyword suggestions. maxResults limits rows per input; the maximum run cost and free-plan limits also apply.",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Leave on Auto to choose a mode from your target fields. Select another mode explicitly for company products, category discovery, city discovery, export search or suggestions.",
+      "enum": [
+        "auto",
+        "mcat",
+        "city_mcat",
+        "product",
+        "company",
+        "company_products",
+        "export_search",
+        "dir_search",
+        "categories",
+        "cities",
+        "isearch",
+        "suggest"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "editor": "select",
+      "enumTitles": [
+        "Auto (infer from the fields you fill)",
+        "Category listing (category slug)",
+        "Category listing in one city",
+        "Product details (display ID or product link)",
+        "Company profile",
+        "Company products",
+        "Export search (keyword)",
+        "Directory keyword search",
+        "Category tree",
+        "Cities for a category",
+        "Keyword search",
+        "Keyword ideas (suggestions)"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "IndiaMART HTTPS links for category listings, product details, company storefronts or search pages. The first link selects the mode in Auto; use links of the same page type together.",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "pattern": "^https://(([a-z0-9-]+\\.)*indiamart\\.com|suggest\\.imimg\\.com)([/?#]|$)"
+      },
+      "sectionCaption": "What to collect",
+      "sectionDescription": "Fill one of these. Links win over product IDs, IDs over company slugs, company slugs over category slugs, category slugs over keywords."
+    },
+    "productUrl": {
+      "title": "Product URL",
+      "type": "string",
+      "description": "Paste an IndiaMART product detail URL containing its numeric display ID. This selects product mode automatically.",
+      "editor": "textfield",
+      "pattern": "^(https://([A-Za-z0-9-]+\\.)*indiamart\\.com/.*)?$",
+      "errorMessage": {
+        "pattern": "Paste an IndiaMART product link (for example https://www.indiamart.com/proddetail/solar-panel-8008419312.html), or leave it empty."
+      }
+    },
+    "dispIds": {
+      "title": "Product display IDs",
+      "type": "array",
+      "description": "Enter product display IDs as a list. Each ID is a separate input for product details.",
+      "editor": "stringList"
+    },
+    "dispId": {
+      "title": "Product display ID",
+      "type": "string",
+      "description": "Enter the numeric display ID from an IndiaMART product URL, for example 8008419312.",
+      "editor": "textfield",
+      "pattern": "^\\d*$",
+      "errorMessage": {
+        "pattern": "The product display ID is a number of 8 or more digits (for example 8008419312), or leave it empty."
+      }
+    },
+    "tscode": {
+      "title": "Company slug",
+      "type": "string",
+      "description": "Enter the company slug from an IndiaMART storefront URL. Use company mode for its profile or company_products for its products.",
+      "editor": "textfield"
+    },
+    "mcatflname": {
+      "title": "Category slug",
+      "type": "string",
+      "description": "Enter the category slug after /impcat/ in an IndiaMART category URL, such as solar-panels. Add cityFlName to restrict listings to a city.",
+      "prefill": "solar-panels",
+      "editor": "textfield"
+    },
+    "cityFlName": {
+      "title": "City slug",
+      "type": "string",
+      "description": "Enter the city slug, such as delhi or mumbai, for a category listing. Use cities mode to discover supported cities for that category.",
+      "editor": "textfield"
+    },
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Enter search words, such as solar panel. Auto selects keyword search; choose export_search or suggest explicitly for those results.",
+      "editor": "textfield"
+    },
+    "cityName": {
+      "title": "Keyword search city",
+      "type": "string",
+      "description": "Enter a city name for keyword search, such as Mumbai or New Delhi. If empty, cityFlName is used when provided.",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Maximum rows per input",
+      "type": "integer",
+      "description": "Maximum billed rows per URL, display ID, category, keyword or company input; leave empty for 70. Larger requests are collected in parts of 70, subject to the maximum run cost and the free-plan cap of 200 rows per run.",
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 5000,
+      "editor": "number",
+      "sectionCaption": "How many results"
+    },
+    "cityId": {
+      "title": "City ID",
+      "type": "string",
+      "description": "Optional IndiaMART city ID for category listings. Leave empty when using a city slug; the ID is resolved when available.",
+      "editor": "textfield",
+      "sectionCaption": "Filters and advanced options",
+      "sectionDescription": "Optional. Leave as is for a normal run."
+    },
+    "enrichDetails": {
+      "title": "Enrich details",
+      "type": "boolean",
+      "description": "Add available product and supplier details, including company profile and registered-address information. Enabled by default; missing details remain empty and enrichment may not cover every row.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "taxonomyDepth": {
+      "title": "Taxonomy depth",
+      "type": "integer",
+      "description": "Category discovery depth: 1 checks starting categories, 2 follows related categories, and 3 explores further. Applies to categories mode.",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 3,
+      "editor": "number"
+    },
+    "quesId": {
+      "title": "Category filter question ID",
+      "type": "string",
+      "description": "Category filter question ID from IndiaMART. Use together with optId when applying a known category filter.",
+      "editor": "textfield"
+    },
+    "optId": {
+      "title": "Category filter option ID",
+      "type": "string",
+      "description": "Category filter option ID corresponding to quesId. Leave empty when no category filter is needed.",
+      "editor": "textfield"
+    },
+    "bizFilter": {
+      "title": "Business filter",
+      "type": "string",
+      "description": "Business-type filter for category or keyword listings. Keyword search accepts 10 for manufacturer, 20 for exporter, 30 for wholesaler and 40 for retailer.",
+      "editor": "textfield"
+    },
+    "isqFilters": {
+      "title": "Additional category filters",
+      "type": "object",
+      "description": "Additional IndiaMART category filter parameters as an object with string values. Leave empty unless you know the relevant filter keys and values.",
+      "editor": "json"
+    },
+    "includeDealsIn": {
+      "title": "Include remote Deals-in sellers",
+      "type": "boolean",
+      "description": "Allow sellers marked as serving the chosen city. Disabled by default; also disable strictCityMatch to include sellers located in other cities.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "strictCityMatch": {
+      "title": "Strict seller city match",
+      "type": "boolean",
+      "description": "Filter by requested city, or district in keyword search; keyword rows without a location are kept. Disable this when including sellers located elsewhere.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "fanOut": {
+      "title": "Search variants (isearch)",
+      "type": "boolean",
+      "description": "Expand keyword searches with city, business-type and suggested-keyword variants when more rows are needed. Enabled by default; variants share the same per-input row limit.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "expandRelated": {
+      "title": "Related categories (isearch)",
+      "type": "boolean",
+      "description": "Include related category names as additional keyword search terms. Disabled by default.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "includeProducts": {
+      "title": "Include company products as rows",
+      "type": "boolean",
+      "description": "In company mode, add company products as separate rows billed at the same rate. Disabled by default; company_products mode returns products without needing this option.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "description": "Paste RUN_SUMMARY.nextCursor from the earlier run to continue with the same target and filters: a cp1.… string as it is, or the site's own cursor object as JSON text. A cursor works once and is valid for 6 hours. Usually leave empty.",
+      "editor": "textfield"
+    },
+    "proxyCountry": {
+      "title": "Country hint",
+      "type": "string",
+      "description": "Leave at IN for IndiaMART India. This setting does not select another marketplace.",
+      "default": "IN",
+      "editor": "textfield"
+    },
+    "workerBaseUrl": {
+      "title": "Developer testing",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield"
+    }
+  }
+}

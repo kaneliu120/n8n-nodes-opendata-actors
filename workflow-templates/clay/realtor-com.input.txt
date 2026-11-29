@@ -1,0 +1,6 @@
+{
+  "location": {{City or ZIP}},
+  "listingType": "sale",
+  "maxResults": 10,
+  "enrichDetails": true
+}

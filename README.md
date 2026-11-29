@@ -1,0 +1,54 @@
+# OpenData Best × n8n, Clay and Make
+
+n8n community nodes and ready-to-import workflow templates for 10 [OpenData Best](https://apify.com/lentic_clockss) Apify Actors: US building permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com listings and Realtor.com agents.
+
+| What | Where |
+|---|---|
+| n8n community node packages (4) | [`packages/`](packages) (generated from `actors/`, `schemas/`, `core/`) |
+| n8n workflows (community node, plain HTTP Request, AI Agent + MCP) | [`workflow-templates/n8n`](workflow-templates/n8n) |
+| Make.com blueprints | [`workflow-templates/make`](workflow-templates/make) |
+| Clay "Run Apify Actor" input JSON + GTM SOP | [`workflow-templates/clay`](workflow-templates/clay) |
+| README snippet for every Actor + batch injector | [`workflow-templates/readme-snippet`](workflow-templates/readme-snippet), [`scripts/inject-readme-snippet.py`](scripts/inject-readme-snippet.py) |
+| Output field audit (what is flat, what is nested) | [`docs/field-flatness-audit.md`](docs/field-flatness-audit.md) |
+| Launch kit (npm, forum post, template submission, Apify email) | [`docs/`](docs) |
+
+## Packages
+
+| npm package | Nodes |
+|---|---|
+| `n8n-nodes-opendata-actors` | all 10 Actors |
+| `n8n-nodes-us-permits-licenses` | US Building Permits & Licenses |
+| `n8n-nodes-thomasnet-suppliers` | Thomasnet Suppliers |
+| `n8n-nodes-google-maps-leads-opendata` | Google Maps Leads |
+
+Every node:
+
+- runs the Actor with **your own Apify token** (`apifyApi` credential, Bearer auth);
+- sends **Max Total Charge (USD)** as Apify's `maxTotalChargeUsd` (default $1) so one run can never cost more than you set;
+- shows the Actor's main inputs as normal fields, everything else under *Additional Actor Input*, plus a raw JSON override;
+- adds flat `leadCompany`, `leadPhone`, `leadEmail`, `leadWebsite`, `leadCity`, `leadRegion`, `leadPostalCode` … columns for CRMs and sheets;
+- is `usableAsTool`: under an n8n AI Agent it returns at most 25 slim rows (debug blocks dropped, long text trimmed) to save tokens.
+
+## Develop
+
+`packages/` and `workflow-templates/` are generated and committed so they can be reviewed on GitHub. Do not edit them by hand: `actors/actors.config.json`, `schemas/`, `core/` and the two generator scripts are the source, and CI fails if the committed output drifts.
+
+```bash
+npm install
+npm run generate            # packages/ from actors + schemas + core
+npm run generate:templates  # workflow-templates/ (committed)
+npm run build && npm run lint && npm test
+npm run pack:dry
+```
+
+After an Actor's input schema changes, copy the new `input_schema.json` into `schemas/<slug>.input_schema.json` and re-run both generators.
+
+`scripts/verify-loader.cjs` loads the built packages with n8n's own `PackageDirectoryLoader` (needs `n8n-core` installed next to it) to prove n8n can discover every node and credential.
+
+## Release
+
+See [`docs/npm-publish.md`](docs/npm-publish.md). Releases go through the GitHub Actions workflow with npm provenance, which n8n requires for verified community nodes.
+
+## License
+
+MIT

@@ -1,0 +1,614 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": [
+  "apify-default-dataset-item",
+  0.003
+ ],
+ "fields": {
+  "type": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "kind": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "pageUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "scrapedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "capturedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "kompassId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "productId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "categoryId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sectorId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "regionCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "epId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "slug": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "country": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierCountry": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sponsored": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "enriched": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "engine": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "location": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "legalForm": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "foundingDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "registrationNumber": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "taxId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "vatId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "capital": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "turnover": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "employees": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "employeesAtSite": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "banks": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "exportAreas": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "importAreas": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "exportCountries": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "importCountries": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "spokenLanguages": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "associations": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "address": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "country",
+    "full",
+    "locality",
+    "postalCode",
+    "region",
+    "street",
+    "unit"
+   ]
+  },
+  "streetAddress": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "postalCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "city": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "region": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "addressCountry": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "lat",
+    "lng"
+   ]
+  },
+  "latitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "longitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "phone": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "e164",
+    "raw",
+    "type",
+    "value"
+   ]
+  },
+  "fax": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "email": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "type",
+    "value"
+   ]
+  },
+  "website": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "websites": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "socialLinks": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "name",
+    "role"
+   ]
+  },
+  "executives": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "contacts": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "socials",
+    "website"
+   ]
+  },
+  "companyTypes": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "description": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "activities": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "categories": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "keywords": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "brands": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "certified": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "certifications": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "classifications": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "code",
+    "label",
+    "system"
+   ]
+  },
+  "naceCodes": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "productCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "logo": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "id",
+    "name"
+   ]
+  },
+  "companyName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "category": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "brand": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "ean": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "image": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "images": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "mainCharacteristics": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": [
+    "object",
+    "string"
+   ]
+  },
+  "delivery": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "quality": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "verified": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "averageResponseTime": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companySizes": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "paymentTerms": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  }
+ }
+}

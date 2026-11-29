@@ -1,0 +1,407 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": [
+  "apify-default-dataset-item",
+  0.002
+ ],
+ "fields": {
+  "rowType": {
+   "type": [
+    "string"
+   ]
+  },
+  "recordType": {
+   "type": [
+    "string"
+   ]
+  },
+  "id": {
+   "type": [
+    "string"
+   ]
+  },
+  "source": {
+   "type": [
+    "string"
+   ]
+  },
+  "sourceName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "jurisdiction": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "datasetStatus": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "status": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "statusRaw": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "recordDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "recordDateKind": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "permitId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "permitType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "permitTypeRaw": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "permitSubtype": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "workClass": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "description": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "estimatedCost": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "currency": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "issueDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "applicationDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "expiryDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "statusDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "finalDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "housingUnits": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "parcelNumber": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contractor": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "owner": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "applicant": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "contacts": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "licenseId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "licenseType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "licenseSubtype": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "specialties": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "effectiveDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "originalIssueDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "renewalDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "businessStartDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "holderName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "legalName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "dbaName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "firmName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "businessIds": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "naicsCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "businessDescription": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "bond": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "insurance": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "disciplinary": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "address": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "locationPrecision": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "matchedBy": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "web": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "addressCheck": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "geoFill": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "sourceUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sourceDataset": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "collectedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "raw": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "quality": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

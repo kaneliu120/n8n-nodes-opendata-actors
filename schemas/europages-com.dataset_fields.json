@@ -1,0 +1,706 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": [
+  "apify-default-dataset-item",
+  0.003
+ ],
+ "fields": {
+  "type": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "market": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "productId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "country": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "city": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "priceText": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "image": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "logo": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "description": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "slug": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "uuid": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "epId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "epSlug": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "vatId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "employeeCount": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "foundingYear": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "productCount": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "distributionArea": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "paymentTerms": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "responseRate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "averageResponseTime": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "verified": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "isQuickResponder": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "enriched": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "supplierTypes": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "certificates": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": [
+    "string",
+    "object"
+   ]
+  },
+  "keywords": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "paymentMethods": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "incoterms": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "products": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "image",
+    "minimumOrderQuantity",
+    "name",
+    "price",
+    "productId",
+    "slug",
+    "url"
+   ]
+  },
+  "supplierType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "emailExisting": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "isShowcased": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "price": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "minimumOrderQuantity": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "images": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "pictures": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "sellPoints": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "capabilities": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "top3Categories": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "count",
+    "name"
+   ]
+  },
+  "vCategory": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyUuid": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "acronym": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "portfolioProductCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "certificatesCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "detailSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phone": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "email": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "website": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "e164",
+    "type",
+    "value"
+   ]
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "type",
+    "value"
+   ]
+  },
+  "address": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "country",
+    "full",
+    "locality",
+    "postalCode",
+    "region",
+    "street",
+    "unit"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "lat",
+    "lng"
+   ]
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "name",
+    "role"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "id",
+    "name"
+   ]
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "socials",
+    "website"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "requestUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "cpvCategory": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "cpvCategoryId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leafCategoryId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "verticalCategoryId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "externalUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "attributes": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "name",
+    "value"
+   ]
+  },
+  "attachments": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": [
+    "string",
+    "object"
+   ]
+  },
+  "videos": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "similarProducts": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "minimumOrderQuantity",
+    "name",
+    "price",
+    "productId",
+    "slug"
+   ]
+  },
+  "source": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "scrapedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "pageUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "urlKind": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "rowType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "executives": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "websites": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "documents": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "quality": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "addressCheck": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "employeeCountMin": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "employeeCountMax": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "enrichSkipped": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "shortDescription": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "isTopProduct": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "isPublished": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "categoryId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "parentId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "customerId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "platform": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "brand": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supplierPublicId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "companyPublicId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "packageName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "isTopResponder": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "vatNumber": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "changeType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "previousValue": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

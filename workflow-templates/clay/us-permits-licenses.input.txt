@@ -1,0 +1,7 @@
+{
+  "zipCodes": [{{ZIP Code}}],
+  "recordTypes": ["building_permit"],
+  "permitTypes": ["roofing", "solar", "hvac"],
+  "sortBy": "newest",
+  "maxResults": 10
+}

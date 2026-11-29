@@ -1,0 +1,11 @@
+node_modules
+dist
+**/dist
+*.tsbuildinfo
+*.tgz
+.DS_Store
+.env
+npm-debug.log*
+.tmp
+tmp
+verify-loader/node_modules

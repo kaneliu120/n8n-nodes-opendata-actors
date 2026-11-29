@@ -1,0 +1,279 @@
+{
+  "title": "Kompass Scraper | B2B company & product directory input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Extract public company and product rows from Kompass country sites using keywords, URLs, regions or sectors. maxResults applies to each input; Free plan users have a developer-set allowance of 10 runs and 200 rows per run.",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "auto",
+        "company_search",
+        "product_search",
+        "company",
+        "company_products",
+        "product",
+        "region",
+        "sector",
+        "sitemap",
+        "categories"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "description": "Leave on Auto to select the mode from the target field you fill. Select Product search, Company product list, Country sitemap or Directory categories explicitly when you want those modes.",
+      "editor": "select",
+      "enumTitles": [
+        "Auto (infer from the fields you fill)",
+        "Company search (keyword)",
+        "Product search (keyword)",
+        "Company page",
+        "Company product list",
+        "Product page",
+        "Region list",
+        "Sector list",
+        "Country sitemap (company seed rows)",
+        "Directory categories (markets, sectors & regions)"
+      ]
+    },
+    "country": {
+      "title": "Country subdomain",
+      "type": "string",
+      "enum": [
+        "ae",
+        "ar",
+        "at",
+        "au",
+        "az",
+        "be",
+        "bg",
+        "br",
+        "ca",
+        "ch",
+        "cl",
+        "cn",
+        "co",
+        "cz",
+        "de",
+        "dk",
+        "dz",
+        "ec",
+        "ee",
+        "eg",
+        "es",
+        "fi",
+        "fr",
+        "gb",
+        "ge",
+        "gr",
+        "hk",
+        "hr",
+        "hu",
+        "id",
+        "ie",
+        "il",
+        "in",
+        "it",
+        "jp",
+        "kr",
+        "kz",
+        "lb",
+        "lt",
+        "lu",
+        "lv",
+        "ma",
+        "md",
+        "mx",
+        "my",
+        "nl",
+        "no",
+        "nz",
+        "pe",
+        "ph",
+        "pk",
+        "pl",
+        "pt",
+        "ro",
+        "rs",
+        "ru",
+        "sa",
+        "se",
+        "sg",
+        "si",
+        "sk",
+        "th",
+        "tn",
+        "tr",
+        "tw",
+        "ua",
+        "us",
+        "uy",
+        "vn",
+        "za"
+      ],
+      "default": "fr",
+      "prefill": "fr",
+      "description": "Country subdomain for searches, such as au for au.kompass.com. The default and example use fr; www is a country-selection gateway.",
+      "editor": "select"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string",
+      "description": "One company or product search keyword, such as machinery. This input has its own maxResults row allowance.",
+      "editor": "textfield",
+      "prefill": "machinery"
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Several search keywords instead of query. Each keyword has its own maxResults row allowance.",
+      "editor": "stringList"
+    },
+    "companyUrl": {
+      "title": "Company URL",
+      "type": "string",
+      "description": "A Kompass company page URL, or its product-list URL for Company product list mode. This target takes priority over a keyword.",
+      "editor": "textfield",
+      "pattern": "^\\s*$|^\\s*(https?://)?([A-Za-z0-9-]+\\.)*kompass\\.com/.*",
+      "errorMessage": {
+        "pattern": "Paste a Kompass company link, for example https://fr.kompass.com/c/ipo-technologie/fr8380178/."
+      }
+    },
+    "productUrl": {
+      "title": "Product URL",
+      "type": "string",
+      "description": "A complete Kompass product-page URL whose path starts with /p/.",
+      "editor": "textfield",
+      "pattern": "^\\s*$|^\\s*(https?://)?([A-Za-z0-9-]+\\.)*kompass\\.com/.*",
+      "errorMessage": {
+        "pattern": "Paste a Kompass product link (a kompass.com page whose path starts with /p/)."
+      }
+    },
+    "detailUrls": {
+      "title": "Detail URLs",
+      "type": "array",
+      "description": "Several company, product, region or sector URLs of the same kind; each has its own maxResults allowance. This list replaces individual target URLs, and region or sector mode requires matching /r/ or /a/ list URLs.",
+      "editor": "stringList"
+    },
+    "regionUrl": {
+      "title": "Region URL",
+      "type": "string",
+      "description": "A Kompass region directory URL whose path starts with /r/. This takes priority over a region name.",
+      "editor": "textfield",
+      "pattern": "^\\s*$|^\\s*(https?://)?([A-Za-z0-9-]+\\.)*kompass\\.com/.*",
+      "errorMessage": {
+        "pattern": "Paste a Kompass region list link (a kompass.com page whose path starts with /r/)."
+      },
+      "sectionCaption": "Region and sector lists"
+    },
+    "regionCode": {
+      "title": "Region code",
+      "type": "string",
+      "description": "A region code, such as au_vic, when no region URL is supplied.",
+      "editor": "textfield"
+    },
+    "region": {
+      "title": "Region name",
+      "type": "string",
+      "description": "A recognized region name, such as victoria, ile-de-france or new-york. Use a full region URL when the name is not recognized.",
+      "editor": "textfield"
+    },
+    "sectorUrl": {
+      "title": "Sector URL",
+      "type": "string",
+      "description": "A Kompass sector directory URL whose path starts with /a/. This takes priority over a sector name.",
+      "editor": "textfield",
+      "pattern": "^\\s*$|^\\s*(https?://)?([A-Za-z0-9-]+\\.)*kompass\\.com/.*",
+      "errorMessage": {
+        "pattern": "Paste a Kompass sector list link (a kompass.com page whose path starts with /a/)."
+      }
+    },
+    "sectorId": {
+      "title": "Sector ID",
+      "type": "string",
+      "description": "A numeric sector ID entered as text when no sector URL is supplied.",
+      "editor": "textfield"
+    },
+    "sector": {
+      "title": "Sector name",
+      "type": "string",
+      "description": "A recognized sector name, such as agriculture, or a numeric sector ID. Use a full sector URL when the name is not recognized.",
+      "editor": "textfield"
+    },
+    "tradeRole": {
+      "title": "Trade role filter",
+      "type": "string",
+      "enum": ["", "producer", "distributor", "service", "supplier", "importer", "exporter"],
+      "default": "",
+      "description": "Optional business role filter for region or sector lists (producer, distributor, service, supplier, importer or exporter).",
+      "editor": "select",
+      "enumTitles": [
+        "All roles",
+        "Producer",
+        "Distributor",
+        "Service provider",
+        "Supplier",
+        "Importer",
+        "Exporter"
+      ]
+    },
+    "maxResults": {
+      "title": "Max results per input",
+      "type": "integer",
+      "description": "Most company or product rows for each keyword or URL. Default 70; larger numbers are collected in parts of 70. The whole run stops at your maximum total charge. Free Apify plan: up to 200 rows per run and 10 runs of this Actor (limits set by the Actor developer).",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000,
+      "editor": "number"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Page setting from 1 to 50, used to limit region, sector and company product-list pages. Search sources handle page depth differently; use maxResults to limit delivered rows.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 50,
+      "editor": "number",
+      "sectionCaption": "Advanced options",
+      "sectionDescription": "Page settings, company contact details and sponsored rows."
+    },
+    "page": {
+      "title": "Start page",
+      "type": "integer",
+      "description": "Search start-page setting, beginning at 1. Not every search source uses this setting.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number"
+    },
+    "enrichDetails": {
+      "title": "Add company contact details",
+      "type": "boolean",
+      "description": "Read company pages to add available phones, emails, street addresses, websites and executives to the same row. Enabled by default; product rows do not inherit supplier contacts.",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox"
+    },
+    "includeSponsored": {
+      "title": "Include sponsored results",
+      "type": "boolean",
+      "description": "Keep sponsored rows when enabled; they count toward maxResults and are billed like other rows. Disabled by default; RUN_SUMMARY.sponsoredSkipped counts excluded sponsored rows.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "workerBaseUrl": {
+      "title": "Developer testing",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield"
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

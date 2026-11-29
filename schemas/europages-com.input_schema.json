@@ -1,0 +1,364 @@
+{
+  "title": "Europages Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Collect public Europages products, companies and search suggestions. Choose a market, enter keywords or page URLs, and set the row limit per input. Free Apify plan: up to 200 rows per run and 10 runs of this Actor.",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "auto",
+        "product_search",
+        "company_search",
+        "company",
+        "product",
+        "catalog",
+        "instore_search",
+        "similar_products",
+        "autocomplete",
+        "ai_company_intent",
+        "ai_product_intent",
+        "trending",
+        "product_recommendations",
+        "supplier_recommendations"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "description": "Auto selects a mode from the target fields you fill; keywords select product search. Choose a specific mode with its required targets, or the Actor selects a compatible mode and records the change in INPUT_REPORT. Modes 'catalog', 'trending', and 'product_recommendations' need no target. Mode 'supplier_recommendations' returns companies similar to a given company (companyUrl, companyIds or detailUrls).",
+      "editor": "select",
+      "enumTitles": [
+        "Auto (use the fields you fill)",
+        "Product search (keywords)",
+        "Company search (keywords)",
+        "Company details (URL or ID)",
+        "Product details (URL or ID)",
+        "Category catalog (category tree rows)",
+        "Supplier catalogue (products of one company)",
+        "Similar products (product and company)",
+        "Autocomplete suggestions",
+        "Company-search interpretation",
+        "Product-search interpretation",
+        "Trending products (no query)",
+        "Product recommendations (no query)",
+        "Supplier recommendations (similar companies)"
+      ]
+    },
+    "query": {
+      "title": "Query",
+      "type": "string",
+      "description": "One keyword or phrase for search, autocomplete or company-search interpretation. In product and company search it is combined with searchQueries, without repeating identical keywords.",
+      "editor": "textfield",
+      "prefill": "heat exchanger",
+      "sectionCaption": "What to collect"
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Keywords to search. In product and company search, each keyword can return up to maxResults rows.",
+      "editor": "stringList"
+    },
+    "detailUrls": {
+      "title": "Detail URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Europages or wlw company or product page URLs. With automatic mode, a list containing only company pages selects company details."
+    },
+    "companyUrl": {
+      "title": "Company URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "A full Europages or wlw company page URL. Use a current profile address from the market site you want.",
+      "pattern": "^(https?://([a-z0-9-]+\\.)*(europages|wlw)\\.[a-z.]+/.*)?$",
+      "errorMessage": {
+        "pattern": "Paste a Europages or wlw company page address (https://www.europages.co.uk/... or https://www.wlw.de/...), or leave it empty."
+      }
+    },
+    "productUrl": {
+      "title": "Product URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "A full Europages or wlw product page URL. Prefer the current address containing the company and product names and identifiers.",
+      "pattern": "^(https?://([a-z0-9-]+\\.)*(europages|wlw)\\.[a-z.]+/.*)?$",
+      "errorMessage": {
+        "pattern": "Paste a Europages or wlw product page address (https://www.europages.co.uk/... or https://www.wlw.de/...), or leave it empty."
+      }
+    },
+    "companyIds": {
+      "title": "Company IDs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Numeric Europages company identifiers or full Europages/wlw company page URLs."
+    },
+    "productIds": {
+      "title": "Product IDs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Full Europages/wlw product page URLs or numeric product identifiers. A numeric ID may point to a missing older page; missing pages do not produce billable rows."
+    },
+    "market": {
+      "title": "Market (language site)",
+      "type": "string",
+      "enum": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "tr",
+        "pl",
+        "nl",
+        "pt",
+        "ro",
+        "gr",
+        "se",
+        "dk",
+        "fi",
+        "no",
+        "cz",
+        "hu",
+        "bg",
+        "ee",
+        "lt",
+        "si",
+        "at",
+        "ch",
+        "be",
+        "ie",
+        "lu"
+      ],
+      "default": "en",
+      "prefill": "en",
+      "description": "Choose the Europages language or regional site. Supplier country is a separate setting in countryFilters.",
+      "editor": "select",
+      "enumTitles": [
+        "English (europages.co.uk)",
+        "French (europages.fr)",
+        "German (europages.de)",
+        "Spanish (europages.es)",
+        "Italian (europages.it)",
+        "Turkish (europages.com.tr)",
+        "Polish (europages.pl)",
+        "Dutch (europages.nl)",
+        "Portuguese (europages.pt)",
+        "Romanian (europages.ro)",
+        "Greek (europages.gr)",
+        "Swedish (europages.se)",
+        "Danish (europages.dk)",
+        "Finnish (europages.fi)",
+        "Norwegian (europages.no)",
+        "Czech (europages.cz)",
+        "Hungarian (europages.co.hu)",
+        "Bulgarian (europages.bg)",
+        "Estonian (europages.ee)",
+        "Lithuanian (europages.lt)",
+        "Slovenian (europages.si)",
+        "Austria (europages.de / de-AT)",
+        "Switzerland (europages.de / de-CH)",
+        "Belgium (europages.fr / fr-BE)",
+        "Ireland (europages.co.uk / en-IE)",
+        "Luxembourg (europages.fr / fr-LU)"
+      ]
+    },
+    "maxResults": {
+      "title": "Max results per input",
+      "type": "integer",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 200,
+      "editor": "number",
+      "description": "Most rows for each search query, detail URL, company ID, or product ID. Default 70; larger numbers are collected in parts of 70. All row types count together. The whole run stops at your maximum total charge. Free Apify plan: up to 200 rows per run and 10 runs of this Actor (limits set by the Actor developer)."
+    },
+    "countryFilters": {
+      "title": "Supplier countries",
+      "type": "array",
+      "description": "Supplier country codes such as DE or FR. Enter several codes to include suppliers from several countries.",
+      "editor": "stringList",
+      "sectionCaption": "Filters"
+    },
+    "countryFilter": {
+      "title": "Supplier country (single)",
+      "type": "string",
+      "description": "One two-letter supplier country code, such as DE. It is combined with countryFilters.",
+      "editor": "textfield",
+      "pattern": "^([A-Za-z]{2})?$",
+      "errorMessage": {
+        "pattern": "Use a two-letter country code such as DE, or leave it empty."
+      }
+    },
+    "supplierTypes": {
+      "title": "Supplier types",
+      "type": "array",
+      "description": "Supplier activities: Production, CustomerSpecificManufacturing, Distribution, Service or Wholesaler.",
+      "editor": "stringList"
+    },
+    "categoryIds": {
+      "title": "Category IDs",
+      "type": "array",
+      "description": "Numeric category identifiers from Europages or the leafCategoryId field of a product. Category-filtered searches can take longer.",
+      "editor": "stringList"
+    },
+    "searchCategory": {
+      "title": "Category lookup text",
+      "type": "string",
+      "description": "Category name or slug for lookup only; it does not filter search results or add dataset rows. Use categoryIds to filter by category.",
+      "editor": "textfield"
+    },
+    "employeeCounts": {
+      "title": "Employee count buckets",
+      "type": "array",
+      "description": "Employee ranges such as 1-4, 20-49 or 100-199. The older From20To49 format is also accepted.",
+      "editor": "stringList"
+    },
+    "verified": {
+      "title": "Verified suppliers only",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "description": "Limit search results to suppliers with the Europages verification flag."
+    },
+    "quickResponder": {
+      "title": "Quick responder only",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "description": "Limit search results to suppliers marked as quick responders by Europages."
+    },
+    "sort": {
+      "title": "Sort",
+      "type": "string",
+      "enum": [
+        "relevance",
+        "distance",
+        "newest",
+        "popular"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Distance (needs latitude and longitude)",
+        "Newest",
+        "Most popular"
+      ],
+      "default": "relevance",
+      "description": "Result order. Sorting other than relevance can take longer. 'distance' needs latitude and longitude.",
+      "editor": "select"
+    },
+    "latitude": {
+      "title": "Latitude",
+      "type": "string",
+      "description": "Reference latitude between -90 and 90, used with sort 'distance'. Give it together with longitude.",
+      "editor": "textfield"
+    },
+    "longitude": {
+      "title": "Longitude",
+      "type": "string",
+      "description": "Reference longitude between -180 and 180, used with sort 'distance'. Give it together with latitude.",
+      "editor": "textfield"
+    },
+    "brand": {
+      "title": "Directory brand",
+      "type": "string",
+      "enum": [
+        "ep",
+        "wlw"
+      ],
+      "enumTitles": [
+        "Europages (ep)",
+        "wlw — Wer liefert was (wlw)"
+      ],
+      "default": "ep",
+      "description": "Which directory to search. 'wlw' searches Visable's DACH industrial supplier directory (Wer liefert was) instead of Europages.",
+      "editor": "select"
+    },
+    "maxPages": {
+      "title": "Maximum search pages",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 50,
+      "editor": "number",
+      "description": "Maximum search pages to request, from 1 to 50. The row limit or end of available matches may stop collection earlier.",
+      "sectionCaption": "Advanced"
+    },
+    "page": {
+      "title": "Start page",
+      "type": "integer",
+      "default": 1,
+      "editor": "number",
+      "description": "The first search page to collect, starting at 1."
+    },
+    "enrichDetails": {
+      "title": "Add details to search rows",
+      "type": "boolean",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox",
+      "description": "Add available product or company details to search rows, including public contact fields. Enabled by default. Fetch full detail records for up to 70 search rows per run; rows beyond that carry enrichSkipped. Enrichment does not create another billable row."
+    },
+    "includeCatalog": {
+      "title": "Request category information",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "description": "Attach category seed and pool lookup tables to the run diagnostics alongside a search run. This adds no dataset rows; to get the Europages category tree as dataset rows, use mode 'catalog' instead."
+    },
+    "companySearchFallback": {
+      "title": "Allow English-site company search fallback",
+      "type": "boolean",
+      "default": true,
+      "description": "For company searches using category or sort filters, allow the English site with a supplier-country hint when the selected market search is unavailable.",
+      "editor": "checkbox"
+    },
+    "incrementalMode": {
+      "title": "Incremental mode",
+      "type": "string",
+      "enum": [
+        "off",
+        "emitChanged",
+        "newOnly"
+      ],
+      "enumTitles": [
+        "Off (emit all collected rows)",
+        "Emit new and changed rows",
+        "Emit new rows only"
+      ],
+      "default": "off",
+      "editor": "select",
+      "sectionCaption": "Incremental state",
+      "description": "Compare collected rows against saved incremental state across runs. 'emitChanged' outputs only new and changed rows; 'newOnly' outputs only unseen rows."
+    },
+    "stateKey": {
+      "title": "Incremental state key",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Custom identifier for saved incremental state across runs. Leave empty to derive a key from the mode and target inputs."
+    },
+    "emitUnchanged": {
+      "title": "Emit unchanged rows",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "description": "Include rows whose tracked fields have not changed since the previous incremental snapshot, tagged with changeType 'unchanged'."
+    },
+    "emitExpired": {
+      "title": "Emit expired rows",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "description": "Include previously seen rows that disappeared from the current snapshot, tagged with changeType 'expired'."
+    },
+    "workerBaseUrl": {
+      "title": "Developer testing",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Leave empty. Used only by the developer for testing."
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

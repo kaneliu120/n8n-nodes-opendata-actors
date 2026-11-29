@@ -1,0 +1,429 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": "'pricingInfos'",
+ "fields": {
+  "rowType": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string"
+  },
+  "agentId": {
+   "type": "string"
+  },
+  "fulfillmentId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "name": {
+   "type": "string"
+  },
+  "profileUrl": {
+   "type": "string"
+  },
+  "bio": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "website": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phone": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "phonesCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "avatarUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "brokerName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "brokerFulfillmentId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "officeName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "officeWebsite": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "officePhones": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "officePhonesCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "officeCity": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "officeState": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "officeZip": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "servedAreas": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "servedAreasCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "languages": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "languagesCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "designations": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "designationsCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "specializations": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "specializationsCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "socialMedia": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "averageRating": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "recommendationsCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "reviewsCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "forSaleCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "forSaleMin": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "forSaleMax": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "forSaleLastListingDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "recentlySoldCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "recentlySoldMin": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "recentlySoldMax": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "recentlySoldLastSoldDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "recentlySoldListings": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "recentlySoldListingsCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "combinedAnnualMin": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "combinedAnnualMax": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "experienceYearsLabel": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "firstYear": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "isRealtor": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "isPaid": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "displayRatings": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "hasRps": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "sortingWeight": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "licenseNumber": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "licenseState": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "intentType": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "mls": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "mlsCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "questionsAndAnswers": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "services": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "aboutVideo": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "searchLocation": {
+   "type": "string"
+  },
+  "resolvedLocation": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "enriched": {
+   "type": "boolean"
+  },
+  "source": {
+   "type": "string"
+  },
+  "lastUpdatedTimestamp": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "scrapedAt": {
+   "type": "string"
+  },
+  "address": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

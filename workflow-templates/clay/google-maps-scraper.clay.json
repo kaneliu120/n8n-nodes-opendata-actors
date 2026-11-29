@@ -1,0 +1,30 @@
+{
+  "title": "Google Maps local businesses by search query (US)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/google-maps-scraper",
+  "actorId": "9125WLgSklmrpXf7H",
+  "storeUrl": "https://apify.com/lentic_clockss/google-maps-scraper",
+  "inputJsonFile": "google-maps-scraper.input.txt",
+  "inputJson": "{\n  \"searchQuery\": {{Search Query}},\n  \"maxResults\": 10,\n  \"includeReviews\": false,\n  \"language\": \"en\"\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Search Query": "Formula or text column, for example {{Category}} + \" in \" + {{City}}"
+  },
+  "conditionalRun": "{{Search Query}} && {{Search Query}}.length > 3",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Business Name": "name",
+    "Category": "category",
+    "Phone": "phone",
+    "Website": "website",
+    "Full Address": "address",
+    "City": "addressParts.locality",
+    "State": "addressParts.region",
+    "ZIP": "addressParts.postalCode",
+    "Rating": "rating",
+    "Review Count": "review_count",
+    "Google Maps URL": "google_maps_url"
+  },
+  "waterfallKey": "Website",
+  "mcpAlternative": "https://ai.opendata.best/s/google-maps-scraper/mcp"
+}

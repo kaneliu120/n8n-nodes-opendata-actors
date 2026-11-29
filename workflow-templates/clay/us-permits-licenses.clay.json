@@ -1,0 +1,31 @@
+{
+  "title": "US building permits by ZIP code (roofing / solar / HVAC contractor leads)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/us-permits-licenses-scraper",
+  "actorId": "pzDiS3aeD07UByLNr",
+  "storeUrl": "https://apify.com/lentic_clockss/us-permits-licenses-scraper",
+  "inputJsonFile": "us-permits-licenses.input.txt",
+  "inputJson": "{\n  \"zipCodes\": [{{ZIP Code}}],\n  \"recordTypes\": [\"building_permit\"],\n  \"permitTypes\": [\"roofing\", \"solar\", \"hvac\"],\n  \"sortBy\": \"newest\",\n  \"maxResults\": 10\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "ZIP Code": "Text column, 5-digit US ZIP such as 78701"
+  },
+  "conditionalRun": "{{ZIP Code}} && String({{ZIP Code}}).trim().length === 5",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Permit ID": "permitId",
+    "Permit Type": "permitType",
+    "Issue Date": "issueDate",
+    "Estimated Cost": "estimatedCost",
+    "Work Description": "description",
+    "Site Address": "address.full",
+    "Contractor Name": "contractor.name",
+    "Contractor Phone": "contractor.phone",
+    "Contractor License": "contractor.license",
+    "Holder Name": "holderName",
+    "Phone": "phones[0]",
+    "Source URL": "sourceUrl"
+  },
+  "waterfallKey": "Contractor Name (no domain on most permits: use Clay \"Find Company Domain\" first)",
+  "mcpAlternative": "https://ai.opendata.best/s/us-permits-licenses/mcp"
+}

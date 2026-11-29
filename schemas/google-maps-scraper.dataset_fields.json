@@ -1,0 +1,317 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": [
+  "apify-default-dataset-item",
+  0.0018
+ ],
+ "fields": {
+  "rowType": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string"
+  },
+  "place_id": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "address": {
+   "type": "string"
+  },
+  "phone": {
+   "type": "string"
+  },
+  "website": {
+   "type": "string"
+  },
+  "has_phone": {
+   "type": "boolean"
+  },
+  "has_website": {
+   "type": "boolean"
+  },
+  "is_contactable": {
+   "type": "boolean"
+  },
+  "missing_fields": {
+   "type": "array",
+   "itemType": "string"
+  },
+  "needs_enrichment": {
+   "type": "boolean"
+  },
+  "latitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "longitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "rating": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "rating_bucket": {
+   "type": "string"
+  },
+  "is_low_rating": {
+   "type": "boolean"
+  },
+  "review_count": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "review_id": {
+   "type": "string"
+  },
+  "reviewer_name": {
+   "type": "string"
+  },
+  "reviewer_avatar": {
+   "type": "string"
+  },
+  "reviewer_profile": {
+   "type": "string"
+  },
+  "relative_date": {
+   "type": "string"
+  },
+  "text": {
+   "type": "string"
+  },
+  "language": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "photo_count": {
+   "type": "integer"
+  },
+  "food_rating": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "service_rating": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "atmosphere_rating": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "place_rating": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "place_review_count": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "price_level": {
+   "type": "string"
+  },
+  "price_range": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "popular_times": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "guided_attributes": {
+   "type": "array",
+   "itemType": "string"
+  },
+  "guided_attribute_details": {
+   "type": "array",
+   "itemKeys": [
+    "key",
+    "label",
+    "options",
+    "question",
+    "score"
+   ]
+  },
+  "opening_hours": {
+   "type": "array",
+   "itemType": "string"
+  },
+  "photos": {
+   "type": "array",
+   "itemType": "string"
+  },
+  "photos_detailed": {
+   "type": "array",
+   "itemKeys": [
+    "photo_id",
+    "uploaded_at",
+    "url"
+   ]
+  },
+  "google_maps_url": {
+   "type": "string"
+  },
+  "has_recent_reviews": {
+   "type": "boolean"
+  },
+  "monitoring_flags": {
+   "type": "array",
+   "itemType": "string"
+  },
+  "review_count_scraped": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "addressParts": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "country",
+    "full",
+    "locality",
+    "postalCode",
+    "region",
+    "street",
+    "unit"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "lat",
+    "lng"
+   ]
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "name",
+    "role"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "id",
+    "name"
+   ]
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "socials",
+    "website"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "plusCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "locatedIn": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "google_place_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "categories": {
+   "type": "array"
+  },
+  "plus_code": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "located_in": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

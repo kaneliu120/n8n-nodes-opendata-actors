@@ -1,0 +1,167 @@
+{
+  "_comment": "Real Apify Actor IDs verified with `apify actors info lentic_clockss/<name>` on 2026-11-29. Input schemas in schemas/ are copied from the site repos (actor/input_schema.json).",
+  "publisher": "lentic_clockss",
+  "hiddenEverywhere": ["workerBaseUrl", "runMode", "proxyCountry", "useSeedPool", "transactionType", "fields", "harvestSeeds", "sitemapShard"],
+  "actors": [
+    {
+      "slug": "us-permits-licenses",
+      "actorId": "pzDiS3aeD07UByLNr",
+      "actorName": "us-permits-licenses-scraper",
+      "className": "OpenDataUsPermitsLicenses",
+      "displayName": "US Building Permits & Licenses (OpenData)",
+      "description": "Get US building permits, contractor and business licenses from 53 official open-data sources by ZIP code, city or state",
+      "primary": ["zipCodes", "cities", "states", "recordTypes", "permitTypes", "keyword", "dateFrom", "maxResults"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["rowType", "recordType", "recordDate", "status", "permitType", "permitId", "licenseType", "licenseId", "description", "estimatedCost", "holderName", "legalName", "dbaName", "naicsCode", "sourceName", "sourceUrl"],
+      "alias": ["building permits", "contractor leads", "business licenses", "permit data", "construction leads", "roofing leads", "solar leads", "hvac leads"],
+      "color": "#0B6E4F"
+    },
+    {
+      "slug": "thomasnet-com",
+      "actorId": "79EJaRtXa1gp87mD3",
+      "actorName": "thomasnet-scraper",
+      "className": "OpenDataThomasnetSuppliers",
+      "displayName": "Thomasnet Suppliers (OpenData)",
+      "description": "Find US and Canadian industrial suppliers on Thomasnet with company profile, website, phone, address and size",
+      "primary": ["mode", "query", "searchQueries", "market", "state", "maxResults", "enrichDetails"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["rowType", "name", "website", "primaryPhone", "city", "state", "zip", "annualSales", "numberEmployees", "yearFounded", "description", "profileUrl", "isClaimed", "capabilities"],
+      "alias": ["thomasnet", "industrial suppliers", "manufacturers", "b2b leads", "supplier search", "cnc machining"],
+      "color": "#1F4E99"
+    },
+    {
+      "slug": "kompass-com",
+      "actorId": "kPnv0ljmM0k5TWQEZ",
+      "actorName": "kompass-scraper",
+      "className": "OpenDataKompassCompanies",
+      "displayName": "Kompass Companies (OpenData)",
+      "description": "Search Kompass B2B company and product listings in 70 countries with contacts, address, size and activity codes",
+      "primary": ["mode", "country", "query", "searchQueries", "tradeRole", "maxResults", "enrichDetails"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["type", "name", "companyName", "country", "city", "website", "phone", "email", "employees", "turnover", "foundingDate", "activities", "naceCodes", "url", "description"],
+      "alias": ["kompass", "company directory", "b2b leads", "manufacturers", "europe companies", "nace"],
+      "color": "#C8102E"
+    },
+    {
+      "slug": "globalsources-com",
+      "actorId": "TaSt5beTMB7zLRefl",
+      "actorName": "globalsources-scraper",
+      "className": "OpenDataGlobalSourcesSuppliers",
+      "displayName": "Global Sources Suppliers (OpenData)",
+      "description": "Extract Global Sources products, prices, minimum order quantities and supplier profiles with public contacts",
+      "primary": ["mode", "query", "searchQueries", "supplierCountry", "maxResults", "enrichDetails"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["rowType", "title", "supplierName", "companyName", "country", "city", "phone", "email", "website", "priceText", "minOrderQuantity", "mainProducts", "yearInBusiness", "employeeCount", "url"],
+      "alias": ["global sources", "china suppliers", "sourcing", "wholesale", "b2b products", "manufacturers"],
+      "color": "#E35205"
+    },
+    {
+      "slug": "google-maps-scraper",
+      "actorId": "9125WLgSklmrpXf7H",
+      "actorName": "google-maps-scraper",
+      "className": "OpenDataGoogleMapsLeads",
+      "displayName": "Google Maps Leads (OpenData)",
+      "description": "Collect US Google Maps businesses with phone, website, address, rating and optional reviews as separate rows",
+      "primary": ["searchQuery", "maxResults", "includeReviews", "maxReviewsPerPlace", "language"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["rowType", "name", "category", "address", "phone", "website", "rating", "review_count", "is_contactable", "google_maps_url", "latitude", "longitude", "reviewer_name", "text"],
+      "alias": ["google maps", "local business leads", "places", "lead generation", "local seo", "reviews"],
+      "color": "#34A853"
+    },
+    {
+      "slug": "angi-com",
+      "actorId": "41kad1LRaygrFzyQD",
+      "actorName": "angi-scraper",
+      "className": "OpenDataAngiContractors",
+      "displayName": "Angi Contractors (OpenData)",
+      "description": "Collect Angi home-service contractor listings, ratings, reviews and cost guides by service category and US location",
+      "primary": ["searchType", "category", "location", "postalCode", "zipCodes", "market", "maxResults", "enrichDetails"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["kind", "rowType", "name", "category", "city", "state", "rating", "reviewCount", "url", "servicesOffered", "reviewerName", "text"],
+      "alias": ["angi", "home services", "contractors", "plumbers", "hvac contractors", "local services"],
+      "color": "#FF6153"
+    },
+    {
+      "slug": "indiamart-com",
+      "actorId": "OJ6q5ycc54Lo7EkXZ",
+      "actorName": "indiamart-scraper",
+      "className": "OpenDataIndiaMartSuppliers",
+      "displayName": "IndiaMART Suppliers (OpenData)",
+      "description": "Extract IndiaMART products, Indian supplier profiles, public phones, prices, GST status and categories",
+      "primary": ["mode", "query", "mcatflname", "cityName", "maxResults", "enrichDetails"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["title", "companyName", "city", "state", "phone", "price", "priceText", "gstNumber", "gstVerified", "yearEstablished", "employees", "productUrl", "companyUrl"],
+      "alias": ["indiamart", "india suppliers", "b2b leads", "manufacturers india", "gst", "wholesale"],
+      "color": "#2E3192"
+    },
+    {
+      "slug": "europages-com",
+      "actorId": "kwuBYdnqwEjdPE4LG",
+      "actorName": "europages-scraper",
+      "className": "OpenDataEuropagesCompanies",
+      "displayName": "Europages Companies (OpenData)",
+      "description": "Extract Europages B2B suppliers, products and public contact details across 26 European market sites",
+      "primary": ["mode", "query", "searchQueries", "market", "countryFilters", "maxResults", "enrichDetails"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["type", "name", "companyName", "country", "city", "phone", "email", "website", "employeeCount", "foundingYear", "supplierType", "verified", "url", "description"],
+      "alias": ["europages", "european suppliers", "b2b leads", "manufacturers europe", "wlw"],
+      "color": "#00539F"
+    },
+    {
+      "slug": "realtor-com",
+      "actorId": "sHnBuiJqdMAuJaKBA",
+      "actorName": "realtor-com-scraper",
+      "className": "OpenDataRealtorListings",
+      "displayName": "Realtor.com Listings (OpenData)",
+      "description": "Collect US Realtor.com homes for sale, rent or recently sold by city, ZIP or listing URL with prices and agent contacts",
+      "primary": ["location", "listingType", "propertyType", "minPrice", "maxPrice", "minBeds", "maxResults"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["street", "city", "state", "zipCode", "listPrice", "beds", "baths", "sqft", "yearBuilt", "status", "listingType", "propertyType", "daysOnMls", "pricePerSqft", "listingUrl"],
+      "alias": ["realtor", "real estate listings", "homes for sale", "property data", "mls", "rentals"],
+      "color": "#D92228"
+    },
+    {
+      "slug": "realtor-com-agents",
+      "actorId": "COl3n39gGUFZ52Whc",
+      "actorName": "realtor-com-agents-scraper",
+      "className": "OpenDataRealtorAgents",
+      "displayName": "Realtor.com Agents (OpenData)",
+      "description": "Extract US real estate agent profiles from Realtor.com by city or ZIP with phones, office, ratings and sales stats",
+      "primary": ["location", "agentName", "isRealtor", "maxResults", "enrichProfiles"],
+      "defaults": { "maxResults": 10 },
+      "aiFields": ["name", "phone", "officeName", "brokerName", "officeCity", "officeState", "averageRating", "reviewsCount", "forSaleCount", "recentlySoldCount", "licenseNumber", "licenseState", "experienceYearsLabel", "profileUrl", "website"],
+      "alias": ["realtor agents", "real estate agents", "agent leads", "broker contacts", "mortgage leads"],
+      "color": "#8A1538"
+    }
+  ],
+  "packages": [
+    {
+      "name": "n8n-nodes-opendata-actors",
+      "title": "OpenData Best B2B Actors",
+      "description": "n8n nodes for 10 OpenData Best Apify Actors: US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages and Realtor.com, with spend caps and AI-agent friendly output",
+      "actors": ["us-permits-licenses", "thomasnet-com", "kompass-com", "globalsources-com", "google-maps-scraper", "angi-com", "indiamart-com", "europages-com", "realtor-com", "realtor-com-agents"],
+      "keywords": ["b2b leads", "lead generation", "apify", "permits", "suppliers", "google maps", "real estate"]
+    },
+    {
+      "name": "n8n-nodes-us-permits-licenses",
+      "title": "US Building Permits & Licenses",
+      "description": "n8n node for US building permits, contractor and business licenses from 53 official open-data sources (Apify Actor by OpenData Best)",
+      "actors": ["us-permits-licenses"],
+      "keywords": ["building permits", "contractor leads", "business licenses", "construction"]
+    },
+    {
+      "name": "n8n-nodes-thomasnet-suppliers",
+      "title": "Thomasnet Suppliers",
+      "description": "n8n node for Thomasnet industrial supplier search with websites, phones and company size (Apify Actor by OpenData Best)",
+      "actors": ["thomasnet-com"],
+      "keywords": ["thomasnet", "industrial suppliers", "manufacturers", "b2b leads"]
+    },
+    {
+      "name": "n8n-nodes-google-maps-leads-opendata",
+      "title": "Google Maps Leads",
+      "description": "n8n node for US Google Maps business leads with phone, website, rating and optional reviews (Apify Actor by OpenData Best)",
+      "actors": ["google-maps-scraper"],
+      "keywords": ["google maps", "local leads", "places", "reviews"]
+    }
+  ]
+}

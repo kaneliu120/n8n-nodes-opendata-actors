@@ -1,0 +1,353 @@
+{
+  "title": "Global Sources Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Collect public Global Sources products, suppliers, trade-show exhibitors, categories, new arrivals and search keywords across country markets. On the free Apify plan, this Actor allows up to 10 runs and 200 rows per run.",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "auto",
+        "product_search",
+        "supplier_search",
+        "supplier_products",
+        "category",
+        "product",
+        "supplier",
+        "exhibitors",
+        "new_products",
+        "categories",
+        "keywords"
+      ],
+      "default": "auto",
+      "description": "Leave on auto to select a mode from your target fields. Choose an explicit mode when running supplier search, supplier catalogs, new products, category trees or keyword discovery.",
+      "editor": "select",
+      "enumTitles": [
+        "Auto (infer from the fields you fill)",
+        "Product search (keywords)",
+        "Supplier search (keywords or supplier country)",
+        "Supplier product catalog",
+        "Category page",
+        "Product pages",
+        "Supplier profiles",
+        "Exhibitor directory",
+        "New and hot products",
+        "Category taxonomy tree",
+        "Keyword discovery"
+      ],
+      "prefill": "product_search",
+      "sectionCaption": "What to collect"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string",
+      "description": "One keyword, such as stainless steel pipe. A non-empty searchQueries list replaces this value.",
+      "editor": "textfield",
+      "prefill": "stainless steel pipe"
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "One or more keywords, each with its own maxResults row allowance. This list replaces query when filled.",
+      "editor": "stringList"
+    },
+    "supplierUrls": {
+      "title": "Supplier URLs",
+      "type": "array",
+      "description": "Supplier homepage links, e.g. https://easy-buy.manufacturer.globalsources.com/homepage_6008855290824.htm.",
+      "editor": "stringList"
+    },
+    "supplierIds": {
+      "title": "Supplier IDs",
+      "type": "array",
+      "description": "Supplier or homepage identifiers for supplier_products catalog collection.",
+      "editor": "stringList"
+    },
+    "productUrls": {
+      "title": "Product URLs",
+      "type": "array",
+      "description": "Global Sources product page URLs, such as links ending in p.htm.",
+      "editor": "stringList"
+    },
+    "detailUrls": {
+      "title": "Detail URLs",
+      "type": "array",
+      "description": "Global Sources product or supplier links. With mode set to auto, a list containing only supplier homepage links selects supplier mode; product links select product mode.",
+      "editor": "stringList"
+    },
+    "productIds": {
+      "title": "Product IDs",
+      "type": "array",
+      "description": "Product numbers, when you do not have the product link.",
+      "editor": "stringList"
+    },
+    "categoryUrl": {
+      "title": "Category URL",
+      "type": "string",
+      "description": "A Global Sources category URL or relative category path, such as /category/1-industrial-supplies-for-sale-price_48659/.",
+      "editor": "textfield",
+      "pattern": "^(https?://([A-Za-z0-9-]+\\.)*globalsources\\.com/.*|/.*)?$",
+      "errorMessage": {
+        "pattern": "Paste a Global Sources category link, e.g. https://www.globalsources.com/category/..._123/."
+      }
+    },
+    "categoryId": {
+      "title": "Category ID or name",
+      "type": "string",
+      "description": "Numeric category ID or category label when you do not provide categoryUrl.",
+      "editor": "textfield"
+    },
+    "categoryIds": {
+      "title": "Category IDs",
+      "type": "array",
+      "description": "List of category IDs or labels for category, new_products or categories modes.",
+      "editor": "stringList"
+    },
+    "supplierShortName": {
+      "title": "Supplier short name",
+      "type": "string",
+      "description": "Supplier subdomain, such as easy-buy. Fill this together with homepageId when you do not provide supplierUrls or detailUrls.",
+      "editor": "textfield"
+    },
+    "homepageId": {
+      "title": "Homepage ID",
+      "type": "string",
+      "description": "Digits from the supplier homepage URL, such as 6008855290824. Pair with supplierShortName when you do not provide a supplier URL.",
+      "editor": "textfield",
+      "pattern": "^[0-9]+$",
+      "errorMessage": {
+        "pattern": "Use only the digits of the supplier homepage number, e.g. 6008855290824."
+      }
+    },
+    "exhibitorRegion": {
+      "title": "Exhibitor region",
+      "type": "string",
+      "description": "Trade-show exhibitor directory region code, such as HK. Available suppliers depend on the directory.",
+      "editor": "textfield",
+      "pattern": "^[A-Za-z]{2,10}$",
+      "errorMessage": {
+        "pattern": "Use a short region code such as HK."
+      }
+    },
+    "maxResults": {
+      "title": "Max results per input",
+      "type": "integer",
+      "default": 70,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Maximum rows for each input target. Default 70; larger values are collected in parts of at most 70 when continuation is supported. All row types share this per-input allowance. The whole run stops at your maximum total charge; the free Apify plan is capped at 200 rows per run and 10 runs.",
+      "editor": "number",
+      "sectionCaption": "Limits"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "default": 5,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum listing pages to request, from 1 to 50. Fewer pages may be needed to reach maxResults.",
+      "editor": "number"
+    },
+    "page": {
+      "title": "Start page",
+      "type": "integer",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Starting listing page, from 1 to 100. Use 1 to begin at the first page.",
+      "editor": "number"
+    },
+    "enrichDetails": {
+      "title": "Add product and supplier details",
+      "type": "boolean",
+      "default": true,
+      "prefill": true,
+      "description": "Add available details and public contacts to product, category and exhibitor rows; listing enrichment can be limited. Enabled by default, while supplier mode requests profile and contact information regardless of this setting.",
+      "editor": "checkbox"
+    },
+    "market": {
+      "title": "Market or region",
+      "type": "string",
+      "description": "Target buyer or sourcing market code, such as GLOBAL, CN, HK, VN, SEA, US or EU.",
+      "editor": "textfield",
+      "sectionCaption": "Market & B2B filters",
+      "sectionDescription": "Optional country, supplier qualification and pricing filters for search modes."
+    },
+    "supplierCountry": {
+      "title": "Supplier country or province",
+      "type": "string",
+      "description": "Filter by supplier country, region or Mainland China province, such as CN, China-Guangdong, HK, TW, VN, IN, KR, US, SEA or OVERSEAS. Comma-separated values are supported.",
+      "editor": "textfield"
+    },
+    "supplierLevel": {
+      "title": "Supplier star rating",
+      "type": "string",
+      "description": "Minimum supplier rating tier (for example 4 or 5).",
+      "editor": "textfield"
+    },
+    "yearInBusiness": {
+      "title": "Years in business",
+      "type": "string",
+      "description": "Supplier years in business filter (for example 5 or 10).",
+      "editor": "textfield"
+    },
+    "businessTypes": {
+      "title": "Business types",
+      "type": "array",
+      "description": "Optional business type filters, such as Manufacturer or Exporter.",
+      "editor": "stringList"
+    },
+    "vbTypes": {
+      "title": "Verified business types",
+      "type": "array",
+      "description": "Optional verified business badges, such as Verified Manufacturer.",
+      "editor": "stringList"
+    },
+    "services": {
+      "title": "OEM and customization services",
+      "type": "array",
+      "description": "Optional supplier service filters, such as OEM Service or Minor Customization.",
+      "editor": "stringList"
+    },
+    "fobPorts": {
+      "title": "FOB ports",
+      "type": "array",
+      "description": "Optional FOB shipping port names, such as Shenzhen, Ningbo or Hong Kong.",
+      "editor": "stringList"
+    },
+    "fobPriceMin": {
+      "title": "Minimum FOB price (USD)",
+      "type": "string",
+      "description": "Optional lower FOB price bound in USD, such as 1.5.",
+      "editor": "textfield"
+    },
+    "fobPriceMax": {
+      "title": "Maximum FOB price (USD)",
+      "type": "string",
+      "description": "Optional upper FOB price bound in USD, such as 50.",
+      "editor": "textfield"
+    },
+    "leadTime": {
+      "title": "Max lead time (days)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Optional maximum production lead time in days, from 1 to 365.",
+      "editor": "number"
+    },
+    "tradeShowOnly": {
+      "title": "Trade-show suppliers only",
+      "type": "boolean",
+      "default": false,
+      "description": "Limit search results to trade-show exhibitors when supported.",
+      "editor": "checkbox"
+    },
+    "o2oOnly": {
+      "title": "Online-to-offline suppliers only",
+      "type": "boolean",
+      "default": false,
+      "description": "Limit search results to suppliers participating in the online-to-offline programme.",
+      "editor": "checkbox"
+    },
+    "productAttributes": {
+      "title": "Product attribute filters",
+      "type": "array",
+      "description": "Up to three product attribute filter tokens.",
+      "editor": "stringList"
+    },
+    "hotOnly": {
+      "title": "Hot products feed",
+      "type": "boolean",
+      "default": false,
+      "description": "In new_products mode, switch from new arrivals to hot-selling products.",
+      "editor": "checkbox"
+    },
+    "incrementalMode": {
+      "title": "Incremental monitoring mode",
+      "type": "string",
+      "enum": [
+        "off",
+        "emitChanged",
+        "newOnly"
+      ],
+      "default": "off",
+      "enumTitles": [
+        "Off (deliver every matched row)",
+        "New and changed rows only (emitChanged)",
+        "New rows only (newOnly)"
+      ],
+      "description": "Compare rows against the previous run stored in the named state store so repeated runs emit and bill only new or changed items.",
+      "editor": "select",
+      "sectionCaption": "Incremental monitoring",
+      "sectionDescription": "Optional stateful change detection across scheduled runs."
+    },
+    "stateKey": {
+      "title": "Incremental state key",
+      "type": "string",
+      "description": "Optional custom key for incremental state persistence. Leave empty to derive a stable key from the mode and target inputs.",
+      "editor": "textfield"
+    },
+    "emitUnchanged": {
+      "title": "Include unchanged rows",
+      "type": "boolean",
+      "default": false,
+      "description": "Also emit rows whose tracked values have not changed, marked with changeType set to unchanged.",
+      "editor": "checkbox"
+    },
+    "emitExpired": {
+      "title": "Include expired rows",
+      "type": "boolean",
+      "default": false,
+      "description": "Emit previously tracked items missing from the current run with changeType set to expired.",
+      "editor": "checkbox"
+    },
+    "lang": {
+      "title": "Language",
+      "type": "string",
+      "default": "enus",
+      "prefill": "enus",
+      "description": "Global Sources language setting: enus (English), zhcn (Simplified Chinese), eses (Spanish), ar (Arabic), ja (Japanese) or ru (Russian).",
+      "editor": "textfield",
+      "sectionCaption": "Advanced",
+      "sectionDescription": "Defaults work for most runs."
+    },
+    "surface": {
+      "title": "Site version",
+      "type": "string",
+      "enum": [
+        "www",
+        "mobile"
+      ],
+      "default": "www",
+      "prefill": "www",
+      "description": "Choose www for the desktop site or mobile for the mobile site. Use www unless you specifically need the mobile version.",
+      "editor": "select",
+      "enumTitles": [
+        "Desktop site (www)",
+        "Mobile site (m.)"
+      ]
+    },
+    "fields": {
+      "title": "Output fields",
+      "type": "array",
+      "description": "Optional list of output field names to keep. Leave empty to retain all available fields.",
+      "editor": "stringList"
+    },
+    "workerBaseUrl": {
+      "title": "Developer test setting",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield"
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}

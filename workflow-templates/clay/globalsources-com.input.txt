@@ -1,0 +1,7 @@
+{
+  "mode": "supplier_search",
+  "query": {{Product Keyword}},
+  "supplierCountry": {{Supplier Country}},
+  "maxResults": 10,
+  "enrichDetails": true
+}

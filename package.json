@@ -1,0 +1,23 @@
+{
+	"name": "opendata-n8n-actors-monorepo",
+	"private": true,
+	"version": "0.0.0",
+	"description": "Generator and workspace for OpenData Best n8n community node packages",
+	"license": "MIT",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"generate": "node scripts/generate.mjs",
+		"generate:templates": "node scripts/generate-templates.mjs",
+		"build": "npm run build --workspaces",
+		"lint": "npm run lint --workspaces",
+		"test": "node --test test/*.test.mjs",
+		"pack:dry": "npm pack --dry-run --workspaces",
+		"verify": "npm run generate && npm run generate:templates && npm run build && npm run lint && npm test && npm run pack:dry"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/kaneliu120/n8n-nodes-opendata-actors.git"
+	}
+}

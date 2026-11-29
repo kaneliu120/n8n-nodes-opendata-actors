@@ -1,0 +1,6 @@
+{
+  "searchQuery": {{Search Query}},
+  "maxResults": 10,
+  "includeReviews": false,
+  "language": "en"
+}

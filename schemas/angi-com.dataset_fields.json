@@ -1,0 +1,369 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": "'pricingInfos'",
+ "fields": {
+  "kind": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "rowType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "category": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "categoryId": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "postalCodeQuery": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "market": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "city": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "country": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "state": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "slug": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "permalinkId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "enumerated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "serviceProviderId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reviewsId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "rating": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "ratingRaw": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "ratingScale": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "bestRating",
+    "worstRating"
+   ]
+  },
+  "ratingLabel": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reviewCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "reviewSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reviewerName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "dateLabel": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "verified": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "projectCost": {
+   "type": [
+    "number",
+    "string",
+    "null"
+   ]
+  },
+  "parentId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "parentUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "people": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "publicProfilePresent": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "ssa": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "leadSemanticsGated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "mergedNearmeStreet": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": "array",
+   "itemType": "object"
+  },
+  "emails": {
+   "type": "array",
+   "itemType": "object"
+  },
+  "address": {
+   "type": "object",
+   "keys": [
+    "country",
+    "full",
+    "locality",
+    "postalCode",
+    "region",
+    "street",
+    "unit"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "lat",
+    "lng"
+   ]
+  },
+  "person": {
+   "type": "object",
+   "keys": [
+    "name",
+    "role"
+   ]
+  },
+  "org": {
+   "type": "object"
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": "object"
+  },
+  "addressCheck": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "scrapedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sourceUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "type": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "iconUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "raw": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "data": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "seed": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "servicesOffered": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": [
+    "string",
+    "object"
+   ]
+  },
+  "amenities": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": [
+    "string",
+    "object"
+   ]
+  },
+  "localCost": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "regionCost": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "nationalCost": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

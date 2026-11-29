@@ -1,0 +1,552 @@
+{
+ "_source": "site repo actor/.actor/dataset_schema.json, copied 2026-11-29",
+ "price": [
+  "apify-default-dataset-item",
+  0.003
+ ],
+ "fields": {
+  "name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "type": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "propertyType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "status": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "country": {
+   "type": "string"
+  },
+  "authority": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "listingId": {
+   "type": "string"
+  },
+  "propertyId": {
+   "type": "string"
+  },
+  "listingType": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "street": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "address": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "country",
+    "full",
+    "locality",
+    "postalCode",
+    "region",
+    "street",
+    "unit"
+   ]
+  },
+  "city": {
+   "type": "string"
+  },
+  "state": {
+   "type": "string"
+  },
+  "zipCode": {
+   "type": "string"
+  },
+  "listPrice": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "listPriceMin": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "listPriceMax": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "beds": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "bedsMin": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "bedsMax": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "baths": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "bathsMin": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "bathsMax": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "sqft": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "sqftMin": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "sqftMax": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "unitCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "lotSqft": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "yearBuilt": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "latitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "longitude": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "listingUrl": {
+   "type": "string"
+  },
+  "imageUrl": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "listDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "lastUpdateDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "lastSoldPrice": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "lastSoldDate": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "daysOnMls": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "pricePerSqft": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "photoCount": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "photos": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "photosTruncated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "photosTotal": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "descriptionText": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "flags": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "sourceMeta": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "communityId",
+    "id",
+    "listingId",
+    "name",
+    "type"
+   ]
+  },
+  "advertisers": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "hoa": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "openHouses": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "petPolicy": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "floorplans": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "units": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "details": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "detailsTruncated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "detailsTotal": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "specials": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "specialsTruncated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "specialsTotal": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "estimates": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "propertyHistory": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "propertyHistoryTruncated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "propertyHistoryTotal": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "taxHistory": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "taxHistoryTruncated": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "taxHistoryTotal": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "monthlyFees": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "oneTimeFees": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "terms": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "tags": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "string"
+  },
+  "neighborhoods": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemType": "object"
+  },
+  "county": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "phones": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "type",
+    "value"
+   ]
+  },
+  "emails": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "itemKeys": [
+    "type",
+    "value"
+   ]
+  },
+  "geo": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "lat",
+    "lng"
+   ]
+  },
+  "person": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "name",
+    "role"
+   ]
+  },
+  "org": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "id",
+    "name"
+   ]
+  },
+  "web": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "keys": [
+    "socials",
+    "website"
+   ]
+  },
+  "leadSource": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadReveal": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "leadAbsences": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "detailAttempted": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "detailSucceeded": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "detailErrorCode": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source": {
+   "type": "string"
+  },
+  "scrapedAt": {
+   "type": "string"
+  },
+  "raw": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

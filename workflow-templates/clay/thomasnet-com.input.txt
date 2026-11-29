@@ -1,0 +1,9 @@
+{
+  "mode": "supplier_search",
+  "query": {{Product Keyword}},
+  "market": "usa",
+  "state": {{State}},
+  "maxResults": 10,
+  "enrichDetails": true,
+  "redactPhones": false
+}

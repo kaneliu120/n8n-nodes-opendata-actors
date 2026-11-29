@@ -1,0 +1,32 @@
+{
+	"node": "n8n-nodes-opendata-actors.openDataIndiaMartSuppliers",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Sales",
+		"Marketing & Content",
+		"Data & Storage"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://docs.apify.com/platform/integrations/api#api-token"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://apify.com/lentic_clockss/indiamart-scraper"
+			}
+		]
+	},
+	"alias": [
+		"apify",
+		"opendata",
+		"indiamart",
+		"india suppliers",
+		"b2b leads",
+		"manufacturers india",
+		"gst",
+		"wholesale"
+	]
+}

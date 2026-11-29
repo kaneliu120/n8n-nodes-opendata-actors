@@ -1,0 +1,44 @@
+name: Publish to npm
+
+# Publishes one generated package with an npm provenance statement.
+# n8n requires provenance for community nodes submitted for verification.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        required: true
+        type: choice
+        options:
+          - n8n-nodes-opendata-actors
+          - n8n-nodes-us-permits-licenses
+          - n8n-nodes-thomasnet-suppliers
+          - n8n-nodes-google-maps-leads-opendata
+      version:
+        description: Version to publish (for example 0.1.0)
+        required: true
+        default: 0.1.0
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: PKG_VERSION=${{ inputs.version }} node scripts/generate.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm run build --workspace ${{ inputs.package }}
+      - run: npm run lint --workspace ${{ inputs.package }}
+      - run: npm test
+      - run: npm publish --provenance --access public --workspace ${{ inputs.package }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # prepublishOnly runs `n8n-node prerelease`, which refuses to publish without it.
+          RELEASE_MODE: 'true'

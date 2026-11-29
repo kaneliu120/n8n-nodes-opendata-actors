@@ -1,0 +1,32 @@
+{
+  "title": "Kompass companies by country and activity keyword",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/kompass-scraper",
+  "actorId": "kPnv0ljmM0k5TWQEZ",
+  "storeUrl": "https://apify.com/lentic_clockss/kompass-scraper",
+  "inputJsonFile": "kompass-com.input.txt",
+  "inputJson": "{\n  \"mode\": \"company_search\",\n  \"country\": {{Country Code}},\n  \"query\": {{Activity Keyword}},\n  \"maxResults\": 10,\n  \"enrichDetails\": true\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "Country Code": "Text, lower-case Kompass country such as fr, de, gb",
+    "Activity Keyword": "Text, such as machinery"
+  },
+  "conditionalRun": "{{Country Code}} && {{Activity Keyword}}",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Company Name": "companyName",
+    "Website": "website",
+    "Phone": "phone",
+    "Email": "email",
+    "Street": "streetAddress",
+    "City": "city",
+    "Postal Code": "postalCode",
+    "Country": "country",
+    "Employees": "employees",
+    "Turnover": "turnover",
+    "NACE Codes": "naceCodes",
+    "Kompass URL": "url"
+  },
+  "waterfallKey": "Website",
+  "mcpAlternative": "https://ai.opendata.best/s/kompass-com/mcp"
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Realtor.com listings by city or ZIP (listing agent contacts)",
+  "clayEnrichment": "Apify → Run Apify Actor",
+  "actor": "lentic_clockss/realtor-com-scraper",
+  "actorId": "sHnBuiJqdMAuJaKBA",
+  "storeUrl": "https://apify.com/lentic_clockss/realtor-com-scraper",
+  "inputJsonFile": "realtor-com.input.txt",
+  "inputJson": "{\n  \"location\": {{City or ZIP}},\n  \"listingType\": \"sale\",\n  \"maxResults\": 10,\n  \"enrichDetails\": true\n}\n",
+  "tokenRule": "JSON keys stay in double quotes; {{Column Name}} tokens are NOT quoted. Clay inserts each cell as a JSON value.",
+  "requiredColumns": {
+    "City or ZIP": "Text, such as Austin, TX or 78701"
+  },
+  "conditionalRun": "{{City or ZIP}} && {{City or ZIP}}.length >= 5",
+  "autoUpdate": "Off until the first 5 test rows look right",
+  "outputColumns": {
+    "Street": "street",
+    "City": "city",
+    "State": "state",
+    "ZIP": "zipCode",
+    "List Price": "listPrice",
+    "Beds": "beds",
+    "Baths": "baths",
+    "Sqft": "sqft",
+    "Status": "status",
+    "Days On Market": "daysOnMls",
+    "Agent Name": "person.name",
+    "Agent Phone": "phones[0].value",
+    "Listing URL": "listingUrl"
+  },
+  "waterfallKey": "none (person-level lead: use Agent Name + City in the waterfall)",
+  "mcpAlternative": "https://ai.opendata.best/s/realtor-com/mcp"
+}

@@ -1,0 +1,318 @@
+{
+  "title": "Thomasnet Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Collect US supplier profiles, categories, catalogs, and search suggestions from Thomasnet. Free Apify plans allow 10 runs of this Actor and 200 rows per run; row prices and source limits still apply.",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose Auto to select a mode from your URLs, IDs, category, or keywords. Choose browse, enumerate, taxonomy, filters, catalog, or suggest explicitly for those outputs.",
+      "enum": [
+        "auto",
+        "supplier_search",
+        "heading",
+        "company",
+        "browse",
+        "enumerate",
+        "catalog",
+        "taxonomy",
+        "suggest",
+        "filters"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "editor": "select",
+      "enumTitles": [
+        "Auto (infer from the fields you fill)",
+        "Supplier search (keyword)",
+        "Category (heading) supplier list",
+        "Company profile",
+        "Browse categories",
+        "Company directory (A-Z)",
+        "Product catalog search",
+        "Category tree (taxonomy)",
+        "Suggestions / popular searches",
+        "Supplier filter reference list"
+      ]
+    },
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Supplier or product search text. In browse mode, enter a category slug or an empty string for root categories; in enumerate mode, enter comma-separated initial letters.",
+      "editor": "textfield",
+      "prefill": "cnc machining",
+      "sectionCaption": "What to collect",
+      "sectionDescription": "Fill one of these. URLs win over IDs, IDs over category slugs, slugs over keywords."
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Supplier or catalog keywords. Each keyword has its own maxResults row limit.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Thomasnet search, heading, or company URLs. Each URL has its own maxResults row limit.",
+      "editor": "stringList"
+    },
+    "companyUrl": {
+      "title": "Company profile URL",
+      "type": "string",
+      "description": "A Thomasnet company profile URL ending in /company/<name>-<id>/profile. This is one input with its own maxResults row limit.",
+      "editor": "textfield",
+      "pattern": "^((https?://)?([A-Za-z0-9-]+\\.)*thomasnet\\.com(/.*)?|/.*)?$",
+      "errorMessage": {
+        "pattern": "Paste a Thomasnet company profile link (for example https://www.thomasnet.com/company/electro-plastics-30989688/profile), or leave it empty."
+      }
+    },
+    "detailUrls": {
+      "title": "Detail URLs",
+      "type": "array",
+      "description": "Thomasnet company profile URLs ending in /company/<name>-<id>/profile. Each URL has its own maxResults row limit.",
+      "editor": "stringList"
+    },
+    "tgramsId": {
+      "title": "Company tgramsId",
+      "type": "string",
+      "description": "Numeric Thomasnet company identifier for a company profile run.",
+      "editor": "textfield",
+      "pattern": "^\\d*$",
+      "errorMessage": {
+        "pattern": "Company ID is a number (for example 30989688), or leave it empty."
+      }
+    },
+    "companySlug": {
+      "title": "Company slug",
+      "type": "string",
+      "description": "Optional company URL slug to use with tgramsId, such as electro-plastics.",
+      "editor": "textfield"
+    },
+    "headingSlug": {
+      "title": "Heading slug",
+      "type": "string",
+      "description": "Heading slug such as cnc-machining, or a category slug for browse or taxonomy mode.",
+      "editor": "textfield"
+    },
+    "headingId": {
+      "title": "Heading ID",
+      "type": "string",
+      "description": "Numeric Thomasnet heading identifier, such as 45330503. Use it for a supplier heading list or to scope filter references.",
+      "editor": "textfield",
+      "pattern": "^\\d*$",
+      "errorMessage": {
+        "pattern": "Category ID is a number (for example 45330503), or leave it empty."
+      }
+    },
+    "maxResults": {
+      "title": "Max results per input",
+      "type": "integer",
+      "description": "Maximum rows for each keyword, URL, company, or heading input; omit for 70, with larger requests collected in parts of up to 70. Supplier and product rows share this limit; the total run also stops at your maximum charge, and Free plans allow 200 rows per run and 10 runs.",
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number",
+      "sectionCaption": "How many results"
+    },
+    "market": {
+      "title": "Market",
+      "type": "string",
+      "description": "Supplier directory coverage: United States, Canada, North America (US + Canada), or all available regions. Defaults to usa.",
+      "enum": [
+        "usa",
+        "canada",
+        "north_america",
+        "all"
+      ],
+      "default": "usa",
+      "prefill": "usa",
+      "editor": "select",
+      "enumTitles": [
+        "United States (USA)",
+        "Canada",
+        "North America (US + Canada)",
+        "All Regions"
+      ]
+    },
+    "area": {
+      "type": "string",
+      "title": "Region / Industrial Area",
+      "description": "Thomasnet region code, slug, or comma-separated codes across 73 US and Canadian regions (60 US industrial regions and 13 Canadian provinces/territories). Examples: ON, QC, BC, CS, CN, NT, GT, NA, ontario, or CS,CN. Use areaType to choose suppliers serving or physically located in the selected area.",
+      "editor": "textfield"
+    },
+    "areaType": {
+      "type": "string",
+      "enum": [
+        "",
+        "SERVED",
+        "LOCATED"
+      ],
+      "default": "",
+      "title": "Location Match Type",
+      "description": "SERVED finds suppliers serving the selected region; LOCATED finds suppliers physically located there. Leave empty to use the standard location match.",
+      "enumTitles": [
+        "Default",
+        "Serves the region",
+        "Located in the region"
+      ],
+      "editor": "select"
+    },
+    "state": {
+      "type": "string",
+      "title": "State or Province",
+      "description": "US state or Canadian province/territory name or two-letter code: 50 US states plus DC/PR/VI, or 13 Canadian provinces/territories. Examples: CA, TX, OH, ON, QC, BC. Split industrial states (CA, NY, TX, OH, PA, MA, NJ) automatically expand to all their sub-regions.",
+      "editor": "textfield"
+    },
+    "suggestType": {
+      "title": "Suggest facet",
+      "type": "string",
+      "description": "Suggestion group for suggest mode: category families, brands, products, CAD models, companies, autocomplete, locations, or popular searches. POPULAR needs no query; HEADINGS and CATEGORIES mean category families, and COMPANY means companies.",
+      "enum": [
+        "HEADINGS_FAMILY",
+        "HEADINGS",
+        "CATEGORIES",
+        "BRANDS",
+        "PRODUCTS",
+        "CAD",
+        "COMPANIES",
+        "COMPANY",
+        "AUTO",
+        "GEO",
+        "POPULAR"
+      ],
+      "default": "HEADINGS_FAMILY",
+      "prefill": "HEADINGS_FAMILY",
+      "editor": "select",
+      "enumTitles": [
+        "Category families",
+        "Categories (alias of category families)",
+        "Categories (alias)",
+        "Brands",
+        "Products",
+        "CAD models",
+        "Companies",
+        "Company (alias of companies)",
+        "Auto-complete",
+        "Locations",
+        "Popular searches (no query needed)"
+      ],
+      "sectionCaption": "Filters and advanced options",
+      "sectionDescription": "Optional. Leave as is for a normal run."
+    },
+    "zip": {
+      "title": "ZIP or postal code",
+      "type": "string",
+      "description": "US 5-digit ZIP code (for example 44101), Canadian postal code (M5V2T6 or L5T 1A1), or forward sortation area (FSA, for example M5V). Use with radius in miles for geographic supplier search.",
+      "editor": "textfield"
+    },
+    "radius": {
+      "title": "Radius",
+      "type": "string",
+      "description": "Search radius in miles, entered as a whole-number string together with zip.",
+      "editor": "textfield"
+    },
+    "filterIds": {
+      "title": "Filter IDs",
+      "type": "array",
+      "description": "Optional filter IDs from filters mode. Accepted for compatibility, but ignored by Thomasnet guest search; do not rely on them to restrict results.",
+      "editor": "stringList"
+    },
+    "taxonomyFamilyId": {
+      "title": "Taxonomy family ID",
+      "type": "string",
+      "description": "Optional Thomasnet taxonomyFamilyId filter for supplier_search (GetCompaniesTextGuided).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "supplementHeading": {
+      "title": "Supplement heading shortlist",
+      "type": "boolean",
+      "description": "When enabled in heading mode, backfill beyond the curated GetCompanies shortlist via GetCompaniesTextGuided filtered to matching headingId.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Page limit for catalog and enumerate modes. The default 1 follows maxResults; a value above 1 caps the pages read.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 40,
+      "editor": "number"
+    },
+    "enrichDetails": {
+      "title": "Enrich details",
+      "type": "boolean",
+      "description": "Add available company profile information to supplier rows from search, heading, and enumerate modes. Enabled by default; this does not add separately billed profile rows.",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox"
+    },
+    "includeProducts": {
+      "title": "Include products as rows",
+      "type": "boolean",
+      "description": "Add supplier products as separate billed rows; off by default. Supplier and product rows share the input limit, while catalog mode returns catalog rows regardless of this setting.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "includeStreet": {
+      "title": "Include street address",
+      "type": "boolean",
+      "description": "Include published street and unit details by default. Turning this off removes street, unit, address1-3, and the combined full address, including enriched rows.",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox"
+    },
+    "redactPhones": {
+      "title": "Redact phones",
+      "type": "boolean",
+      "description": "Mask phone numbers across primaryPhone, phones[], and personnel by default (omitting e164). Set to false to return unmasked company phone numbers.",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox"
+    },
+    "useSeedPool": {
+      "title": "Prefer saved directory entries",
+      "type": "boolean",
+      "description": "Prefer saved company directory and filter entries when available. Taxonomy always requires available category-tree data and may return no rows when it is unavailable.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "fields": {
+      "title": "Output fields",
+      "type": "array",
+      "description": "Select output field names, or leave empty for the normal output; [\"*\"] requests all available fields. Selecting fewer fields does not turn off enrichDetails.",
+      "editor": "stringList"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Location text for geographic supplier search. Use state or area for specific regional selections, or zip with radius for a postal-code radius search.",
+      "editor": "textfield"
+    },
+    "transactionType": {
+      "title": "Compatibility transaction type",
+      "type": "string",
+      "description": "Legacy compatibility field; ignored. It does not change the query, mode, or supplier results.",
+      "editor": "textfield"
+    },
+    "workerBaseUrl": {
+      "title": "Developer testing setting",
+      "type": "string",
+      "description": "Leave empty. Used only by the developer for testing.",
+      "editor": "textfield"
+    },
+    "cursor": {
+      "title": "Continue from cursor",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Continue a run that stopped at its time limit or was aborted gracefully: paste RUN_SUMMARY.nextCursor from that run and keep the rest of the input the same. A cursor works once and is valid for 6 hours. Usually leave empty."
+    }
+  }
+}
