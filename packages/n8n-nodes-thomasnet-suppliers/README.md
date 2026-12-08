@@ -1,6 +1,6 @@
 # n8n-nodes-thomasnet-suppliers
 
-n8n node for Thomasnet industrial supplier search with websites, phones and company size (Apify Actor by OpenData Best).
+n8n node for Thomasnet industrial supplier search with websites, phones and company size (Apify Actor by OpenData Shop).
 
 Built from the official [apify/n8n-nodes-apify-template](https://github.com/apify/n8n-nodes-apify-template) and maintained in [kaneliu120/n8n-nodes-opendata-actors](https://github.com/kaneliu120/n8n-nodes-opendata-actors).
 
@@ -38,7 +38,7 @@ Only values the source publishes are filled. Missing values stay absent; they ar
 
 All nodes set `usableAsTool: true`. Attached to an n8n AI Agent, the node returns at most **Run Options → AI Tool Max Rows** rows (default 25), keeps only the flat lead columns plus each Actor's business fields, trims long text and drops debug blocks (`raw`, `quality`, `leadAbsences` …) to save model tokens.
 
-## No-code alternative: OpenData Best MCP
+## No-code alternative: OpenData Shop MCP
 
 Prefer MCP? Point any MCP client (n8n MCP Client Tool, Claude, Gemini, ChatGPT) at `https://ai.opendata.best/mcp` for every dataset, or `https://ai.opendata.best/s/<slug>/mcp` for one. Same data, no Apify account needed.
 

@@ -1,7 +1,7 @@
 {
   "repo_notes": [
     {
-      "content": "Monorepo of n8n community node packages and workflow templates for the public OpenData Best Apify Actors. Source of truth: actors/ (actors.config.json, catalog.json), schemas/ and core/ (shared TypeScript: credentials, commonProperties, inputBuilder, leadFields, runActor); packages/ is generated from them by scripts/. workflow-templates/ holds n8n workflows, Make blueprints, Clay input JSON and README snippets for every Actor. Four npm packages are published: n8n-nodes-opendata-actors (OpenData Actors Catalog node plus 10 dedicated lead nodes), n8n-nodes-us-permits-licenses, n8n-nodes-thomasnet-suppliers and n8n-nodes-google-maps-leads-opendata.",
+      "content": "Monorepo of n8n community node packages and workflow templates for the public OpenData Shop Apify Actors. Source of truth: actors/ (actors.config.json, catalog.json), schemas/ and core/ (shared TypeScript: credentials, commonProperties, inputBuilder, leadFields, runActor); packages/ is generated from them by scripts/. workflow-templates/ holds n8n workflows, Make blueprints, Clay input JSON and README snippets for every Actor. Four npm packages are published: n8n-nodes-opendata-actors (OpenData Actors Catalog node plus 10 dedicated lead nodes), n8n-nodes-us-permits-licenses, n8n-nodes-thomasnet-suppliers and n8n-nodes-google-maps-leads-opendata.",
       "author": "Kane Liu"
     },
     {
@@ -17,14 +17,14 @@
       "author": "Kane Liu"
     },
     {
-      "content": "docs/ACTORS_AND_CHANNELS.md is the authoritative directory of all 127 public OpenData Best Apify Actors and Workers (124 with an OpenData Shop dataset plus email-risk-validator, phone-number-intelligence and stealth-web) and of every channel each one is published on: OpenData Shop, Apify Store (https://apify.com/lentic_clockss), RapidAPI (112 APIs in 10 teams), API.market (40 APIs, each with an MCP address https://api.market/api/mcp/opendata-best/<productSlug>), AI MCP (114 sources: per-source OpenAPI https://ai.opendata.best/s/<slug>/openapi.json and endpoint https://ai.opendata.best/s/<slug>/mcp; unified endpoint https://ai.opendata.best/mcp), x402 (99 sources: https://x402.opendata.best/s/<slug>/openapi.json and /s/<slug>/v1/<endpoint>), APIHub (92 gateway OpenAPI documents whose hosts come from the file, never built by hand), 5 npm packages and the GitHub Pages wiki (https://kaneliu120.github.io/wiki/actors/<slug>/, spec pages https://kaneliu120.github.io/datasets/<slug>/). The wiki must document every Actor/Worker and every channel link listed in that file, grouped by category, using the exact URLs from the file. When describing AI clients, document only Claude and Gemini.",
+      "content": "docs/ACTORS_AND_CHANNELS.md is the authoritative directory of all 127 public OpenData Shop Apify Actors and Workers (124 with an OpenData Shop dataset plus email-risk-validator, phone-number-intelligence and stealth-web) and of every channel each one is published on: OpenData Shop, Apify Store (https://apify.com/lentic_clockss), RapidAPI (112 APIs in 10 teams), API.market (40 APIs, each with an MCP address https://api.market/api/mcp/opendata-best/<productSlug>), AI MCP (180+ sources: per-source OpenAPI https://ai.opendata.best/s/<slug>/openapi.json and endpoint https://ai.opendata.best/s/<slug>/mcp; unified endpoint https://ai.opendata.best/mcp), x402 (99 sources: https://x402.opendata.best/s/<slug>/openapi.json and /s/<slug>/v1/<endpoint>), APIHub (92 gateway OpenAPI documents whose hosts come from the file, never built by hand), 5 npm packages and the GitHub Pages wiki (https://kaneliu120.github.io/wiki/actors/<slug>/, spec pages https://kaneliu120.github.io/datasets/<slug>/). The wiki must document every Actor/Worker and every channel link listed in that file, grouped by category, using the exact URLs from the file. When describing AI clients, document only Claude and Gemini.",
       "author": "Kane Liu"
     }
   ],
   "pages": [
     {
       "title": "Overview",
-      "purpose": "What the repository provides (n8n nodes, Make, Clay and n8n templates), the four npm packages and how they relate to OpenData Best Actors and OpenData Shop."
+      "purpose": "What the repository provides (n8n nodes, Make, Clay and n8n templates), the four npm packages and how they relate to OpenData Shop Actors and the shop."
     },
     {
       "title": "Repository Layout and Code Generation",
@@ -82,7 +82,7 @@
     },
     {
       "title": "Multi-Channel API Publishing Matrix (Shop, Apify, RapidAPI, API.market, MCP, x402, APIHub)",
-      "purpose": "Using docs/ACTORS_AND_CHANNELS.md, explain the 8 channels (OpenData Shop 124, Apify Store 127, RapidAPI 112 in 10 teams, API.market 40, AI MCP 114, x402 99, APIHub 92, 5 npm packages and the GitHub Pages wiki), how each channel's URLs and MCP endpoints are formed, authentication and per-row billing, and which sources are on which channel."
+      "purpose": "Using docs/ACTORS_AND_CHANNELS.md, explain the 8 channels (OpenData Shop 124, Apify Store 127, RapidAPI 112 in 10 teams, API.market 40, AI MCP 181, x402 99, APIHub 92, 5 npm packages and the GitHub Pages wiki), how each channel's URLs and MCP endpoints are formed, authentication and per-row billing, and which sources are on which channel."
     }
   ]
 }

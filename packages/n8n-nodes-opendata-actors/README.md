@@ -1,6 +1,6 @@
 # n8n-nodes-opendata-actors
 
-n8n nodes for all 127 public OpenData Best Apify Actors: one catalog node for ecommerce, jobs, travel, real estate, food delivery, events and B2B data, plus 10 dedicated lead nodes (US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com), with spend caps and AI-agent friendly output.
+n8n nodes for all 127 public OpenData Shop Apify Actors: one catalog node for ecommerce, jobs, travel, real estate, food delivery, events and B2B data, plus 10 dedicated lead nodes (US permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com), with spend caps and AI-agent friendly output.
 
 Built from the official [apify/n8n-nodes-apify-template](https://github.com/apify/n8n-nodes-apify-template) and maintained in [kaneliu120/n8n-nodes-opendata-actors](https://github.com/kaneliu120/n8n-nodes-opendata-actors).
 
@@ -70,7 +70,7 @@ Only values the source publishes are filled. Missing values stay absent; they ar
 
 All nodes set `usableAsTool: true`. Attached to an n8n AI Agent, the node returns at most **Run Options → AI Tool Max Rows** rows (default 25), keeps only the flat lead columns plus each Actor's business fields, trims long text and drops debug blocks (`raw`, `quality`, `leadAbsences` …) to save model tokens.
 
-## No-code alternative: OpenData Best MCP
+## No-code alternative: OpenData Shop MCP
 
 Prefer MCP? Point any MCP client (n8n MCP Client Tool, Claude, Gemini, ChatGPT) at `https://ai.opendata.best/mcp` for every dataset, or `https://ai.opendata.best/s/<slug>/mcp` for one. Same data, no Apify account needed.
 
