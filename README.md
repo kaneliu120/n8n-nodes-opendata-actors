@@ -2,14 +2,14 @@
 
 [![GitHub Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-0969da)](https://github.com/kaneliu120/n8n-nodes-opendata-actors/wiki) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kaneliu120/n8n-nodes-opendata-actors)
 
-**All 127 Actors and Workers on every channel:** [docs/ACTORS_AND_CHANNELS.md](docs/ACTORS_AND_CHANNELS.md) · [Apify Store](https://apify.com/lentic_clockss) · [API.market store](https://api.market/store/opendata-best) · [Actor wiki directory](https://kaneliu120.github.io/wiki/apify-actors/)
+**All Actors and Workers on every channel:** [docs/ACTORS_AND_CHANNELS.md](docs/ACTORS_AND_CHANNELS.md) · [Apify Store](https://apify.com/lentic_clockss) · [API.market store](https://api.market/store/opendata-best) · [Actor wiki directory](https://kaneliu120.github.io/wiki/apify-actors/)
 
-n8n community nodes and ready-to-import workflow templates for all 127 public [OpenData Shop](https://apify.com/lentic_clockss) Apify Actors (ecommerce, jobs, travel, real estate, food delivery, events, social, B2B leads). One **OpenData Actors Catalog** node runs any of them; 10 dedicated nodes cover the main lead sources (US building permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com listings and agents).
+n8n community nodes and ready-to-import workflow templates for 127 public [OpenData Shop](https://shop.opendata.best) Apify Actors (the catalog below is a snapshot; the [Apify Store](https://apify.com/lentic_clockss) lists the current set) (ecommerce, jobs, travel, real estate, food delivery, events, social, B2B leads). One **OpenData Actors Catalog** node runs any of them; 10 dedicated nodes cover the main lead sources (US building permits, Thomasnet, Kompass, Global Sources, Google Maps, Angi, IndiaMART, Europages, Realtor.com listings and agents).
 
 | What | Where |
 |---|---|
 | n8n community node packages (4) | [`packages/`](packages) (generated from `actors/`, `schemas/`, `core/`) |
-| Catalog of all 127 public Actors (Actor ID, main inputs, row-limit field, example input, output fields) | [`actors/catalog.json`](actors/catalog.json), built by [`scripts/build-catalog.py`](scripts/build-catalog.py) |
+| Catalog of 127 public Actors, snapshot (Actor ID, main inputs, row-limit field, example input, output fields) | [`actors/catalog.json`](actors/catalog.json), built by [`scripts/build-catalog.py`](scripts/build-catalog.py) |
 | n8n workflows: one per Actor (`<slug>.workflow.json`) plus community node, plain HTTP Request and AI Agent + MCP examples | [`workflow-templates/n8n`](workflow-templates/n8n) |
 | Make.com blueprints: one per Actor (`<slug>.blueprint.json`) plus 4 HubSpot/Slack/Sheets flows | [`workflow-templates/make`](workflow-templates/make) |
 | Clay "Run Apify Actor" input JSON for every Actor + GTM SOP | [`workflow-templates/clay`](workflow-templates/clay) |
